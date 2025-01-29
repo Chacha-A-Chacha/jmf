@@ -1,0 +1,413 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero section -->
+
+<div class="relative">
+  <div class="absolute inset-0">
+    <img class="w-full h-full object-cover"
+      src="https://images.unsplash.com/photo-1525130413817-d45c1d127c42?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=1920&q=60&&sat=-100"
+      alt="">
+    <div class="absolute inset-0 bg-[#7EBF42] mix-blend-multiply" aria-hidden="true"></div>
+  </div> 
+  <div class="relative max-w-6xl mx-auto py-24 px-4 sm:py-32 sm:px-6 lg:px-8">
+    <h1 class="text-4xl font-medium tracking-tight text-white sm:text-5xl lg:text-6xl">Our Portfolio</h1>
+    <p class="mt-6 text-2xl font-normal leading-8 text-gray-100 max-w-3xl">We believe in the power of visual storytelling. Our portfolio showcases a selection of 
+        our best work across various industries, 
+        highlighting our expertise in design, branding, and print. 
+    </p>
+  </div>
+</div>
+
+<!-- Our Work -->
+<div class="overflow-hidden pt-32 pb-16">
+    <div class="mx-auto max-w-6xl px-6 lg:flex lg:px-8">
+        <div
+            class="mx-auto grid max-w-2xl grid-cols-1 gap-x-12 gap-y-16 lg:mx-0 lg:min-w-full lg:max-w-none lg:flex-none lg:gap-y-8">
+            <div class="lg:col-end-1 lg:w-full lg:max-w-lg lg:pb-8">
+                <h2 class="text-3xl font-bold tracking-tight text-[#7EBF42] sm:text-4xl">Our Work
+                </h2>
+                <p class="mt-6 text-xl leading-8 text-gray-300">
+                    We invite you to explore a selection of our finest projects that exemplify our expertise in design, 
+                    branding, and print.
+                </p>
+                <p class="mt-6 text-base leading-7 text-gray-300">Each project showcases our creative approach and our commitment 
+                    to delivering tailored solutions that align with our clients' goals.
+                </p>
+                <div class="mt-10 flex">
+                    <a href="#"
+                        class="rounded-md bg-[#7EBF42] px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-[#85b558] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7EBF42]">
+                        Get a Quote <span aria-hidden="true">&rarr;</span></a>
+                </div>
+            </div>
+            <div class="flex flex-wrap items-start justify-end gap-6 sm:gap-8 lg:contents">
+                <div class="w-0 flex-auto lg:ml-auto lg:w-auto lg:flex-none lg:self-end">
+                    <video class="aspect-[7/5] w-[37rem] max-w-none rounded-2xl bg-gray-50 object-cover md:mt-24 max-h-96" autoplay muted loop playsinline>
+                        <source src="{{ url_for('static', filename='/videos/1f610d71731df124.mp4') }}" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    
+                </div>
+                <div
+                    class="contents lg:col-span-2 lg:col-end-2 lg:ml-auto lg:flex lg:w-[37rem] lg:items-start lg:justify-end lg:gap-x-8">
+                    <div class="order-first flex w-64 flex-none justify-end self-end lg:w-auto">
+                        <img src="https://tetnazgrafix.co.ke/test/wp-content/uploads/2023/05/154736714_1677605492439381_1602352952126244548_n.webp"
+                            alt=""
+                            class="aspect-[4/3] w-[24rem] max-w-none flex-none rounded-2xl bg-gray-50 object-cover">
+                    </div>
+                    <div class="flex w-96 flex-auto justify-end lg:w-auto lg:flex-none">
+                        <img src="https://tetnazgrafix.co.ke/test/wp-content/uploads/2023/05/131286946_1621699334696664_3420801431883190464_n.webp"
+                            alt=""
+                            class="aspect-[7/5] w-[37rem] max-w-none flex-none rounded-2xl bg-gray-50 object-cover">
+                    </div>
+                    <div class="hidden sm:block sm:w-0 sm:flex-auto lg:w-auto lg:flex-none">
+                        <img src="https://tetnazgrafix.co.ke/test/wp-content/uploads/2023/05/120351633_1556994814500450_1183455883802630912_n.webp"
+                            alt="" class="aspect-[4/3] w-[24rem] max-w-none rounded-2xl bg-gray-50 object-cover">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section>
+    
+<!-- Brand Identity -->
+<section aria-labelledby="category-heading" class="">
+    <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+        <div class="sm:flex sm:items-baseline sm:justify-between">
+            <div>
+                <p class="mt-2 text-3xl font-medium tracking-tight text-[#7EBF42] sm:text-4xl">Brand Identity Design</p>
+                <p class="mt-6 text-2xl font-normal leading-8 text-gray-300">Even in the digital age, print remains a
+                    powerful medium
+                </p>
+            </div>          
+        </div>
+
+        <div class="mt-6 grid grid-cols-1 gap-y-6 sm:grid-cols-2 sm:grid-rows-2 sm:gap-x-6 lg:gap-8">
+            <div
+                class="group aspect-h-1 aspect-w-2 overflow-hidden rounded-lg sm:aspect-h-1 sm:aspect-w-1 sm:row-span-2">
+                <img src='{{ url_for("static", filename="images/logoDesign.jpg") }}'
+                    alt="Two models wearing women's black cotton crewneck tee and off-white cotton crewneck tee."
+                    class="object-cover object-center">
+                <div aria-hidden="true" class="bg-gradient-to-b from-transparent to-black opacity-50"></div>
+                <div class="flex items-end p-6">
+                    <div>
+                        <h3 class="text-2xl font-normal leading-8 text-white">
+                            <p>
+                                <span class="absolute inset-0"></span>
+                                Logo design
+                            </p>
+                        </h3>
+                        <!-- <p aria-hidden="true" class="mt-1 text-sm text-white">Make an impression with custom-designed,
+                            professional business cards and stationery.</p> -->
+                    </div>
+                </div>
+            </div>
+            <div class="group aspect-h-1 aspect-w-2 overflow-hidden rounded-lg sm:aspect-none sm:relative sm:h-full">
+                <img src='{{ url_for("static", filename="images/brand_guide.jpg") }}'
+                    alt="Wooden shelf with gray and olive drab green baseball caps, next to wooden clothes hanger with sweaters."
+                    class="object-cover object-center sm:absolute sm:inset-0 sm:h-full sm:w-full">
+                <div aria-hidden="true"
+                    class="bg-gradient-to-b from-transparent to-black opacity-50 sm:absolute sm:inset-0">
+                </div>
+                <div class="flex items-end p-8 sm:absolute sm:inset-0">
+                    <div>
+                        <h3 class="text-2xl font-normal leading-8 text-white">
+                            <p>
+                                <span class="absolute inset-0"></span>
+                                Brand guidelines
+                            </p>
+                        </h3>
+                        <!-- <p aria-hidden="true" class="mt-1 text-sm text-white"> Elevate your products with packaging that
+                            stands out on the shelf and tells your brand’s story.</p> -->
+                    </div>
+                </div>
+            </div>
+            <div class="group aspect-h-1 aspect-w-2 overflow-hidden rounded-lg sm:aspect-none sm:relative sm:h-full">
+                <img src='{{ url_for("static", filename="images/rebbranding.webp") }}'
+                    alt="Walnut desk organizer set with white modular trays, next to porcelain mug on wooden desk."
+                    class="object-cover object-center sm:absolute sm:inset-0 sm:h-full sm:w-full">
+                <div aria-hidden="true"
+                    class="bg-gradient-to-b from-transparent to-black opacity-50 sm:absolute sm:inset-0">
+                </div>
+                <div class="flex items-end p-8 sm:absolute sm:inset-0">
+                    <div>
+                        <h3 class="text-2xl font-normal leading-8 text-white">
+                            <p>
+                                <span class="absolute inset-0"></span>
+                                Rebranding
+                            </p>
+                        </h3>
+                        <!-- <p aria-hidden="true" class="mt-1 text-sm text-white">Flyers, posters, and more — crafted to
+                            captivate your audience and increase visibility.</p> -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-6 sm:hidden">
+            <a href="#" class="block text-sm font-semibold text-indigo-600 hover:text-indigo-500">
+                Browse all categories
+                <span aria-hidden="true"> &rarr;</span>
+            </a>
+        </div>
+    </div>
+</section>
+  
+
+<!-- Digital Design -->
+<section>
+    <div class="py-12 sm:py-16">
+        <div class="mx-auto max-w-2xl px-6 lg:max-w-6xl lg:px-8">
+            <p class="mt-2 text-3xl text-pretty font-medium tracking-tight text-[#7EBF42] sm:text-4xl">Print Design</p>
+            <div class="mt-10 grid grid-cols-1 gap-4 sm:mt-16 lg:grid-cols-6 lg:grid-rows-2">
+                <div class="flex p-px lg:col-span-4">
+                    <div class="flex items-end overflow-hidden bg-cover rounded-lg h-96 w-full" style="background-image:url('{{ url_for("static", filename="images/print_out.jpg") }}')">
+                        <div class="w-full px-8 py-8 overflow-hidden rounded-b-lg backdrop-blur-sm">
+                            <h2 class="mt-4 text-2xl font-normal text-white capitalize">Brochures and Catalogs</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex p-px lg:col-span-2">
+                    <div class="flex items-end overflow-hidden bg-cover rounded-lg h-96 w-full" style="background-image:url('{{ url_for("static", filename="images/mug_onhand.jpg") }}')">
+                        <div class="w-full px-8 py-8 overflow-hidden rounded-b-lg backdrop-blur-sm">
+                            <h2 class="mt-4 text-2xl font-normal text-white capitalize">Packaging Design</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex p-px lg:col-span-2">
+                    <div class="flex items-end overflow-hidden bg-cover object-top rounded-lg h-96 w-full" style="background-image:url('{{ url_for("static", filename="images/pull-up_banners.jpg") }}')">
+                        <div class="w-full px-8 py-8 overflow-hidden rounded-b-lg backdrop-blur-sm">
+                            <h2 class="mt-4 text-2xl font-normal text-white capitalize">Promotional Materials</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex p-px lg:col-span-4">
+                    <div class="flex items-end overflow-hidden bg-cover rounded-lg h-96 w-full" style="background-image:url('{{ url_for("static", filename="images/onegrand_3D.jpg") }}')">
+                        <div class="w-full px-8 py-8 overflow-hidden rounded-b-lg backdrop-blur-sm">
+                            <h2 class="mt-4 text-2xl font-normal text-white capitalize">3D Visual Design
+                           </h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<!-- Packaging Design -->
+<section class="py-12 sm:py-16">
+    <div class="mx-auto max-w-2xl px-6 lg:max-w-6xl lg:px-8">
+        <p class="mt-2 text-3xl text-pretty font-medium tracking-tight text-[#7EBF42] sm:text-4xl">Packaging Design</p>
+        <div class="mt-10 grid grid-cols-1 gap-4 sm:mt-16 lg:grid-cols-6 lg:grid-rows-2">
+            <!-- Image 1 -->
+            <div class="relative lg:col-span-3">
+                <div class="absolute inset-px rounded-lg bg-white/10 max-lg:rounded-t-[2rem] lg:rounded-tl-[2rem]"></div>
+                <div class="relative flex h-full flex-col overflow-hidden rounded-[calc(theme(borderRadius.lg)+1px)] max-lg:rounded-t-[calc(2rem+1px)] lg:rounded-tl-[calc(2rem+1px)]">
+                    <img src="https://tetnazgrafix.co.ke/test/wp-content/uploads/2023/04/WhatsApp-Image-2023-04-22-at-11.54.32-AM.webp" alt="Business card design" class="object-cover object-center h-full w-full">
+                    <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+                    <div class="absolute inset-0 flex items-end p-6">
+                        <h3 class="text-2xl font-normal leading-8 text-white">Product Packaging</h3>
+                    </div>
+                </div>
+                <div class="pointer-events-none absolute inset-px rounded-lg shadow ring-1 ring-black/5 max-lg:rounded-t-[2rem] lg:rounded-tl-[2rem]"></div>
+            </div>
+            
+            <!-- Image 2 -->
+            <div class="relative lg:col-span-3">
+                <div class="absolute inset-px rounded-lg bg-white/10 lg:rounded-tr-[2rem]"></div>
+                <div class="relative flex h-full flex-col overflow-hidden rounded-[calc(theme(borderRadius.lg)+1px)] lg:rounded-tr-[calc(2rem+1px)]">
+                    <img src="https://tetnazgrafix.co.ke/test/wp-content/uploads/2023/05/120607037_1556994824500449_3282763483444418404_n.webp" alt="Business card design" class="object-cover object-center h-full w-full">
+                    <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+                    <div class="absolute inset-0 flex items-end p-6">
+                        <h3 class="text-2xl font-normal leading-8 text-white">Eco-Friendly Packaging</h3>
+                    </div>
+                </div>
+                <div class="pointer-events-none absolute inset-px rounded-lg shadow ring-1 ring-black/5 lg:rounded-tr-[2rem]"></div>
+            </div>
+            
+            <!-- Image 3 -->
+            <div class="relative lg:col-span-2">
+                <div class="absolute inset-px rounded-lg bg-white/10 lg:rounded-bl-[2rem]"></div>
+                <div class="relative flex h-full flex-col overflow-hidden rounded-[calc(theme(borderRadius.lg)+1px)] lg:rounded-bl-[calc(2rem+1px)]">
+                    <img src="https://tetnazgrafix.co.ke/test/wp-content/uploads/2023/04/WhatsApp-Image-2023-04-17-at-12.20.23.webp" alt="Business card design" class="object-cover object-center h-full w-full">
+                    <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+                    <div class="absolute inset-0 flex items-end p-6">
+                        <h3 class="text-2xl font-normal leading-8 text-white">Promotional Packaging</h3>
+                    </div>
+                </div>
+                <div class="pointer-events-none absolute inset-px rounded-lg shadow ring-1 ring-black/5 lg:rounded-bl-[2rem]"></div>
+            </div>
+            
+            <!-- Image 4 -->
+            <div class="relative lg:col-span-2">
+                <div class="absolute inset-px rounded-lg bg-white/10"></div>
+                <div class="relative flex h-full flex-col overflow-hidden rounded-[calc(theme(borderRadius.lg)+1px)]">
+                    <img src="https://tetnazgrafix.co.ke/test/wp-content/uploads/2023/04/WhatsApp-Image-2023-04-22-at-11.54.31-AM.webp" alt="Business card design" class="object-cover object-center h-full w-full">
+                    <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+                    <div class="absolute inset-0 flex items-end p-6">
+                        <h3 class="text-2xl font-normal leading-8 text-white">Custom Labels</h3>
+                    </div>
+                </div>
+                <div class="pointer-events-none absolute inset-px rounded-lg shadow ring-1 ring-black/5"></div>
+            </div>
+            
+            <!-- Image 5 -->
+            <div class="relative lg:col-span-2">
+                <div class="absolute inset-px rounded-lg bg-white/10 max-lg:rounded-b-[2rem] lg:rounded-br-[2rem]"></div>
+                <div class="relative flex h-full flex-col overflow-hidden rounded-[calc(theme(borderRadius.lg)+1px)] max-lg:rounded-b-[calc(2rem+1px)] lg:rounded-br-[calc(2rem+1px)]">
+                    <img src="https://tetnazgrafix.co.ke/test/wp-content/uploads/2023/04/WhatsApp-Image-2023-04-22-at-11.54.31-AM.webp" alt="Business card design" class="object-cover object-center h-full w-full">
+                    <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+                    <div class="absolute inset-0 flex items-end p-6">
+                        <h3 class="text-2xl font-normal leading-8 text-white">Retail Packaging</h3>
+                    </div>
+                </div>
+                <div class="pointer-events-none absolute inset-px rounded-lg shadow ring-1 ring-black/5 max-lg:rounded-b-[2rem] lg:rounded-br-[2rem]"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="py-12 sm:py-16">
+        <div class="mx-auto max-w-2xl px-6 lg:max-w-6xl lg:px-8">
+            <!-- <h2 class="text-3xl font-bold tracking-tight text-[#7EBF42] sm:text-4xl">Our Work</h2> -->
+            <p class="mt-2 text-3xl text-pretty font-medium tracking-tight text-[#7EBF42] sm:text-4xl"></p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="grid gap-4">
+                    <div>
+                        <img class="h-auto max-w-full rounded-lg" src="https://flowbite.s3.amazonaws.com/docs/gallery/masonry/image.jpg" alt="">
+                    </div>
+                    <div>
+                        <img class="h-auto max-w-full rounded-lg" src="https://flowbite.s3.amazonaws.com/docs/gallery/masonry/image-1.jpg" alt="">
+                    </div>
+                    <div>
+                        <img class="h-auto max-w-full rounded-lg" src="https://flowbite.s3.amazonaws.com/docs/gallery/masonry/image-2.jpg" alt="">
+                    </div>
+                </div>
+                <div class="grid gap-4">
+                    <div>
+                        <img class="h-auto max-w-full rounded-lg" src="https://flowbite.s3.amazonaws.com/docs/gallery/masonry/image-3.jpg" alt="">
+                    </div>
+                    <div>
+                        <img class="h-auto max-w-full rounded-lg" src="https://flowbite.s3.amazonaws.com/docs/gallery/masonry/image-4.jpg" alt="">
+                    </div>
+                    <div>
+                        <img class="h-auto max-w-full rounded-lg" src="https://flowbite.s3.amazonaws.com/docs/gallery/masonry/image-5.jpg" alt="">
+                    </div>
+                </div>
+                <div class="grid gap-4">
+                    <div>
+                        <img class="h-auto max-w-full rounded-lg" src="https://flowbite.s3.amazonaws.com/docs/gallery/masonry/image-6.jpg" alt="">
+                    </div>
+                    <div>
+                        <img class="h-auto max-w-full rounded-lg" src="https://flowbite.s3.amazonaws.com/docs/gallery/masonry/image-7.jpg" alt="">
+                    </div>
+                    <div>
+                        <img class="h-auto max-w-full rounded-lg" src="https://flowbite.s3.amazonaws.com/docs/gallery/masonry/image-8.jpg" alt="">
+                    </div>
+                </div>
+                <div class="grid gap-4">
+                    <div>
+                        <img class="h-auto max-w-full rounded-lg" src="https://flowbite.s3.amazonaws.com/docs/gallery/masonry/image-9.jpg" alt="">
+                    </div>
+                    <div>
+                        <img class="h-auto max-w-full rounded-lg" src="https://flowbite.s3.amazonaws.com/docs/gallery/masonry/image-10.jpg" alt="">
+                    </div>
+                    <div>
+                        <img class="h-auto max-w-full rounded-lg" src="https://flowbite.s3.amazonaws.com/docs/gallery/masonry/image-11.jpg" alt="">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- Why Choose Us -->
+<section>
+    <div class="relative isolate py-12 sm:py-16">
+        <div class="hidden sm:absolute sm:-top-10 sm:right-1/2 sm:-z-10 sm:mr-10 sm:block sm:transform-gpu sm:blur-3xl">
+            <div class="aspect-[1097/845] w-[68.5625rem] bg-gradient-to-tr from-[#7EBF42] to-[#776fff] opacity-20"
+                style="clip-path: polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)">
+            </div>
+        </div>
+        <div
+            class="absolute -top-52 left-1/2 -z-10 -translate-x-1/2 transform-gpu blur-3xl sm:top-[-28rem] sm:ml-16 sm:translate-x-0 sm:transform-gpu">
+            <div class="aspect-[1097/845] w-[68.5625rem] bg-gradient-to-tr from-[#7EBF42] to-[#776fff] opacity-20"
+                style="clip-path: polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)">
+            </div>
+        </div>
+        <div class="mx-auto max-w-6xl px-6 lg:px-8">
+            <div class="mx-auto lg:mx-0">
+                <p class="mt-2 text-3xl text-pretty text-center font-medium tracking-tight text-[#7EBF42] sm:text-4xl">Why Choose Us?</p>
+                
+            </div>
+            <div
+                class="mx-auto mt-16 grid max-w-2xl grid-cols-1 gap-6 sm:mt-20 lg:mx-0 lg:max-w-none lg:grid-cols-3 lg:gap-8">
+                <div class="flex gap-x-4 rounded-xl bg-white/5 p-6 ring-1 ring-inset ring-white/10">
+                    <svg class="h-7 w-5 flex-none text-[#7EBF42]" viewBox="0 0 20 20" fill="currentColor"
+                        aria-hidden="true" data-slot="icon">
+                        <path fill-rule="evenodd"
+                            d="M2 3.5A1.5 1.5 0 0 1 3.5 2h1.148a1.5 1.5 0 0 1 1.465 1.175l.716 3.223a1.5 1.5 0 0 1-1.052 1.767l-.933.267c-.41.117-.643.555-.48.95a11.542 11.542 0 0 0 6.254 6.254c.395.163.833-.07.95-.48l.267-.933a1.5 1.5 0 0 1 1.767-1.052l3.223.716A1.5 1.5 0 0 1 18 15.352V16.5a1.5 1.5 0 0 1-1.5 1.5H15c-1.149 0-2.263-.15-3.326-.43A13.022 13.022 0 0 1 2.43 8.326 13.019 13.019 0 0 1 2 5V3.5Z"
+                            clip-rule="evenodd" />
+                    </svg>
+                    <div class="text-base leading-7">
+                        <h3 class="font-semibold text-white">Creative Expertise</h3>
+                        <p class="mt-2 text-gray-300"> Our team of experienced designers is dedicated to bringing your vision to life, with a strong focus on creativity and innovation.</p>
+                    </div>
+                </div>
+                <div class="flex gap-x-4 rounded-xl bg-white/5 p-6 ring-1 ring-inset ring-white/10">
+                    <svg class="h-7 w-5 flex-none text-[#7EBF42]" viewBox="0 0 20 20" fill="currentColor"
+                        aria-hidden="true" data-slot="icon">
+                        <path fill-rule="evenodd"
+                            d="m7.171 4.146 1.947 2.466a3.514 3.514 0 0 1 1.764 0l1.947-2.466a6.52 6.52 0 0 0-5.658 0Zm8.683 3.025-2.466 1.947c.15.578.15 1.186 0 1.764l2.466 1.947a6.52 6.52 0 0 0 0-5.658Zm-3.025 8.683-1.947-2.466c-.578.15-1.186.15-1.764 0l-1.947 2.466a6.52 6.52 0 0 0 5.658 0ZM4.146 12.83l2.466-1.947a3.514 3.514 0 0 1 0-1.764L4.146 7.171a6.52 6.52 0 0 0 0 5.658ZM5.63 3.297a8.01 8.01 0 0 1 8.738 0 8.031 8.031 0 0 1 2.334 2.334 8.01 8.01 0 0 1 0 8.738 8.033 8.033 0 0 1-2.334 2.334 8.01 8.01 0 0 1-8.738 0 8.032 8.032 0 0 1-2.334-2.334 8.01 8.01 0 0 1 0-8.738A8.03 8.03 0 0 1 5.63 3.297Zm5.198 4.882a2.008 2.008 0 0 0-2.243.407 1.994 1.994 0 0 0-.407 2.243 1.993 1.993 0 0 0 .992.992 2.008 2.008 0 0 0 2.243-.407c.176-.175.31-.374.407-.585a2.008 2.008 0 0 0-.407-2.243 1.993 1.993 0 0 0-.585-.407Z"
+                            clip-rule="evenodd" />
+                    </svg>
+                    <div class="text-base leading-7">
+                        <h3 class="font-semibold text-white">Tailored Solutions</h3>
+                        <p class="mt-2 text-gray-300"> We understand that each project is unique. We collaborate closely with our clients to develop customized design solutions that meet their specific needs.</p>
+                    </div>
+                </div>
+                <div class="flex gap-x-4 rounded-xl bg-white/5 p-6 ring-1 ring-inset ring-white/10">
+                    <svg class="h-7 w-5 flex-none text-[#7EBF42]" viewBox="0 0 20 20" fill="currentColor"
+                        aria-hidden="true" data-slot="icon">
+                        <path fill-rule="evenodd"
+                            d="M2 3.5A1.5 1.5 0 0 1 3.5 2h9A1.5 1.5 0 0 1 14 3.5v11.75A2.75 2.75 0 0 0 16.75 18h-12A2.75 2.75 0 0 1 2 15.25V3.5Zm3.75 7a.75.75 0 0 0 0 1.5h4.5a.75.75 0 0 0 0-1.5h-4.5Zm0 3a.75.75 0 0 0 0 1.5h4.5a.75.75 0 0 0 0-1.5h-4.5ZM5 5.75A.75.75 0 0 1 5.75 5h4.5a.75.75 0 0 1 .75.75v2.5a.75.75 0 0 1-.75.75h-4.5A.75.75 0 0 1 5 8.25v-2.5Z"
+                            clip-rule="evenodd" />
+                        <path d="M16.5 6.5h-1v8.75a1.25 1.25 0 1 0 2.5 0V8a1.5 1.5 0 0 0-1.5-1.5Z" />
+                    </svg>
+                    <div class="text-base leading-7">
+                        <h3 class="font-semibold text-white">Quality Assurance</h3>
+                        <p class="mt-2 text-gray-300"> We prioritize quality in every project, ensuring that the final products exceed expectations and resonate with the intended audience.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Let's Collaborate -->
+<section>
+    <div class="px-6 py-12 sm:px-6 sm:py-16 lg:px-8 max-w-6xl mx-auto">
+        <div class="py-12 border rounded-3xl border-[#7EBF42]">
+            <div class="mx-auto max-w-2xl text-center">
+                <h2 class="text-3xl font-bold tracking-tight text-[#7EBF42] sm:text-4xl">Let’s Collaborate
+                </h2>
+                <p class="mx-auto mt-6 max-w-xl text-xl leading-8 text-gray-100">Interested in working with us? We would love to hear from you! 
+                    Please contact us to discuss your project and how we can help bring your ideas to fruition.
+                </p>
+                <div class="mt-10 flex items-center justify-center gap-x-6">
+                    <a href="#"
+                       class="rounded-md bg-[#7EBF42] px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-green-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                        Contact us <span aria-hidden="true">&rarr;</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+{% endblock %}

@@ -1,0 +1,332 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <main class="isolate">
+        <!-- Hero section -->
+
+        <div class="relative isolate overflow-hidden bg-gray-900 py-24 sm:py-32">
+          <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&crop=focalpoint&fp-y=.8&w=2830&h=1500&q=80&blend=111827&sat=-100&exp=15&blend-mode=multiply" alt="" class="absolute inset-0 -z-10 size-full object-cover">
+          <div class="hidden sm:absolute sm:-top-10 sm:right-1/2 sm:-z-10 sm:mr-10 sm:block sm:transform-gpu sm:blur-3xl" aria-hidden="true">
+            <div class="aspect-[1097/845] w-[68.5625rem] bg-gradient-to-tr from-[#ff4694] to-[#776fff] opacity-20" style="clip-path: polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)"></div>
+          </div>
+          <div class="absolute -top-52 left-1/2 -z-10 -translate-x-1/2 transform-gpu blur-3xl sm:top-[-28rem] sm:ml-16 sm:translate-x-0 sm:transform-gpu" aria-hidden="true">
+            <div class="aspect-[1097/845] w-[68.5625rem] bg-gradient-to-tr from-[#ff4694] to-[#776fff] opacity-20" style="clip-path: polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)"></div>
+          </div>
+          <div class="mx-auto max-w-7xl px-6 lg:px-8">
+            <div class="mx-auto max-w-2xl lg:mx-0">
+              <h2 class="text-5xl font-semibold tracking-tight text-white sm:text-7xl">Life Through The Lens</h2>
+              <p class="mt-8 text-pretty text-lg font-medium text-gray-400 sm:text-xl/8">Anim aute id magna aliqua ad ad non deserunt sunt. Qui irure qui lorem cupidatat commodo. Elit sunt amet fugiat veniam occaecat fugiat.</p>
+            </div>
+          </div>
+        </div>
+        
+
+
+        <div class="relative isolate -z-10 overflow-hidden bg-gradient-to-b from-indigo-100/20 ">
+            <div class="mx-auto max-w-7xl px-6 py-6 sm:py-32 lg:px-8">
+                <div class="mx-auto max-w-2xl lg:mx-0 lg:grid lg:max-w-none lg:grid-cols-2 lg:gap-x-16 lg:gap-y-6 xl:grid-cols-1 xl:grid-rows-1 xl:gap-x-8">
+                    <h1 class="max-w-2xl text-3xl font-bold tracking-tight text-[#7EBF42] sm:text-4xl lg:col-span-2 xl:col-auto">
+                      Our Story</h1>
+                    <div class="mt-6 max-w-xl lg:mt-0 xl:col-end-1 xl:row-start-1">
+                        <p class="text-xl/7 leading-8 text-gray-100">At JMF Media, we believe in making joy familiar. As your trusted partner for comprehensive electronic, print, and social media solutions, we've built our reputation on turning moments into lasting memories and ideas into powerful visual narratives.
+                        </p>
+                        <p class="text-lg leading-8 mt-2 md:mt-4 text-gray-200">Founded on the principle that every story deserves to be told beautifully, we serve families, individuals, and businesses with dedication and creative excellence.
+                        </p>
+                    </div>
+                    <img src="{{ url_for('static', filename='img/b1cf6e0b-c34f-4407-a816-8c0fa738b892.jpg') }}"
+                         alt=""
+                         class="mt-10 aspect-square w-full max-w-lg rotate-3 rounded-2xl object-cover lg:mt-0 lg:max-w-none xl:row-span-2 xl:row-end-2">
+                </div>
+            </div>
+        </div>
+
+       <!-- Sale and testimonials -->
+    <div class="relative overflow-hidden">
+      <!-- Decorative background image and gradient -->
+      <div aria-hidden="true" class="absolute inset-0">
+        <div class="absolute inset-0 mx-auto max-w-7xl overflow-hidden xl:px-8">
+          <img src="https://tailwindui.com/plus/img/ecommerce-images/home-page-02-sale-full-width.jpg" alt="" class="size-full object-cover">
+        </div>
+        <div class="absolute inset-0 bg-white/75"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-white via-white"></div>
+      </div>
+
+      <!-- Sale -->
+      <section aria-labelledby="sale-heading" class="relative mx-auto flex max-w-7xl flex-col items-center px-4 pt-32 text-center sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl lg:max-w-none">
+          <h2 id="sale-heading" class="text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl lg:text-6xl">Our Values</h2>
+        </div>
+      </section>
+
+      <!-- Testimonials -->
+      <div class="relative">
+        <div class="mx-auto max-w-7xl pt-10 pb-24 sm:px-2 sm:pb-32 lg:px-4">
+          <div class="mx-auto grid max-w-2xl grid-cols-1 gap-x-8 gap-y-12 px-4 lg:max-w-none lg:grid-cols-2 lg:gap-y-16">
+            <div class="sm:flex">
+              <div class="sm:shrink-0">
+                <div class="flow-root">
+                  <img class="h-24 w-28" src="https://tailwindui.com/plus/img/ecommerce/icons/icon-delivery-light.svg" alt="">
+                </div>
+              </div>
+              <div class="mt-3 sm:ml-3 sm:mt-0">
+                <h3 class="mt-6 text-sm font-medium text-gray-900">Excellence</h3>
+                <p class="mt-2 text-sm text-gray-500">We maintain the highest standards in every project, constantly evolving our skills to stay ahead in an ever-changing industry.</p>
+              </div>
+            </div>
+            <div class="sm:flex">
+              <div class="sm:shrink-0">
+                <div class="flow-root">
+                  <img class="h-24 w-28" src="https://tailwindui.com/plus/img/ecommerce/icons/icon-warranty-light.svg" alt="">
+                </div>
+              </div>
+              <div class="mt-3 sm:ml-3 sm:mt-0">
+                <h3 class="mt-6 text-sm font-medium text-gray-900">Passion</h3>
+                <p class="mt-2 text-sm text-gray-500">Our love for visual storytelling drives us to go above and beyond in every project we undertake.</p>
+              </div>
+            </div>
+            <div class="sm:flex">
+              <div class="sm:shrink-0">
+                <div class="flow-root">
+                  <img class="h-24 w-28" src="https://tailwindui.com/plus/img/ecommerce/icons/icon-returns-light.svg" alt="">
+                </div>
+              </div>
+              <div class="mt-3 sm:ml-3 sm:mt-0">
+                <h3 class="mt-6 text-sm font-medium text-gray-900">Collaboration</h3>
+                <p class="mt-2 text-sm text-gray-500">We believe in the power of partnership, working closely with our clients to achieve their vision.</p>
+              </div>
+            </div>
+            <div class="sm:flex">
+              <div class="sm:shrink-0">
+                <div class="flow-root">
+                  <img class="h-24 w-28" src="https://tailwindui.com/plus/img/ecommerce/icons/icon-planet-light.svg" alt="">
+                </div>
+              </div>
+              <div class="mt-3 sm:ml-3 sm:mt-0">
+                <h3 class="mt-6 text-sm font-medium text-gray-900">Commitment</h3>
+                <p class="mt-2 text-sm text-gray-500">Your success is our priority, and we stand behind every project with unwavering dedication.</p>
+              </div>
+            </div>
+            <div class="sm:flex">
+              <div class="sm:shrink-0">
+                <div class="flow-root">
+                  <img class="h-24 w-28" src="https://tailwindui.com/plus/img/ecommerce/icons/icon-planet-light.svg" alt="">
+                </div>
+              </div>
+              <div class="mt-3 sm:ml-3 sm:mt-0">
+                <h3 class="mt-6 text-sm font-medium text-gray-900">Speed</h3>
+                <p class="mt-2 text-sm text-gray-500">We understand the value of time and deliver exceptional results within agreed timelines.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+
+
+    <div class="bg-gray-50">
+      <div class="mx-auto max-w-7xl py-24 sm:px-2 sm:py-32 lg:px-4">
+        <div class="mx-auto max-w-2xl px-4 lg:max-w-none">
+
+
+          <div class="grid grid-cols-1 items-center gap-x-16 gap-y-10 lg:grid-cols-2">
+            <div>
+              <h2 class="text-4xl font-bold tracking-tight text-gray-900">We built our business on great customer service</h2>
+              <p class="mt-4 text-gray-500">At the beginning at least, but then we realized we could make a lot more money if we kinda stopped caring about that. Our new strategy is to write a bunch of things that look really good in the headlines, then clarify in the small print but hope people don't actually read it.</p>
+            </div>
+            <img src="https://tailwindui.com/plus/img/ecommerce-images/incentives-07-hero.jpg" alt="" class="aspect-[3/2] w-full rounded-lg bg-gray-100 object-cover">
+          </div>
+          
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white">
+      <div class="mx-auto max-w-2xl px-4 py-24 sm:px-6 sm:py-32 lg:max-w-7xl lg:px-8">
+        <div class="mx-auto max-w-3xl text-center">
+          <h2 class="text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl lg:text-6xl">Our Expertise</h2>
+        </div>
+    
+        <div class="mt-16 space-y-16">
+          <div class="flex flex-col-reverse lg:grid lg:grid-cols-12 lg:items-center lg:gap-x-8">
+            <div class="mt-6 lg:col-span-5 lg:col-start-1 lg:row-start-1 lg:mt-0 xl:col-span-4">
+              <h3 class="text-4xl font-bold tracking-tight text-gray-900">Event Photography</h3>
+              <p class="mt-4 text-gray-500">We specialize in capturing the perfect moments at:</p>
+              <ul role="list" class="mt-6 grid grid-cols-1 gap-x-8 gap-y-3 text-base/7 text-gray-500">
+                <li class="flex gap-x-3">
+                  <svg class="h-7 w-5 flex-none" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" data-slot="icon">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z" clip-rule="evenodd" />
+                  </svg>
+                  Personal celebrations and milestones
+                </li>
+                <li class="flex gap-x-3">
+                  <svg class="h-7 w-5 flex-none" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" data-slot="icon">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z" clip-rule="evenodd" />
+                  </svg>
+                  Corporate events and conferences
+                </li>
+                <li class="flex gap-x-3">
+                  <svg class="h-7 w-5 flex-none" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" data-slot="icon">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z" clip-rule="evenodd" />
+                  </svg>
+                  Social gatherings and community functions
+                </li>                
+              </ul>
+            </div>
+            <div class="flex-auto lg:col-span-7 lg:col-start-6 lg:row-start-1 xl:col-span-8 xl:col-start-5">
+              <img src="https://tailwindui.com/plus/img/ecommerce-images/product-feature-07-detail-01.jpg" alt="White canvas laptop sleeve with gray felt interior, silver zipper, and tan leather zipper pull." class="aspect-[5/3] w-full rounded-lg bg-gray-100 object-cover">
+            </div>
+          </div>
+          <div class="flex flex-col-reverse lg:grid lg:grid-cols-12 lg:items-center lg:gap-x-8">
+            <div class="mt-6 lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:mt-0 xl:col-span-4 xl:col-start-9">
+              <h3 class="text-4xl font-bold tracking-tight text-gray-900">Marketing & Advertising</h3>
+              <p class="mt-2 text-gray-500">Creating compelling visual content that helps brands tell their stories and connect with their audience.</p>
+            </div>
+            <div class="flex-auto lg:col-span-7 lg:col-start-1 lg:row-start-1 xl:col-span-8">
+              <img src="https://tailwindui.com/plus/img/ecommerce-images/product-feature-07-detail-02.jpg" alt="Detail of zipper pull with tan leather and silver rivet." class="aspect-[5/3] w-full rounded-lg bg-gray-100 object-cover">
+            </div>
+          </div>
+          <div class="flex flex-col-reverse lg:grid lg:grid-cols-12 lg:items-center lg:gap-x-8">
+            <div class="mt-6 lg:col-span-5 lg:col-start-1 lg:row-start-1 lg:mt-0 xl:col-span-4">
+              <h3 class="text-4xl font-bold tracking-tight text-gray-900">Aerial Photography</h3>
+              <p class="mt-4 text-gray-500">Our licensed drone pilots bring a unique perspective to your projects, offering:</p>
+              <ul role="list" class="mt-6 grid grid-cols-1 gap-x-8 gap-y-3 text-base/7 text-gray-500">
+                <li class="flex gap-x-3">
+                  <svg class="h-7 w-5 flex-none" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" data-slot="icon">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z" clip-rule="evenodd" />
+                  </svg>
+                  Breathtaking aerial views
+                </li>
+                <li class="flex gap-x-3">
+                  <svg class="h-7 w-5 flex-none" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" data-slot="icon">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z" clip-rule="evenodd" />
+                  </svg>
+                  Professional drone photography
+                </li>
+                <li class="flex gap-x-3">
+                  <svg class="h-7 w-5 flex-none" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" data-slot="icon">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z" clip-rule="evenodd" />
+                  </svg>
+                  Specialized aerial documentation
+                </li>                
+              </ul>
+            </div>
+            <div class="flex-auto lg:col-span-7 lg:col-start-6 lg:row-start-1 xl:col-span-8 xl:col-start-5">
+              <img src="https://tailwindui.com/plus/img/ecommerce-images/product-feature-07-detail-01.jpg" alt="White canvas laptop sleeve with gray felt interior, silver zipper, and tan leather zipper pull." class="aspect-[5/3] w-full rounded-lg bg-gray-100 object-cover">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    
+    <div class="bg-white py-24 md:py-32">
+      <div class="mx-auto grid max-w-7xl grid-cols-1 gap-20 px-6 lg:px-8 xl:grid-cols-5">
+        <div class="max-w-2xl xl:col-span-2">
+          <h2 class="text-pretty text-4xl font-semibold tracking-tight text-gray-900 sm:text-5xl">Meet Our Team</h2>
+          <p class="mt-6 text-lg/8 text-gray-600">We're a tight-knit crew of creative visionaries who live and breathe visual storytelling. </p>
+        </div>
+        <ul role="list" class="-mt-12 space-y-12 divide-y divide-gray-200 xl:col-span-3">
+          <li class="flex flex-col gap-10 pt-12 sm:flex-row">
+            <img class="aspect-[4/5] w-52 flex-none rounded-2xl object-cover" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=8&w=1024&h=1024&q=80" alt="">
+            <div class="max-w-xl flex-auto">
+              <h3 class="text-lg/8 font-semibold tracking-tight text-gray-900">John Muthiani</h3>
+              <p class="text-base/7 text-gray-600">Chief Operations Officer</p>
+              <p class="mt-6 text-base/7 text-gray-600">A seasoned photographer and licensed drone pilot, John leads our creative projects with precision and an expert eye for detail. His passion for visual storytelling and technical expertise in aerial photography ensures every project achieves its highest potential.</p>
+              <ul role="list" class="mt-6 flex gap-x-6">
+                <li>
+                  <a href="#" class="text-gray-400 hover:text-gray-500">
+                    <span class="sr-only">X</span>
+                    <svg class="size-5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                      <path d="M11.4678 8.77491L17.2961 2H15.915L10.8543 7.88256L6.81232 2H2.15039L8.26263 10.8955L2.15039 18H3.53159L8.87581 11.7878L13.1444 18H17.8063L11.4675 8.77491H11.4678ZM9.57608 10.9738L8.95678 10.0881L4.02925 3.03974H6.15068L10.1273 8.72795L10.7466 9.61374L15.9156 17.0075H13.7942L9.57608 10.9742V10.9738Z" />
+                    </svg>
+                  </a>
+                </li>
+                <li>
+                  <a href="#" class="text-gray-400 hover:text-gray-500">
+                    <span class="sr-only">LinkedIn</span>
+                    <svg class="size-5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                      <path fill-rule="evenodd" d="M16.338 16.338H13.67V12.16c0-.995-.017-2.277-1.387-2.277-1.39 0-1.601 1.086-1.601 2.207v4.248H8.014v-8.59h2.559v1.174h.037c.356-.675 1.227-1.387 2.526-1.387 2.703 0 3.203 1.778 3.203 4.092v4.711zM5.005 6.575a1.548 1.548 0 11-.003-3.096 1.548 1.548 0 01.003 3.096zm-1.337 9.763H6.34v-8.59H3.667v8.59zM17.668 1H2.328C1.595 1 1 1.581 1 2.298v15.403C1 18.418 1.595 19 2.328 19h15.34c.734 0 1.332-.582 1.332-1.299V2.298C19 1.581 18.402 1 17.668 1z" clip-rule="evenodd" />
+                    </svg>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="flex flex-col gap-10 pt-12 sm:flex-row">
+            <img class="aspect-[4/5] w-52 flex-none rounded-2xl object-cover" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=8&w=1024&h=1024&q=80" alt="">
+            <div class="max-w-xl flex-auto">
+              <h3 class="text-lg/8 font-semibold tracking-tight text-gray-900">Samuel Kimani</h3>
+              <p class="text-base/7 text-gray-600">General Manager</p>
+              <p class="mt-6 text-base/7 text-gray-600">As our Projects Manager, Samuel leads the creation of high-quality visual content. His comprehensive expertise in photography, videography, and aerial imagery enables him to deliver compelling media solutions tailored to each client's unique needs.</p>
+              <ul role="list" class="mt-6 flex gap-x-6">
+                <li>
+                  <a href="#" class="text-gray-400 hover:text-gray-500">
+                    <span class="sr-only">X</span>
+                    <svg class="size-5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                      <path d="M11.4678 8.77491L17.2961 2H15.915L10.8543 7.88256L6.81232 2H2.15039L8.26263 10.8955L2.15039 18H3.53159L8.87581 11.7878L13.1444 18H17.8063L11.4675 8.77491H11.4678ZM9.57608 10.9738L8.95678 10.0881L4.02925 3.03974H6.15068L10.1273 8.72795L10.7466 9.61374L15.9156 17.0075H13.7942L9.57608 10.9742V10.9738Z" />
+                    </svg>
+                  </a>
+                </li>
+                <li>
+                  <a href="#" class="text-gray-400 hover:text-gray-500">
+                    <span class="sr-only">LinkedIn</span>
+                    <svg class="size-5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                      <path fill-rule="evenodd" d="M16.338 16.338H13.67V12.16c0-.995-.017-2.277-1.387-2.277-1.39 0-1.601 1.086-1.601 2.207v4.248H8.014v-8.59h2.559v1.174h.037c.356-.675 1.227-1.387 2.526-1.387 2.703 0 3.203 1.778 3.203 4.092v4.711zM5.005 6.575a1.548 1.548 0 11-.003-3.096 1.548 1.548 0 01.003 3.096zm-1.337 9.763H6.34v-8.59H3.667v8.59zM17.668 1H2.328C1.595 1 1 1.581 1 2.298v15.403C1 18.418 1.595 19 2.328 19h15.34c.734 0 1.332-.582 1.332-1.299V2.298C19 1.581 18.402 1 17.668 1z" clip-rule="evenodd" />
+                    </svg>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="flex flex-col gap-10 pt-12 sm:flex-row">
+            <img class="aspect-[4/5] w-52 flex-none rounded-2xl object-cover" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=8&w=1024&h=1024&q=80" alt="">
+            <div class="max-w-xl flex-auto">
+              <h3 class="text-lg/8 font-semibold tracking-tight text-gray-900">Kingati Eustace</h3>
+              <p class="text-base/7 text-gray-600">Graphic Designer</p>
+              <p class="mt-6 text-base/7 text-gray-600">A talented visual artist who transforms ideas into engaging designs. With an acute attention to detail and mastery of color and typography, Kingati creates striking visuals across print, digital, and branding platforms.</p>
+              <ul role="list" class="mt-6 flex gap-x-6">
+                <li>
+                  <a href="#" class="text-gray-400 hover:text-gray-500">
+                    <span class="sr-only">X</span>
+                    <svg class="size-5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                      <path d="M11.4678 8.77491L17.2961 2H15.915L10.8543 7.88256L6.81232 2H2.15039L8.26263 10.8955L2.15039 18H3.53159L8.87581 11.7878L13.1444 18H17.8063L11.4675 8.77491H11.4678ZM9.57608 10.9738L8.95678 10.0881L4.02925 3.03974H6.15068L10.1273 8.72795L10.7466 9.61374L15.9156 17.0075H13.7942L9.57608 10.9742V10.9738Z" />
+                    </svg>
+                  </a>
+                </li>
+                <li>
+                  <a href="#" class="text-gray-400 hover:text-gray-500">
+                    <span class="sr-only">LinkedIn</span>
+                    <svg class="size-5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                      <path fill-rule="evenodd" d="M16.338 16.338H13.67V12.16c0-.995-.017-2.277-1.387-2.277-1.39 0-1.601 1.086-1.601 2.207v4.248H8.014v-8.59h2.559v1.174h.037c.356-.675 1.227-1.387 2.526-1.387 2.703 0 3.203 1.778 3.203 4.092v4.711zM5.005 6.575a1.548 1.548 0 11-.003-3.096 1.548 1.548 0 01.003 3.096zm-1.337 9.763H6.34v-8.59H3.667v8.59zM17.668 1H2.328C1.595 1 1 1.581 1 2.298v15.403C1 18.418 1.595 19 2.328 19h15.34c.734 0 1.332-.582 1.332-1.299V2.298C19 1.581 18.402 1 17.668 1z" clip-rule="evenodd" />
+                    </svg>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </li>
+    
+          <!-- More people... -->
+        </ul>
+      </div>
+    </div>
+    
+
+    <div class="bg-indigo-100">
+      <div class="mx-auto max-w-7xl px-6 py-24 sm:py-32 lg:flex lg:items-center lg:justify-between lg:px-8">
+        <h2 class="max-w-2xl text-4xl  font-semibold tracking-tight text-gray-900 sm:text-5xl">Ready to elevate your brand?<br>Book your strategy session now.</h2>
+        <div class="mt-10 flex items-center gap-x-6 lg:mt-0 lg:shrink-0">
+          <a href="#" class="rounded-md bg-indigo-600 px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">Book Your Session</a>
+          <a href="#" class="text-sm/6 font-semibold text-gray-900">View Our Work<span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+    
+
+
+    </main>
+
+
+{% endblock %}
