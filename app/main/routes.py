@@ -29,14 +29,7 @@ def load_user(user_id):
 @main_bp.route("/")
 def index():
 
-    images = [
-        "images/novo.jpg",
-        "images/onegrand_3D.jpg",
-        "images/mugs.jpg",
-        "images/pens_gbs.jpg",
-        "images/sterling_capital.jpg",
-    ]
-    return render_template("index.html", images=images)
+    return render_template("index.html")
 
 
 @main_bp.route("/services")
@@ -53,9 +46,13 @@ def about():
 def portfolio():
     return render_template("portfolio.html")
 
+@main_bp.route("/contact_us")
+def contact_us():
+    return render_template("contact_us.html")
 
-@main_bp.route("/start_your_project", methods=['GET', 'POST'])
-def start_your_project():
+
+@main_bp.route("/get_a_quote", methods=['GET', 'POST'])
+def get_a_quote():
     """
     This route handles both displaying the project form and processing form submissions.
     When accessed via GET, it renders the form template.
@@ -109,10 +106,10 @@ def start_your_project():
             # Flash error message
             flash(f'Project information submitted but failed to send email: {e}', 'error')
 
-        return redirect(url_for('start_your_project'))
+        return redirect(url_for('get_a_quote'))  # Redirect to the same route to clear the form
     
     # Render the form template on GET request or if the form is invalid
-    return render_template("start_your_project.html", form=form)
+    return render_template("get_a_quote.html", form=form)
 
 
 

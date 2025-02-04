@@ -24,11 +24,11 @@
 </head>
 
 <body>
-    <div class="relative bg-[#183B59]">
+    <div class="relative bg-[#293886]">
         <header x-data="{ isOpen: false }">
             <div class="relative z-20">
                 <div
-                    class="flex justify-between items-center max-w-6xl mx-auto px-4 py-2 sm:px-6 md:justify-start lg:px-8">
+                    class="flex justify-between items-center max-w-6xl mx-auto px-4 sm:px-6 md:justify-start lg:px-8">
                     
                     <div class="flex justify-start lg:w-0 lg:flex-1">
                         <a href="{{ url_for('main.index') }}">
@@ -40,7 +40,7 @@
     
                     <div class="md:hidden">
                         <button type="button" @click="isOpen = true" x-show="!isOpen"
-                            class="bg-[#183B59]/10 rounded-md p-2 inline-flex items-center justify-center text-gray-300 hover:text-gray-300 hover:bg-white/10 focus:outline-none focus:ring-1 focus:ring-inset focus:ring-green-500"
+                            class="bg-[#183B59]/10 rounded-md p-2 inline-flex items-center justify-center text-gray-300 hover:text-gray-300 hover:bg-white/10 focus:outline-none focus:ring-1 focus:ring-inset focus:bg-[#F68C1E]"
                             aria-expanded="false">
                             <span class="sr-only">Open menu</span>
                             <!-- Heroicon name: outline/menu -->
@@ -53,28 +53,28 @@
                     </div>
                     <nav class="hidden lg:flex space-x-8 justify-end justify-items-center items-center">
                         <a href="{{ url_for('main.index') }}"
-                            class="py-2 px-4 text-base font-medium text-white hover:text-[#7EBF42]">
+                            class="py-2 px-4 text-base font-medium text-white hover:text-[#F68C1E]">
                             Home
                         </a> <a href="{{ url_for('main.about') }}"
-                            class=" py-2 px-4 text-base font-medium text-white hover:text-[#7EBF42]">
+                            class=" py-2 px-4 text-base font-medium text-white hover:text-[#F68C1E]">
                             About
                         </a>
                         <a href="{{ url_for('main.services') }}"
-                            class="py-2 px-4 text-base font-medium text-white hover:text-[#7EBF42]">
+                            class="py-2 px-4 text-base font-medium text-white hover:text-[#F68C1E]">
                             Services
                         </a>
                         <a href="{{ url_for('main.portfolio') }}"
-                            class="py-2 px-4 text-base font-medium text-white hover:text-[#7EBF42]">
+                            class="py-2 px-4 text-base font-medium text-white hover:text-[#F68C1E]">
                             Portfolio
                         </a>
 
-                        <a href="{{ url_for('main.portfolio') }}"
-                            class="py-2 px-4 text-base font-medium text-white hover:text-[#7EBF42]">
+                        <a href="{{ url_for('main.contact_us') }}"
+                            class="py-2 px-4 text-base font-medium text-white hover:text-[#F68C1E]">
                             Contact Us
                         </a>
 
-                        <a href="{{ url_for('main.start_your_project') }}"
-                            class="py-2 px-4 text-base font-medium border rounded-md border-[#7EBF42] text-white hover:text-[#7EBF42]">
+                        <a href="{{ url_for('main.get_a_quote') }}"
+                            class="py-2 px-4 text-base font-medium border rounded-md border-[#F68C1E] text-[#F68C1E] hover:text-[#293886] hover:bg-[#F68C1E]">
                             Get a Quote
                         </a>
                     </nav>
@@ -132,20 +132,20 @@
                                         </div>
                                     </a>
     
-                                    <a href="{{ url_for('main.services') }}" class="-m-3 p-3 flex items-center rounded-lg hover:bg-white/10">
+                                    <a href="{{ url_for('main.portfolio') }}" class="-m-3 p-3 flex items-center rounded-lg hover:bg-white/10">
                                       <div class="text-base font-medium text-gray-300">
                                         Portfolio
                                       </div>
                                     </a>
 
-                                    <a href="{{ url_for('main.services') }}" class="-m-3 p-3 flex items-center rounded-lg hover:bg-white/10">
+                                    <a href="{{ url_for('main.contact_us') }}" class="-m-3 p-3 flex items-center rounded-lg hover:bg-white/10">
                                       <div class="text-base font-medium text-gray-300">
                                         Contact Us
                                       </div>
                                     </a>
     
                             <div class="mt-6">
-                                <a href="{{ url_for('main.start_your_project') }}"
+                                <a href="{{ url_for('main.get_a_quote') }}"
                                     class="w-full flex items-center justify-center bg-gradient-to-r from-green-500 to-green-600 bg-origin-border px-4 py-2 border border-transparent rounded-full shadow-sm text-base font-medium text-white hover:from-green-300 hover:to-green-700">
                                     Get a Quote
                                 </a>
