@@ -2,18 +2,15 @@
 # -*- coding: utf-8 -*-
 
 """
-"""
 
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-
-"""
 """
 
 from datetime import datetime
 from app import db
 
 class Contact(db.Model):
+    __tablename__ = 'contacts'
+
     id = db.Column(db.Integer, primary_key=True)
     first_name = db.Column(db.String(50), nullable=False)
     last_name = db.Column(db.String(50), nullable=False)
@@ -25,4 +22,3 @@ class Contact(db.Model):
     message = db.Column(db.Text, nullable=False)
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
     status = db.Column(db.String(20), default='new')
-

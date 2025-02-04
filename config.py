@@ -14,8 +14,8 @@ class Config:
 
     MAIL_SERVER = os.environ.get('MAIL_SERVER', 'mail.jaribu.org')
     MAIL_PORT = int(os.environ.get('MAIL_PORT', '465'))
-    MAIL_USE_TLS = os.environ.get('MAIL_USE_TLS', 'false').lower() not in ['true', 'on', '1']
-    MAIL_USE_SSL = os.environ.get('MAIL_USE_SSL', 'true').lower() in ['true', 'on', '1']
+    MAIL_USE_TLS = os.environ.get('MAIL_USE_TLS', 'false').lower()
+    MAIL_USE_SSL = os.environ.get('MAIL_USE_SSL', 'true').lower()
     MAIL_USERNAME = os.environ.get('MAIL_USERNAME', 'no-reply@jaribu.org')
     MAIL_PASSWORD = os.environ.get('MAIL_PASSWORD')
 

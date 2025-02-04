@@ -10,11 +10,11 @@ from flask import current_app, render_template, redirect, url_for, flash, reques
 # from flask_sqlalchemy import get_debug_queries
 
 from ..models import Contact
-from ..emails import send_email
+from ..emails import send_email, test_email_connection
 
 from .forms import ContactForm
 from . import main_bp
-from app import db, config
+from app import db
 
 from .. import login_manager
 
@@ -68,7 +68,7 @@ def contact_us():
             db.session.add(contact)
             db.session.commit()
 
-            salesteam_emails = config.SALES_TEAM_EMAILS
+            salesteam_emails = current_app.config['SALES_TEAM_EMAILS']
             print(salesteam_emails)
 
             
@@ -90,7 +90,7 @@ def contact_us():
             )
             
             flash('Thank you for your message! We will get back to you soon.', 'success')
-            return redirect(url_for('main.contact_success'))
+            return redirect(url_for('main.contact_us'))
             
         except Exception as e:
             db.session.rollback()
@@ -134,3 +134,12 @@ def send_test_email():
     except Exception as e:
         current_app.logger.error(f"Failed to send test email: {str(e)}")
         return f"Failed to send test email: {str(e)}"
+
+
+@main_bp.route('/test_email_config')
+def test_email_config():
+    success, message = test_email_connection()
+    return {
+        'success': success,
+        'message': message
+    }
