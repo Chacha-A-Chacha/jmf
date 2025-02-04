@@ -14,6 +14,7 @@ from ..emails import send_email
 
 from .forms import ContactForm
 from . import main_bp
+from app import db, config
 
 from .. import login_manager
 

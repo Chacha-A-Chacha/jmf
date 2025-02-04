@@ -29,14 +29,17 @@ def create_app(config_name="default"):
     app.config.from_object(config[config_name])
     config[config_name].init_app(app)
 
+    # Initialize extensions
+    db.init_app(app)
     migrate.init_app(app, db)
     mail.init_app(app)
-    db.init_app(app)
+    bcrypt.init_app(app)
     login_manager.init_app(app)
 
-    # if app.config['SSL_REDIRECT']:
-    #     from flask_sslify import SSLify
-    #     sslify = SSLify(app)
+    # Enable SSL if configured
+    if app.config['SSL_REDIRECT']:
+        from flask_sslify import SSLify
+        sslify = SSLify(app)
 
     # Register blueprints
     from app.api import api_bp as api_blueprint
