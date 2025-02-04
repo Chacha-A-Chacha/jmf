@@ -20,9 +20,11 @@ class Config:
     MAIL_PASSWORD = os.environ.get('MAIL_PASSWORD')
 
     MAIL_DEFAULT_SENDER = os.environ.get('MAIL_DEFAULT_SENDER') or 'no-reply@jaribu.org'
-    MAIL_SUBJECT_PREFIX = 'Tetnaz Graphics'
-    MAIL_SENDER = 'Tetnaz Graphics <no-reply@jaribu.org>'
+    MAIL_SUBJECT_PREFIX = 'JMF Media'
+    MAIL_SENDER = 'Joy Made Familiar Media <no-reply@jaribu.org>'
     ADMIN = os.environ.get('ADMIN')
+
+    SALES_TEAM_EMAILS = os.environ.get('SALES_TEAM_EMAILS') or ['admin@example.com', 'admin@example.com']
 
     SSL_REDIRECT = False
 
@@ -36,8 +38,7 @@ class Config:
 
 class DevelopmentConfig(Config):
     DEBUG = True
-    SQLALCHEMY_DATABASE_URI = os.environ.get('DEV_DATABASE_URL') or \
-                              'sqlite:///' + os.path.join(basedir, 'data-dev.sqlite')
+    SQLALCHEMY_DATABASE_URI = 'sqlite:///' + os.path.join(basedir, 'data-dev.sqlite')
 
 
 class TestingConfig(Config):

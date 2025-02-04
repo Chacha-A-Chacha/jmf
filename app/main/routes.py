@@ -8,14 +8,13 @@ This is a docstring. Replace this with a description of your program.
 from flask import current_app, render_template, redirect, url_for, flash, request
 # from flask_login import login_required, current_user
 # from flask_sqlalchemy import get_debug_queries
-# from . import main
-from .forms import ProjectFormTwo
-from .. import db
-from ..models import Project
+
+from ..models import Contact
 from ..emails import send_email
 
-
+from .forms import ContactForm
 from . import main_bp
+
 from .. import login_manager
 
 
@@ -46,72 +45,68 @@ def about():
 def portfolio():
     return render_template("portfolio.html")
 
-@main_bp.route("/contact_us")
+@main_bp.route("/contact_us", methods=['GET', 'POST'])
 def contact_us():
-    return render_template("contact_us.html")
+    form = ContactForm()
+    
+    if form.validate_on_submit():
+        try:
+            # Create new contact entry
+            contact = Contact(
+                first_name=form.first_name.data,
+                last_name=form.last_name.data,
+                email=form.email.data,
+                phone_number=form.phone_number.data,
+                service_type=form.service_type.data,
+                project_date=form.project_date.data,
+                budget_range=form.budget_range.data,
+                message=form.message.data
+            )
+            
+            # Save to database
+            db.session.add(contact)
+            db.session.commit()
+
+            salesteam_emails = config.SALES_TEAM_EMAILS
+            print(salesteam_emails)
+
+            
+            # Send notification email to admins
+            admin_emails = salesteam_emails
+            send_email(
+                to=admin_emails,
+                subject='New Contact Form Submission',
+                template='emails/contact_notification',
+                contact=contact
+            )
+            
+            # Send confirmation email to user
+            send_email(
+                to=contact.email,
+                subject='Thank you for contacting JMF Media',
+                template='emails/contact_confirmation',
+                user_name=f"{contact.first_name} {contact.last_name}"
+            )
+            
+            flash('Thank you for your message! We will get back to you soon.', 'success')
+            return redirect(url_for('main.contact_success'))
+            
+        except Exception as e:
+            db.session.rollback()
+            flash('An error occurred. Please try again.', 'error')
+            print(f"Error processing contact form: {str(e)}")
+            
+    return render_template(
+        "contact_us.html",
+        form=form,
+        title="Contact Us - JMF Media"
+    )
 
 
 @main_bp.route("/get_a_quote", methods=['GET', 'POST'])
 def get_a_quote():
-    """
-    This route handles both displaying the project form and processing form submissions.
-    When accessed via GET, it renders the form template.
-    When accessed via POST, it validates and processes the submitted form data.
-    """
-    form = ProjectFormTwo()
-    if form.validate_on_submit():
-        # Save form data to database
-        project = Project(
-            full_name=form.full_name.data,
-            email_address=form.email_address.data,
-            phone_number=form.phone_number.data,
-            company_name=form.company_name.data,
-            company_website=form.company_website.data,
-            project_title=form.project_title.data,
-            project_scope=form.project_scope.data,
-            project_timeline=form.project_timeline.data,
-            budget=form.budget.data,
-            design_preferences=form.design_preferences.data,  # New field for design preferences
-            print_specifications=form.print_specifications.data,  # New field for print specifications
-            additional_notes=form.additional_notes.data,
-        )
-        db.session.add(project)
-        db.session.commit()
-
-        # Send an email to the sales team
-        try:
-            recipient = 'sales@example.com'  # Replace with your sales team email
-            subject = f'New Project Submission: {project.project_title}'
-            body = f"""
-            New project submission received:
-
-            Full Name: {project.full_name}
-            Email Address: {project.email_address}
-            Phone Number: {project.phone_number}
-            Company Name: {project.company_name}
-            Company Website: {project.company_website}
-            Project Title: {project.project_title}
-            Project Scope: {project.project_scope}
-            Project Timeline: {project.project_timeline}
-            Budget: {project.budget}
-            Design Preferences: {project.design_preferences}  # New field
-            Print Specifications: {project.print_specifications}  # New field
-            Additional Notes: {project.additional_notes}
-            """
-            send_email(to=recipient, subject=subject, template='email/test_email', body=body)
-
-            # Flash success message
-            flash('Project information submitted and email sent successfully!', 'success') 
-        except Exception as e:
-            # Flash error message
-            flash(f'Project information submitted but failed to send email: {e}', 'error')
-
-        return redirect(url_for('get_a_quote'))  # Redirect to the same route to clear the form
-    
-    # Render the form template on GET request or if the form is invalid
-    return render_template("get_a_quote.html", form=form)
-
-
+    return redirect(url_for('main.contact_us'))
+   
 
 @main_bp.route('/test_email')
 def test_email():
