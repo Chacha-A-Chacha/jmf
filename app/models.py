@@ -8,6 +8,7 @@
 from datetime import datetime
 from app import db
 
+
 class Contact(db.Model):
     __tablename__ = 'contacts'
 
@@ -20,5 +21,5 @@ class Contact(db.Model):
     project_date = db.Column(db.String(50))
     budget_range = db.Column(db.String(50))
     message = db.Column(db.Text, nullable=False)
-    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    created_at = db.Column(db.DateTime, default=datetime.now)
     status = db.Column(db.String(20), default='new')

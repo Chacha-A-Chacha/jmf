@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; }
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+        .header { background: #4F46E5; color: white; padding: 20px; text-align: center; }
+        .content { padding: 20px; }
+        .footer { text-align: center; padding: 20px; color: #666; }
+        .social-links { text-align: center; padding: 20px; }
+        .social-links a { margin: 0 10px; color: #4F46E5; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Thank You for Contacting JMF Media</h1>
+        </div>
+        <div class="content">
+            <p>Dear {{ user_name }},</p>
+            <p>Thank you for reaching out to JMF Media. We have received your message and one of our team members will get back to you shortly.</p>
+            <p>Here at JMF Media, we pride ourselves on delivering exceptional visual solutions tailored to our clients' needs.</p>
+            <p>While you wait, feel free to:</p>
+            <ul>
+                <li>Browse our portfolio at [Portfolio Link]</li>
+                <li>Follow us on social media for latest updates</li>
+                <li>Check out our blog for photography and videography tips</li>
+            </ul>
+            <p>If you have any immediate questions, you can reach us at:</p>
+            <p>Phone: +254 708 627 567 / +254 733 507 759<br>
+               Email: zoomin@jmf.co.ke</p>
+        </div>
+        <div class="social-links">
+            <a href="#">Instagram</a>
+            <a href="#">Facebook</a>
+            <a href="#">Twitter</a>
+        </div>
+        <div class="footer">
+            <p>© 2024 JMF Media. All rights reserved.</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -21,6 +21,12 @@
     <script src="https://cdn.jsdelivr.net/npm/alpinejs@2.8.2/dist/alpine.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.2.1/flowbite.min.js"></script>
+
+    <style>
+        [x-cloak] {
+            display: none !important;
+        }
+    </style>
 </head>
 
 <body>
@@ -68,10 +74,10 @@
                             Portfolio
                         </a>
 
-                        <a href="{{ url_for('main.contact_us') }}"
+                        <!-- <a href="{{ url_for('main.contact_us') }}"
                             class="py-2 px-4 text-base font-medium text-white hover:text-[#F68C1E]">
                             Contact Us
-                        </a>
+                        </a> -->
 
                         <a href="{{ url_for('main.get_a_quote') }}"
                             class="py-2 px-4 text-base font-medium border rounded-md border-[#F68C1E] text-[#F68C1E] hover:text-[#293886] hover:bg-[#F68C1E]">
@@ -138,11 +144,11 @@
                                       </div>
                                     </a>
 
-                                    <a href="{{ url_for('main.contact_us') }}" class="-m-3 p-3 flex items-center rounded-lg hover:bg-white/10">
+                                    <!-- <a href="{{ url_for('main.contact_us') }}" class="-m-3 p-3 flex items-center rounded-lg hover:bg-white/10">
                                       <div class="text-base font-medium text-gray-300">
                                         Contact Us
                                       </div>
-                                    </a>
+                                    </a> -->
     
                             <div class="mt-6">
                                 <a href="{{ url_for('main.get_a_quote') }}"

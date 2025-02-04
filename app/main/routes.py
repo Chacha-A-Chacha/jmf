@@ -28,7 +28,6 @@ def load_user(user_id):
 
 @main_bp.route("/")
 def index():
-
     return render_template("index.html")
 
 
@@ -46,10 +45,11 @@ def about():
 def portfolio():
     return render_template("portfolio.html")
 
+
 @main_bp.route("/contact_us", methods=['GET', 'POST'])
 def contact_us():
     form = ContactForm()
-    
+
     if form.validate_on_submit():
         try:
             # Create new contact entry
@@ -63,7 +63,7 @@ def contact_us():
                 budget_range=form.budget_range.data,
                 message=form.message.data
             )
-            
+
             # Save to database
             db.session.add(contact)
             db.session.commit()
@@ -71,7 +71,6 @@ def contact_us():
             salesteam_emails = current_app.config['SALES_TEAM_EMAILS']
             print(salesteam_emails)
 
-            
             # Send notification email to admins
             admin_emails = salesteam_emails
             send_email(
@@ -80,7 +79,7 @@ def contact_us():
                 template='emails/contact_notification',
                 contact=contact
             )
-            
+
             # Send confirmation email to user
             send_email(
                 to=contact.email,
@@ -88,15 +87,15 @@ def contact_us():
                 template='emails/contact_confirmation',
                 user_name=f"{contact.first_name} {contact.last_name}"
             )
-            
+
             flash('Thank you for your message! We will get back to you soon.', 'success')
             return redirect(url_for('main.contact_us'))
-            
+
         except Exception as e:
             db.session.rollback()
             flash('An error occurred. Please try again.', 'error')
             print(f"Error processing contact form: {str(e)}")
-            
+
     return render_template(
         "contact_us.html",
         form=form,
@@ -107,15 +106,15 @@ def contact_us():
 @main_bp.route("/get_a_quote", methods=['GET', 'POST'])
 def get_a_quote():
     return redirect(url_for('main.contact_us'))
-   
+
 
 @main_bp.route('/test_email')
 def test_email():
     # Define recipients directly as a list
     recipient_emails = ['admin@example.com', 'admin@example.com']
-    
+
     try:
-        send_email(    
+        send_email(
             to=recipient_emails,  # Pass the list directly
             subject='Test Email',
             template='emails/test_email',  # Ensure this template exists

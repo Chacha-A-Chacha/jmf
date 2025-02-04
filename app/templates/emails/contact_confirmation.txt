@@ -1,0 +1,19 @@
+Thank You for Contacting JMF Media
+
+Dear {{ user_name }},
+
+Thank you for reaching out to JMF Media. We have received your message and one of our team members will get back to you shortly.
+
+Here at JMF Media, we pride ourselves on delivering exceptional visual solutions tailored to our clients' needs.
+
+While you wait, feel free to:
+- Browse our portfolio
+- Follow us on social media for latest updates
+- Check out our blog for photography and videography tips
+
+If you have any immediate questions, you can reach us at:
+Phone: +254 708 627 567 / +254 733 507 759
+Email: zoomin@jmf.co.ke
+
+Best regards,
+The JMF Media Team

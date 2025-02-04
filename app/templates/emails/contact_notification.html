@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; }
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+        .header { background: #4F46E5; color: white; padding: 20px; text-align: center; }
+        .content { padding: 20px; }
+        .footer { text-align: center; padding: 20px; color: #666; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>New Contact Form Submission</h1>
+        </div>
+        <div class="content">
+            <h2>Contact Details:</h2>
+            <p><strong>Name:</strong> {{ contact.first_name }} {{ contact.last_name }}</p>
+            <p><strong>Email:</strong> {{ contact.email }}</p>
+            <p><strong>Phone:</strong> {{ contact.phone_number }}</p>
+            <p><strong>Service Type:</strong> {{ contact.service_type }}</p>
+            <p><strong>Project Date:</strong> {{ contact.project_date }}</p>
+            <p><strong>Budget Range:</strong> {{ contact.budget_range }}</p>
+            <h3>Message:</h3>
+            <p>{{ contact.message }}</p>
+        </div>
+        <div class="footer">
+            <p>This is an automated message from JMF Media Contact System</p>
+        </div>
+    </div>
+</body>
+</html>

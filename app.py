@@ -14,6 +14,7 @@ app = create_app(config_name)
 # This is the application object that Passenger uses
 application = app
 
+
 def init_db():
     with app.app_context():
         print("Creating database tables...")
@@ -23,7 +24,7 @@ def init_db():
         except Exception as e:
             print(f"Error creating database tables: {e}")
 
+
 if __name__ == '__main__':
     init_db()  # Initialize database tables
     app.run(host='0.0.0.0', port=5000)
-    

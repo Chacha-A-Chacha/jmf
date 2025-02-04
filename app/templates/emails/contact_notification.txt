@@ -1,0 +1,14 @@
+New Contact Form Submission
+
+Contact Details:
+Name: {{ contact.first_name }} {{ contact.last_name }}
+Email: {{ contact.email }}
+Phone: {{ contact.phone_number }}
+Service Type: {{ contact.service_type }}
+Project Date: {{ contact.project_date }}
+Budget Range: {{ contact.budget_range }}
+
+Message:
+{{ contact.message }}
+
+This is an automated message from JMF Media Contact System

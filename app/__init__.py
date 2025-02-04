@@ -25,21 +25,41 @@ login_manager.login_view = 'auth.login'  # Specify the login view for authentica
 
 def validate_mail_config(app):
     """Validate mail configuration settings."""
-    
+    app.logger.info("Starting mail configuration validation...")
+
+    # Log current settings
+    app.logger.info(f"Current Mail Settings:")
+    app.logger.info(f"MAIL_USE_SSL: {app.config['MAIL_USE_SSL']} (type: {type(app.config['MAIL_USE_SSL'])})")
+    app.logger.info(f"MAIL_USE_TLS: {app.config['MAIL_USE_TLS']} (type: {type(app.config['MAIL_USE_TLS'])})")
+
+    # Convert string 'true'/'false' to boolean if needed
+    if isinstance(app.config['MAIL_USE_SSL'], str):
+        app.config['MAIL_USE_SSL'] = app.config['MAIL_USE_SSL'].lower() in ['true', 'on', '1']
+    if isinstance(app.config['MAIL_USE_TLS'], str):
+        app.config['MAIL_USE_TLS'] = app.config['MAIL_USE_TLS'].lower() in ['true', 'on', '1']
+
     if app.config['MAIL_USE_SSL'] and app.config['MAIL_USE_TLS']:
         app.logger.error("Invalid configuration: Cannot use both SSL and TLS simultaneously")
-        return False
-        
+        # Instead of returning False, let's fix it
+        app.logger.info("Automatically fixing configuration: Disabling TLS, using SSL only")
+        app.config['MAIL_USE_TLS'] = False
+
     if app.config['MAIL_USE_SSL'] and app.config['MAIL_PORT'] != 465:
         app.logger.warning(f"Unusual port {app.config['MAIL_PORT']} for SSL (standard is 465)")
-        
-    if app.config['MAIL_USE_TLS'] and app.config['MAIL_PORT'] != 587:
-        app.logger.warning(f"Unusual port {app.config['MAIL_PORT']} for TLS (standard is 587)")
-        
+        app.logger.info("Setting port to 465 for SSL")
+        app.config['MAIL_PORT'] = 465
+
     if not app.config['MAIL_USERNAME'] or not app.config['MAIL_PASSWORD']:
         app.logger.error("Mail credentials not configured")
         return False
-        
+
+    # Log final configuration after fixes
+    app.logger.info("Final mail configuration:")
+    app.logger.info(f"MAIL_SERVER: {app.config['MAIL_SERVER']}")
+    app.logger.info(f"MAIL_PORT: {app.config['MAIL_PORT']}")
+    app.logger.info(f"MAIL_USE_SSL: {app.config['MAIL_USE_SSL']}")
+    app.logger.info(f"MAIL_USE_TLS: {app.config['MAIL_USE_TLS']}")
+
     return True
 
 
@@ -56,7 +76,7 @@ def create_app(config_name="default"):
     if not validate_mail_config(app):
         app.logger.error("Mail configuration validation failed!")
     mail.init_app(app)
-    
+
     bcrypt.init_app(app)
     login_manager.init_app(app)
 

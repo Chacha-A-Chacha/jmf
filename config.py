@@ -12,16 +12,16 @@ basedir = os.path.abspath(os.path.dirname(__file__))
 class Config:
     SECRET_KEY = os.environ.get('SECRET_KEY') or 'hard to guess string'
 
-    MAIL_SERVER = os.environ.get('MAIL_SERVER', 'mail.jaribu.org')
-    MAIL_PORT = int(os.environ.get('MAIL_PORT', '465'))
-    MAIL_USE_TLS = os.environ.get('MAIL_USE_TLS', 'false').lower()
-    MAIL_USE_SSL = os.environ.get('MAIL_USE_SSL', 'true').lower()
-    MAIL_USERNAME = os.environ.get('MAIL_USERNAME', 'no-reply@jaribu.org')
+    MAIL_SERVER = os.environ.get('MAIL_SERVER')
+    MAIL_PORT = int(os.environ.get('MAIL_PORT', '465'))  # Changed to 587 for TLS
+    MAIL_USE_TLS = os.environ.get('MAIL_USE_TLS', 'false').lower()  # Set to true
+    MAIL_USE_SSL = os.environ.get('MAIL_USE_SSL', 'true').lower()  # Set to false
+    MAIL_USERNAME = os.environ.get('MAIL_USERNAME', 'no-reply@jmf.co.ke')
     MAIL_PASSWORD = os.environ.get('MAIL_PASSWORD')
 
-    MAIL_DEFAULT_SENDER = os.environ.get('MAIL_DEFAULT_SENDER') or 'no-reply@jaribu.org'
+    MAIL_DEFAULT_SENDER = os.environ.get('MAIL_DEFAULT_SENDER') or 'no-reply@jmf.co.ke'
     MAIL_SUBJECT_PREFIX = 'JMF Media'
-    MAIL_SENDER = 'Joy Made Familiar Media <no-reply@jaribu.org>'
+    MAIL_SENDER = 'Joy Made Familiar Media <no-reply@jmf.co.ke>'
     ADMIN = os.environ.get('ADMIN')
 
     SALES_TEAM_EMAILS = os.environ.get('SALES_TEAM_EMAILS') or ['admin@example.com', 'admin@example.com']
