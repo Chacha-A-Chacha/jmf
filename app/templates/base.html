@@ -18,6 +18,8 @@
 
     <title>Joy Made Familiar Media</title>
     <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='/src/css/output.css') }}">
+    <link href="https://cdn.jsdelivr.net/npm/keen-slider@6.8.6/keen-slider.min.css" rel="stylesheet" />
+
     <script src="https://cdn.jsdelivr.net/npm/alpinejs@2.8.2/dist/alpine.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.2.1/flowbite.min.js"></script>
@@ -34,13 +36,13 @@
         <header x-data="{ isOpen: false }">
             <div class="relative z-20">
                 <div
-                    class="flex justify-between items-center max-w-6xl mx-auto px-4 sm:px-6 md:justify-start lg:px-8">
+                    class="flex justify-between items-center max-w-7xl mx-auto px-4 sm:px-6 md:justify-start lg:px-8">
                     
                     <div class="flex justify-start lg:w-0 lg:flex-1">
                         <a href="{{ url_for('main.index') }}">
                             <span class="sr-only">Joy Made Familiar Media</span>
                             <!-- Logo -->
-                            <img class=" text-[#7EBF42] h-24 w-auto sm:h-28" src="{{ url_for('static', filename='/img/tetnaz_logo.webp') }}" alt="" />
+                            <img class="h-16 w-auto sm:h-20 py-2" src="{{ url_for('static', filename='/img/logo/logo_fullmdpi.svg') }}" alt="" />
                         </a>
                     </div>
     
@@ -98,7 +100,7 @@
                             <div class="flex items-center justify-between">
                                 <div>
                                     <!-- TO DO -->
-                                    <img class="h-16 w-auto" src="{{ url_for('static', filename='/img/tetnaz_logo.webp') }}"
+                                    <img class="h-16 w-auto" src="{{ url_for('static', filename='/img/logo/logomarkmdpi.svg') }}"
                                         alt="Joy Made Familiar Media Logo" />
                                 </div>
                                 <div class="-mr-2">
