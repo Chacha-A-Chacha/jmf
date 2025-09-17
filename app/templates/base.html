@@ -5,18 +5,156 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="Joy Made Familiar Media">
-    <meta name="keywords" content="Joy Made Familiar Media, Tetnaz, Graphics">
-    <meta name="author" content="Joy Made Familiar Media">
-    <meta name="robots" content="index, follow">
-    <meta name="revisit-after" content="3 month">
-    <meta name="language" content="English">
-    <meta name="generator" content="Joy Made Familiar Media">
-    <meta name="theme-color" content="#000000">
-    <meta name="msapplication-navbutton-color" content="#000000">
-    <meta name="apple-mobile-web-app-status-bar-style" content="#000000">
+    {% set page_configs = {
+        'main.index': {
+            'title': 'JMF Media - Professional Photography, Videography & Drone Services in Nairobi',
+            'description': 'Capturing moments that matter. Professional photography, videography, and drone services in Nairobi, Kenya. Transform your vision into stunning visual reality with JMF Media.',
+            'keywords': 'photography Nairobi, videography Kenya, drone services, aerial photography, event photography, commercial photography, wedding photography, corporate events',
+            'og_title': 'JMF Media - Capturing Moments That Matter',
+            'og_description': 'Professional Photography, Videography & Drone Services in Nairobi, Kenya',
+            'og_type': 'website',
+            'schema_type': 'Organization'
+        },
+        'main.about': {
+            'title': 'About JMF Media - Our Story, Team & Values | Professional Media Services',
+            'description': 'Learn about JMF Media\'s journey in visual storytelling. Meet our expert team led by John Muthiani, Samuel Kimani, and Kingati Eustace. Excellence, passion, and collaboration drive us.',
+            'keywords': 'JMF Media team, John Muthiani photographer, Samuel Kimani, Kingati Eustace designer, photography company Nairobi, media company Kenya',
+            'og_title': 'About JMF Media - Life Through The Lens',
+            'og_description': 'Meet the creative minds behind JMF Media. Our story of turning moments into masterpieces through excellence and passion.',
+            'og_type': 'about',
+            'schema_type': 'AboutPage'
+        },
+        'main.services': {
+            'title': 'Professional Media Services - Photography, Videography, Drone & Design | JMF Media',
+            'description': 'Comprehensive media services: Event photography, commercial videography, aerial drone footage, and graphic design. All your visual needs under one roof in Nairobi.',
+            'keywords': 'photography services, videography services, drone photography, aerial videography, graphic design, commercial photography, event coverage, marketing videos',
+            'og_title': 'JMF Media Services - Turning Moments into Masterpieces',
+            'og_description': 'Professional photography, videography, drone services, and design solutions in Nairobi, Kenya',
+            'og_type': 'service',
+            'schema_type': 'Service'
+        },
+        'main.portfolio': {
+            'title': 'JMF Media Portfolio - Photography, Videography & Drone Work | Nairobi Kenya',
+            'description': 'Explore our portfolio of stunning photography, videography, and drone work. See how we capture stories that matter for clients across Kenya.',
+            'keywords': 'photography portfolio, videography portfolio, drone photography examples, aerial footage, event photography gallery, commercial photography work',
+            'og_title': 'JMF Media Portfolio - Capturing Stories That Matter',
+            'og_description': 'Explore our visual journey through photography, videography, and drone services across various projects',
+            'og_type': 'website',
+            'schema_type': 'CreativeWork'
+        },
+        'main.contact_us': {
+            'title': 'Contact JMF Media - Get Your Quote | Professional Photography & Videography Services',
+            'description': 'Ready to create something beautiful? Contact JMF Media for professional photography, videography, and drone services. Located in Roysambu, Nairobi. Get your free quote today.',
+            'keywords': 'contact JMF Media, photography quote, videography quote, drone services quote, Nairobi photographer contact, Roysambu media services',
+            'og_title': 'Contact JMF Media - Let\'s Create Something Beautiful Together',
+            'og_description': 'Get in touch for professional photography, videography, and drone services in Nairobi, Kenya',
+            'og_type': 'contact',
+            'schema_type': 'ContactPage'
+        },
+        'main.get_a_quote': {
+            'title': 'Get a Quote - JMF Media Professional Services | Photography, Videography & Drone',
+            'description': 'Get a customized quote for your photography, videography, or drone project. Professional media services tailored to your needs and budget in Nairobi, Kenya.',
+            'keywords': 'photography quote, videography quote, drone services pricing, media services quote, professional photography rates Nairobi',
+            'og_title': 'Get a Quote - JMF Media Services',
+            'og_description': 'Request a customized quote for professional photography, videography, and drone services',
+            'og_type': 'service',
+            'schema_type': 'Offer'
+        }
+    } %}
 
-    <title>Joy Made Familiar Media</title>
+    {% set current_config = page_configs.get(request.endpoint, page_configs['main.index']) %}
+
+    <title>{{ current_config.title }}</title>
+    <meta name="description" content="{{ current_config.description }}">
+    <meta name="keywords" content="{{ current_config.keywords }}">
+    <meta name="author" content="JMF Media - Joy Made Familiar Media">
+    <meta name="robots" content="index, follow">
+    <meta name="revisit-after" content="7 days">
+    <meta name="language" content="English">
+    <meta name="generator" content="JMF Media">
+    <meta name="theme-color" content="#293886">
+    <meta name="msapplication-navbutton-color" content="#293886">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=yes">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="{{ request.url }}">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="{{ current_config.og_type }}">
+    <meta property="og:url" content="{{ request.url }}">
+    <meta property="og:title" content="{{ current_config.og_title }}">
+    <meta property="og:description" content="{{ current_config.og_description }}">
+    <meta property="og:image" content="{{ url_for('static', filename='img/logo/logo_fullmdpi.svg', _external=True) }}">
+    <meta property="og:image:alt" content="JMF Media Logo">
+    <meta property="og:site_name" content="JMF Media">
+    <meta property="og:locale" content="en_KE">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="{{ request.url }}">
+    <meta property="twitter:title" content="{{ current_config.og_title }}">
+    <meta property="twitter:description" content="{{ current_config.og_description }}">
+    <meta property="twitter:image" content="{{ url_for('static', filename='img/logo/logo_fullmdpi.svg', _external=True) }}">
+    <meta property="twitter:image:alt" content="JMF Media Logo">
+    <meta property="twitter:creator" content="@JMFMedia">
+    <meta property="twitter:site" content="@JMFMedia">
+    
+    <!-- Business/Location Meta -->
+    <meta name="geo.region" content="KE-30">
+    <meta name="geo.placename" content="Nairobi">
+    <meta name="geo.position" content="-1.2921;36.8219">
+    <meta name="ICBM" content="-1.2921,36.8219">
+    
+    <!-- Schema.org structured data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "{{ current_config.schema_type }}",
+      "name": "JMF Media - Joy Made Familiar Media",
+      "description": "{{ current_config.description }}",
+      "url": "{{ request.url }}",
+      "logo": "{{ url_for('static', filename='img/logo/logo_fullmdpi.svg', _external=True) }}",
+      "sameAs": [
+        "https://facebook.com/jmfmedia",
+        "https://instagram.com/jmfmedia", 
+        "https://twitter.com/jmfmedia"
+      ],
+      {% if current_config.schema_type == 'Organization' %}
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Roysambu",
+        "addressLocality": "Nairobi",
+        "addressCountry": "KE"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+254708627567",
+        "contactType": "customer service",
+        "email": "zoomin@jmf.co.ke"
+      },
+      "founder": [
+        {
+          "@type": "Person",
+          "name": "John Muthiani",
+          "jobTitle": "Chief Operations Officer"
+        }
+      ],
+      {% endif %}
+      "serviceArea": {
+        "@type": "Place",
+        "name": "Nairobi, Kenya"
+      }
+    }
+    </script>
+    
+    <!-- Favicon and Apple Touch Icons -->
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='img/logo/favicon.ico') }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='img/logo/apple-touch-icon.png') }}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='img/logo/favicon-32x32.png') }}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', filename='img/logo/favicon-16x16.png') }}">
+    
     <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='/src/css/output.css') }}">
     <link href="https://cdn.jsdelivr.net/npm/keen-slider@6.8.6/keen-slider.min.css" rel="stylesheet" />
 
@@ -27,6 +165,42 @@
     <style>
         [x-cloak] {
             display: none !important;
+        }
+        
+        /* Active navigation styles */
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 50%;
+            background-color: #F68C1E;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        
+        .nav-link.active {
+            color: #F68C1E !important;
+        }
+        
+        .nav-link.active::after {
+            width: 100%;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        /* Mobile nav active styles */
+        .mobile-nav-link.active {
+            color: #F68C1E !important;
+            background-color: rgba(246, 140, 30, 0.1);
         }
     </style>
 </head>
@@ -42,7 +216,7 @@
                         <a href="{{ url_for('main.index') }}">
                             <span class="sr-only">Joy Made Familiar Media</span>
                             <!-- Logo -->
-                            <img class="h-16 w-auto sm:h-20 py-2" src="{{ url_for('static', filename='/img/logo/logo_fullmdpi.svg') }}" alt="" />
+                            <img class="h-16 w-auto sm:h-20 py-2" src="{{ url_for('static', filename='/img/logo/logo_fullmdpi.svg') }}" alt="JMF Media Logo" />
                         </a>
                     </div>
     
@@ -61,25 +235,21 @@
                     </div>
                     <nav class="hidden lg:flex space-x-8 justify-end justify-items-center items-center">
                         <a href="{{ url_for('main.index') }}"
-                            class="py-2 px-4 text-base font-medium text-white hover:text-[#F68C1E]">
+                            class="nav-link py-2 px-4 text-base font-medium text-white hover:text-[#F68C1E] {{ 'active' if request.endpoint == 'main.index' else '' }}">
                             Home
-                        </a> <a href="{{ url_for('main.about') }}"
-                            class=" py-2 px-4 text-base font-medium text-white hover:text-[#F68C1E]">
+                        </a> 
+                        <a href="{{ url_for('main.about') }}"
+                            class="nav-link py-2 px-4 text-base font-medium text-white hover:text-[#F68C1E] {{ 'active' if request.endpoint == 'main.about' else '' }}">
                             About
                         </a>
                         <a href="{{ url_for('main.services') }}"
-                            class="py-2 px-4 text-base font-medium text-white hover:text-[#F68C1E]">
+                            class="nav-link py-2 px-4 text-base font-medium text-white hover:text-[#F68C1E] {{ 'active' if request.endpoint == 'main.services' else '' }}">
                             Services
                         </a>
                         <a href="{{ url_for('main.portfolio') }}"
-                            class="py-2 px-4 text-base font-medium text-white hover:text-[#F68C1E]">
+                            class="nav-link py-2 px-4 text-base font-medium text-white hover:text-[#F68C1E] {{ 'active' if request.endpoint == 'main.portfolio' else '' }}">
                             Portfolio
                         </a>
-
-                        <!-- <a href="{{ url_for('main.contact_us') }}"
-                            class="py-2 px-4 text-base font-medium text-white hover:text-[#F68C1E]">
-                            Contact Us
-                        </a> -->
 
                         <a href="{{ url_for('main.get_a_quote') }}"
                             class="py-2 px-4 text-base font-medium border rounded-md border-[#F68C1E] text-[#F68C1E] hover:text-[#293886] hover:bg-[#F68C1E]">
@@ -120,37 +290,33 @@
                             <div class="mt-6">
                                 <nav class="grid grid-cols-1 gap-7">
                                     <a href="{{ url_for('main.index') }}"
-                                        class="-m-3 p-3 flex items-center rounded-lg hover:bg-white/10">
+                                        class="mobile-nav-link -m-3 p-3 flex items-center rounded-lg hover:bg-white/10 {{ 'active' if request.endpoint == 'main.index' else '' }}">
                                         <div class="text-base font-medium text-gray-300">
                                             Home
                                         </div>
                                     </a>
     
                                     <a href="{{ url_for('main.about') }}"
-                                        class="-m-3 p-3 flex items-center rounded-lg hover:bg-white/10">
-                                        <div class="text-base font-medium text-gray-300 ">
+                                        class="mobile-nav-link -m-3 p-3 flex items-center rounded-lg hover:bg-white/10 {{ 'active' if request.endpoint == 'main.about' else '' }}">
+                                        <div class="text-base font-medium text-gray-300">
                                             About
                                         </div>
                                     </a>
     
                                     <a href="{{ url_for('main.services') }}"
-                                        class="-m-3 p-3 flex items-center rounded-lg hover:bg-white/10">
+                                        class="mobile-nav-link -m-3 p-3 flex items-center rounded-lg hover:bg-white/10 {{ 'active' if request.endpoint == 'main.services' else '' }}">
                                         <div class="text-base font-medium text-gray-300">
                                             Services
                                         </div>
                                     </a>
     
-                                    <a href="{{ url_for('main.portfolio') }}" class="-m-3 p-3 flex items-center rounded-lg hover:bg-white/10">
+                                    <a href="{{ url_for('main.portfolio') }}" 
+                                        class="mobile-nav-link -m-3 p-3 flex items-center rounded-lg hover:bg-white/10 {{ 'active' if request.endpoint == 'main.portfolio' else '' }}">
                                       <div class="text-base font-medium text-gray-300">
                                         Portfolio
                                       </div>
                                     </a>
-
-                                    <!-- <a href="{{ url_for('main.contact_us') }}" class="-m-3 p-3 flex items-center rounded-lg hover:bg-white/10">
-                                      <div class="text-base font-medium text-gray-300">
-                                        Contact Us
-                                      </div>
-                                    </a> -->
+                                </nav>
     
                             <div class="mt-6">
                                 <a href="{{ url_for('main.get_a_quote') }}"
@@ -175,19 +341,19 @@
         <div class="mx-auto max-w-7xl overflow-hidden px-6 py-20 sm:py-24 lg:px-8">
           <nav class="-mb-6 columns-2 sm:flex sm:justify-center sm:space-x-12" aria-label="Footer">
             <div class="pb-6">
-              <a href="#" class="text-sm leading-6 text-gray-300 hover:text-white">Home</a>
+              <a href="{{ url_for('main.index') }}" class="text-sm leading-6 text-gray-300 hover:text-white">Home</a>
             </div>
             <div class="pb-6">
-              <a href="#" class="text-sm leading-6 text-gray-300 hover:text-white">About</a>
+              <a href="{{ url_for('main.about') }}" class="text-sm leading-6 text-gray-300 hover:text-white">About</a>
             </div>
             <div class="pb-6">
-              <a href="#" class="text-sm leading-6 text-gray-300 hover:text-white">Services</a>
+              <a href="{{ url_for('main.services') }}" class="text-sm leading-6 text-gray-300 hover:text-white">Services</a>
             </div>
             <div class="pb-6">
-              <a href="#" class="text-sm leading-6 text-gray-300 hover:text-white">Portfolio</a>
+              <a href="{{ url_for('main.portfolio') }}" class="text-sm leading-6 text-gray-300 hover:text-white">Portfolio</a>
             </div>
             <div class="pb-6">
-              <a href="#" class="text-sm leading-6 text-gray-300 hover:text-white">Contact Us</a>
+              <a href="{{ url_for('main.contact_us') }}" class="text-sm leading-6 text-gray-300 hover:text-white">Contact Us</a>
             </div>
             <div class="pb-6">
               <a href="#" class="text-sm leading-6 text-gray-300 hover:text-white">FAQs</a>
@@ -260,7 +426,5 @@
       
     </div>
     
-   
-   
-
+</body>
 </html>
