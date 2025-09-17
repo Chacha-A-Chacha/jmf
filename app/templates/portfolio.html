@@ -6,7 +6,7 @@
 <div class="relative isolate overflow-hidden bg-gray-900 py-24 sm:py-32">
   <div class="absolute inset-0">
     <img src="{{ url_for("static", filename="img/images/photo_70_2025-02-01_20-27-23.jpg") }}" alt=""
-      class="absolute inset-0 -z-10 size-full object-cover object-top">
+      class="absolute inset-0 -z-10 size-full object-cover object-center">
     <div class="absolute inset-0 bg-[#293886]/70 mix-blend-multiply"></div>
   </div>
 
@@ -43,183 +43,97 @@
       <div x-data="{
         activeTab: 1,
         setActiveTab(tab) {
-            this.activeTab = tab
+            this.activeTab = tab;
+            // Scroll to the beginning of tab content
+            this.$nextTick(() => {
+                if (this.$refs.tabContent) {
+                    this.$refs.tabContent.scrollIntoView({ 
+                        behavior: 'smooth', 
+                        block: 'start' 
+                    });
+                }
+            });
         }
-    }" class="mt-16 w-full">
+      }" class="mt-16 w-full">
 
-        <div class="block">
-          <nav class="isolate flex divide-x divide-gray-200 rounded-lg shadow" aria-label="Tabs">
-            <button @click="setActiveTab(1)"
-              :class="{'text-gray-900': activeTab === 1, 'text-gray-500': activeTab !== 1}"
-              class="group relative min-w-0 flex-1 overflow-hidden rounded-l-lg bg-white px-4 py-4 text-center text-sm font-medium hover:bg-gray-50 hover:text-gray-700 focus:z-10">
-              <span>Photography</span>
-              <span aria-hidden="true" :class="{'bg-[#293886]': activeTab === 1, 'bg-transparent': activeTab !== 1}"
-                class="absolute inset-x-0 bottom-0 h-0.5"></span>
-            </button>
-            <button @click="setActiveTab(2)"
-              :class="{'text-gray-900': activeTab === 2, 'text-gray-500': activeTab !== 2}"
-              class="group relative min-w-0 flex-1 overflow-hidden bg-white px-4 py-4 text-center text-sm font-medium hover:bg-gray-50 hover:text-gray-700 focus:z-10">
-              <span>Videography</span>
-              <span aria-hidden="true" :class="{'bg-[#293886]': activeTab === 2, 'bg-transparent': activeTab !== 2}"
-                class="absolute inset-x-0 bottom-0 h-0.5"></span>
-            </button>
-            <button @click="setActiveTab(3)"
-              :class="{'text-gray-900': activeTab === 3, 'text-gray-500': activeTab !== 3}"
-              class="group relative min-w-0 flex-1 overflow-hidden bg-white px-4 py-4 text-center text-sm font-medium hover:bg-gray-50 hover:text-gray-700 focus:z-10">
-              <span>Drone Services</span>
-              <span aria-hidden="true" :class="{'bg-[#293886]': activeTab === 3, 'bg-transparent': activeTab !== 3}"
-                class="absolute inset-x-0 bottom-0 h-0.5"></span>
-            </button>
-            <button @click="setActiveTab(4)"
-              :class="{'text-gray-900': activeTab === 4, 'text-gray-500': activeTab !== 4}"
-              class="group relative min-w-0 flex-1 overflow-hidden rounded-r-lg bg-white px-4 py-4 text-center text-sm font-medium hover:bg-gray-50 hover:text-gray-700 focus:z-10">
-              <span>Design</span>
-              <span aria-hidden="true" :class="{'bg-[#293886]': activeTab === 4, 'bg-transparent': activeTab !== 4}"
-                class="absolute inset-x-0 bottom-0 h-0.5"></span>
-            </button>
-          </nav>
-        </div>
-
-        <div class="block">
+        <!-- Single Responsive Sticky Navigation -->
+        <div class="mb-8 sticky top-4 z-50">
           <nav 
-            class="sticky top-0 z-50 isolate flex divide-x divide-gray-200 
-                  rounded-lg bg-white shadow-md"
-            aria-label="Tabs"
+            x-ref="tabNavigation"
+            class="isolate flex divide-x divide-gray-200 
+                  rounded-lg bg-white shadow-lg border border-gray-200 mx-auto"
+            aria-label="Portfolio Tabs"
           >
-            <!-- Photography -->
+            <!-- Photography Tab -->
             <button @click="setActiveTab(1)"
-              :class="{'text-gray-900': activeTab === 1, 'text-gray-500': activeTab !== 1}"
+              :class="{
+                'text-white bg-[#293886] hover:bg-[#1e2a5e]': activeTab === 1, 
+                'text-gray-500 bg-white hover:bg-gray-50 hover:text-gray-700': activeTab !== 1
+              }"
               class="group relative min-w-0 flex-1 overflow-hidden 
-                    px-2 py-2 text-xs sm:px-3 sm:py-3 sm:text-sm md:px-4 md:py-4 md:text-base 
-                    text-center font-medium hover:bg-gray-50 hover:text-gray-700 focus:z-10 rounded-l-lg"
+                    px-2 py-2 text-xs sm:px-3 sm:py-3 sm:text-sm lg:px-4 lg:py-4 lg:text-base 
+                    text-center font-medium focus:z-10 rounded-l-lg
+                    transition-all duration-200 ease-in-out"
             >
               <span>Photography</span>
-              <span aria-hidden="true" 
-                :class="{'bg-[#293886]': activeTab === 1, 'bg-transparent': activeTab !== 1}"
-                class="absolute inset-x-0 bottom-0 h-0.5"
-              ></span>
             </button>
 
-            <!-- Videography -->
+            <!-- Videography Tab -->
             <button @click="setActiveTab(2)"
-              :class="{'text-gray-900': activeTab === 2, 'text-gray-500': activeTab !== 2}"
+              :class="{
+                'text-white bg-[#293886] hover:bg-[#1e2a5e]': activeTab === 2, 
+                'text-gray-500 bg-white hover:bg-gray-50 hover:text-gray-700': activeTab !== 2
+              }"
               class="group relative min-w-0 flex-1 overflow-hidden 
-                    px-2 py-2 text-xs sm:px-3 sm:py-3 sm:text-sm md:px-4 md:py-4 md:text-base 
-                    text-center font-medium hover:bg-gray-50 hover:text-gray-700 focus:z-10"
+                    px-2 py-2 text-xs sm:px-3 sm:py-3 sm:text-sm lg:px-4 lg:py-4 lg:text-base 
+                    text-center font-medium focus:z-10
+                    transition-all duration-200 ease-in-out"
             >
               <span>Videography</span>
-              <span aria-hidden="true" 
-                :class="{'bg-[#293886]': activeTab === 2, 'bg-transparent': activeTab !== 2}"
-                class="absolute inset-x-0 bottom-0 h-0.5"
-              ></span>
             </button>
 
-            <!-- Drone Services -->
+            <!-- Drone Services Tab -->
             <button @click="setActiveTab(3)"
-              :class="{'text-gray-900': activeTab === 3, 'text-gray-500': activeTab !== 3}"
+              :class="{
+                'text-white bg-[#293886] hover:bg-[#1e2a5e]': activeTab === 3, 
+                'text-gray-500 bg-white hover:bg-gray-50 hover:text-gray-700': activeTab !== 3
+              }"
               class="group relative min-w-0 flex-1 overflow-hidden 
-                    px-2 py-2 text-xs sm:px-3 sm:py-3 sm:text-sm md:px-4 md:py-4 md:text-base 
-                    text-center font-medium hover:bg-gray-50 hover:text-gray-700 focus:z-10"
+                    px-2 py-2 text-xs sm:px-3 sm:py-3 sm:text-sm lg:px-4 lg:py-4 lg:text-base 
+                    text-center font-medium focus:z-10
+                    transition-all duration-200 ease-in-out"
             >
               <span>Drone Services</span>
-              <span aria-hidden="true" 
-                :class="{'bg-[#293886]': activeTab === 3, 'bg-transparent': activeTab !== 3}"
-                class="absolute inset-x-0 bottom-0 h-0.5"
-              ></span>
             </button>
 
-            <!-- Design -->
+            <!-- Design Tab -->
             <button @click="setActiveTab(4)"
-              :class="{'text-gray-900': activeTab === 4, 'text-gray-500': activeTab !== 4}"
+              :class="{
+                'text-white bg-[#293886] hover:bg-[#1e2a5e]': activeTab === 4, 
+                'text-gray-500 bg-white hover:bg-gray-50 hover:text-gray-700': activeTab !== 4
+              }"
               class="group relative min-w-0 flex-1 overflow-hidden 
-                    px-2 py-2 text-xs sm:px-3 sm:py-3 sm:text-sm md:px-4 md:py-4 md:text-base 
-                    text-center font-medium hover:bg-gray-50 hover:text-gray-700 focus:z-10 rounded-r-lg"
+                    px-2 py-2 text-xs sm:px-3 sm:py-3 sm:text-sm lg:px-4 lg:py-4 lg:text-base 
+                    text-center font-medium focus:z-10 rounded-r-lg
+                    transition-all duration-200 ease-in-out"
             >
               <span>Design</span>
-              <span aria-hidden="true" 
-                :class="{'bg-[#293886]': activeTab === 4, 'bg-transparent': activeTab !== 4}"
-                class="absolute inset-x-0 bottom-0 h-0.5"
-              ></span>
             </button>
           </nav>
         </div>
-
-
-        <div class="block">
-  <nav 
-    class="sticky top-0 z-50 isolate flex divide-x divide-gray-200 
-           rounded-lg bg-white shadow-md"
-    aria-label="Tabs"
-  >
-    <!-- Photography -->
-    <button @click="setActiveTab(1)"
-      :class="{'text-gray-900': activeTab === 1, 'text-gray-500': activeTab !== 1}"
-      class="group relative min-w-0 flex-1 overflow-hidden 
-             px-2 py-2 text-xs sm:px-3 sm:py-3 sm:text-sm md:px-4 md:py-4 md:text-base 
-             text-center font-medium hover:bg-gray-50 hover:text-gray-700 focus:z-10 rounded-l-lg"
-    >
-      <span>Photography</span>
-      <span aria-hidden="true" 
-        :class="{'bg-[#293886]': activeTab === 1, 'bg-transparent': activeTab !== 1}"
-        class="absolute inset-x-0 bottom-0 h-0.5"
-      ></span>
-    </button>
-
-    <!-- Videography -->
-    <button @click="setActiveTab(2)"
-      :class="{'text-gray-900': activeTab === 2, 'text-gray-500': activeTab !== 2}"
-      class="group relative min-w-0 flex-1 overflow-hidden 
-             px-2 py-2 text-xs sm:px-3 sm:py-3 sm:text-sm md:px-4 md:py-4 md:text-base 
-             text-center font-medium hover:bg-gray-50 hover:text-gray-700 focus:z-10"
-    >
-      <span>Videography</span>
-      <span aria-hidden="true" 
-        :class="{'bg-[#293886]': activeTab === 2, 'bg-transparent': activeTab !== 2}"
-        class="absolute inset-x-0 bottom-0 h-0.5"
-      ></span>
-    </button>
-
-    <!-- Drone Services -->
-    <button @click="setActiveTab(3)"
-      :class="{'text-gray-900': activeTab === 3, 'text-gray-500': activeTab !== 3}"
-      class="group relative min-w-0 flex-1 overflow-hidden 
-             px-2 py-2 text-xs sm:px-3 sm:py-3 sm:text-sm md:px-4 md:py-4 md:text-base 
-             text-center font-medium hover:bg-gray-50 hover:text-gray-700 focus:z-10"
-    >
-      <span>Drone Services</span>
-      <span aria-hidden="true" 
-        :class="{'bg-[#293886]': activeTab === 3, 'bg-transparent': activeTab !== 3}"
-        class="absolute inset-x-0 bottom-0 h-0.5"
-      ></span>
-    </button>
-
-    <!-- Design -->
-    <button @click="setActiveTab(4)"
-      :class="{'text-gray-900': activeTab === 4, 'text-gray-500': activeTab !== 4}"
-      class="group relative min-w-0 flex-1 overflow-hidden 
-             px-2 py-2 text-xs sm:px-3 sm:py-3 sm:text-sm md:px-4 md:py-4 md:text-base 
-             text-center font-medium hover:bg-gray-50 hover:text-gray-700 focus:z-10 rounded-r-lg"
-    >
-      <span>Design</span>
-      <span aria-hidden="true" 
-        :class="{'bg-[#293886]': activeTab === 4, 'bg-transparent': activeTab !== 4}"
-        class="absolute inset-x-0 bottom-0 h-0.5"
-      ></span>
-    </button>
-  </nav>
-</div>
 
 
         <!-- Photography tab -->
-        <div class="mt-4">
-          <div x-show="activeTab === 1" x-cloak>
+        <div x-ref="tabContent" class="mt-8" style="scroll-margin-top: 5rem;">
+          <div x-show="activeTab === 1" x-cloak 
+            x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 transform translate-y-4" x-transition:enter-end="opacity-100 transform translate-y-0">
             <div class="">
               <div class="mx-auto max-w-7xl px-6 lg:px-8">
                 
                 <div class="mx-auto mt-16 flow-root max-w-2xl sm:mt-20 lg:mx-0 lg:max-w-none">
                   <div class="-mt-8 sm:-mx-4 columns-2 sm:text-[0] lg:columns-3">
-                    <div class="pt-8 sm:inline-block sm:w-full sm:px-4">
-                      <figure class="rounded-2xl bg-gray-50 p-2 text-sm/6">
+                    <div class="pt-4 sm:pt-8 sm:inline-block sm:w-full sm:px-4">
+                      <figure class="rounded-lg sm:rounded-2xl bg-gray-50 border-2 overflow-hidden border-white sm:p-2 text-sm/6">
                         <blockquote class="text-gray-900">
                           <div class="group relative">
                             <img src="{{ url_for("static", filename="img/images/photo_1_2025-02-01_20-27-45.jpg") }}" alt="Desk with leather desk pad, walnut desk organizer, wireless keyboard and mouse, and porcelain mug." class="w-full rounded-lg bg-white">
@@ -236,8 +150,8 @@
                       </figure>
                     </div>
 
-                    <div class="pt-8 sm:inline-block sm:w-full sm:px-4">
-                      <figure class="rounded-2xl bg-gray-50 p-2 text-sm/6">
+                    <div class="pt-4 sm:pt-8 sm:inline-block sm:w-full sm:px-4">
+                      <figure class="rounded-lg sm:rounded-2xl bg-gray-50 border-2 overflow-hidden border-white sm:p-2 text-sm/6">
                         <blockquote class="text-gray-900">
                           <div class="group relative">
                             <img src="{{ url_for("static", filename="img/images/photo_70_2025-02-01_20-27-23.jpg") }}" alt="Desk with leather desk pad, walnut desk organizer, wireless keyboard and mouse, and porcelain mug." class="w-full rounded-lg bg-white">
@@ -254,8 +168,8 @@
                       </figure>
                     </div>
 
-                    <div class="pt-8 sm:inline-block sm:w-full sm:px-4">
-                      <figure class="rounded-2xl bg-gray-50 p-2 text-sm/6">
+                    <div class="pt-4 sm:pt-8 sm:inline-block sm:w-full sm:px-4">
+                      <figure class="rounded-lg sm:rounded-2xl bg-gray-50 border-2 overflow-hidden border-white sm:p-2 text-sm/6">
                         <blockquote class="text-gray-900">
                           <div class="group relative">
                             <img src="{{ url_for("static", filename="img/images/photo_3_2025-02-01_20-27-23.jpg") }}" alt="Desk with leather desk pad, walnut desk organizer, wireless keyboard and mouse, and porcelain mug." class="w-full rounded-lg bg-white">
@@ -272,8 +186,8 @@
                       </figure>
                     </div>
 
-                    <div class="pt-8 sm:inline-block sm:w-full sm:px-4">
-                      <figure class="rounded-2xl bg-gray-50 p-2 text-sm/6">
+                    <div class="pt-4 sm:pt-8 sm:inline-block sm:w-full sm:px-4">
+                      <figure class="rounded-lg sm:rounded-2xl bg-gray-50 border-2 overflow-hidden border-white sm:p-2 text-sm/6">
                         <blockquote class="text-gray-900">
                           <div class="group relative">
                             <img src="{{ url_for("static", filename="img/images/photo_1_2025-02-01_20-27-23.jpg") }}" alt="Desk with leather desk pad, walnut desk organizer, wireless keyboard and mouse, and porcelain mug." class="w-full rounded-lg bg-white">
@@ -290,8 +204,8 @@
                       </figure>
                     </div>
 
-                    <div class="pt-8 sm:inline-block sm:w-full sm:px-4">
-                      <figure class="rounded-2xl bg-gray-50 p-2 text-sm/6">
+                    <div class="pt-4 sm:pt-8 sm:inline-block sm:w-full sm:px-4">
+                      <figure class="rounded-lg sm:rounded-2xl bg-gray-50 border-2 overflow-hidden border-white sm:p-2 text-sm/6">
                         <blockquote class="text-gray-900">
                           <div class="group relative">
                             <img src="{{ url_for("static", filename="img/images/photo_43_2025-02-01_20-27-23.jpg") }}" alt="Desk with leather desk pad, walnut desk organizer, wireless keyboard and mouse, and porcelain mug." class="w-full rounded-lg bg-white">
@@ -308,8 +222,8 @@
                       </figure>
                     </div>
 
-                    <div class="pt-8 sm:inline-block sm:w-full sm:px-4">
-                      <figure class="rounded-2xl bg-gray-50 p-2 text-sm/6">
+                    <div class="pt-4 sm:pt-8 sm:inline-block sm:w-full sm:px-4">
+                      <figure class="rounded-lg sm:rounded-2xl bg-gray-50 border-2 overflow-hidden border-white sm:p-2 text-sm/6">
                         <blockquote class="text-gray-900">
                           <div class="group relative">
                             <img src="{{ url_for("static", filename="img/images/photo_88_2025-02-01_20-27-23.jpg") }}" alt="Desk with leather desk pad, walnut desk organizer, wireless keyboard and mouse, and porcelain mug." class="w-full rounded-lg bg-white">
@@ -326,8 +240,8 @@
                       </figure>
                     </div>
 
-                    <div class="pt-8 sm:inline-block sm:w-full sm:px-4">
-                      <figure class="rounded-2xl bg-gray-50 p-2 text-sm/6">
+                    <div class="pt-4 sm:pt-8 sm:inline-block sm:w-full sm:px-4">
+                      <figure class="rounded-lg sm:rounded-2xl bg-gray-50 border-2 overflow-hidden border-white sm:p-2 text-sm/6">
                         <blockquote class="text-gray-900">
                           <div class="group relative">
                             <img src="{{ url_for("static", filename="img/images/photo_8_2025-02-01_20-27-23.jpg") }}" alt="Desk with leather desk pad, walnut desk organizer, wireless keyboard and mouse, and porcelain mug." class="w-full rounded-lg bg-white">
@@ -344,8 +258,8 @@
                       </figure>
                     </div>
 
-                    <div class="pt-8 sm:inline-block sm:w-full sm:px-4">
-                      <figure class="rounded-2xl bg-gray-50 p-2 text-sm/6">
+                    <div class="pt-4 sm:pt-8 sm:inline-block sm:w-full sm:px-4">
+                      <figure class="rounded-lg sm:rounded-2xl bg-gray-50 border-2 overflow-hidden border-white sm:p-2 text-sm/6">
                         <blockquote class="text-gray-900">
                           <div class="group relative">
                             <img src="{{ url_for("static", filename="img/images/photo_32_2025-02-01_20-27-23.jpg") }}" alt="Desk with leather desk pad, walnut desk organizer, wireless keyboard and mouse, and porcelain mug." class="w-full rounded-lg bg-white">
@@ -362,8 +276,8 @@
                       </figure>
                     </div>
 
-                    <div class="pt-8 sm:inline-block sm:w-full sm:px-4">
-                      <figure class="rounded-2xl bg-gray-50 p-2 text-sm/6">
+                    <div class="pt-4 sm:pt-8 sm:inline-block sm:w-full sm:px-4">
+                      <figure class="rounded-lg sm:rounded-2xl bg-gray-50 border-2 overflow-hidden border-white sm:p-2 text-sm/6">
                         <blockquote class="text-gray-900">
                           <div class="group relative">
                             <img src="{{ url_for("static", filename="img/images/photo_2_2025-02-01_20-27-45.jpg") }}" alt="Desk with leather desk pad, walnut desk organizer, wireless keyboard and mouse, and porcelain mug." class="w-full rounded-lg bg-white">
@@ -380,8 +294,8 @@
                       </figure>
                     </div>
 
-                    <div class="pt-8 sm:inline-block sm:w-full sm:px-4">
-                      <figure class="rounded-2xl bg-gray-50 p-2 text-sm/6">
+                    <div class="pt-4 sm:pt-8 sm:inline-block sm:w-full sm:px-4">
+                      <figure class="rounded-lg sm:rounded-2xl bg-gray-50 border-2 overflow-hidden border-white sm:p-2 text-sm/6">
                         <blockquote class="text-gray-900">
                           <div class="group relative">
                             <img src="{{ url_for("static", filename="img/images/photo_5_2025-02-01_20-27-45.jpg") }}" alt="Desk with leather desk pad, walnut desk organizer, wireless keyboard and mouse, and porcelain mug." class="w-full rounded-lg bg-white">
@@ -398,8 +312,8 @@
                       </figure>
                     </div>
 
-                    <div class="pt-8 sm:inline-block sm:w-full sm:px-4">
-                      <figure class="rounded-2xl bg-gray-50 p-2 text-sm/6">
+                    <div class="pt-4 sm:pt-8 sm:inline-block sm:w-full sm:px-4">
+                      <figure class="rounded-lg sm:rounded-2xl bg-gray-50 border-2 overflow-hidden border-white sm:p-2 text-sm/6">
                         <blockquote class="text-gray-900">
                           <div class="group relative">
                             <img src="{{ url_for("static", filename="img/images/photo_6_2025-02-01_20-27-45.jpg") }}" alt="Desk with leather desk pad, walnut desk organizer, wireless keyboard and mouse, and porcelain mug." class="w-full rounded-lg bg-white">
@@ -416,8 +330,8 @@
                       </figure>
                     </div>
 
-                    <div class="pt-8 sm:inline-block sm:w-full sm:px-4">
-                      <figure class="rounded-2xl bg-gray-50 p-2 text-sm/6">
+                    <div class="pt-4 sm:pt-8 sm:inline-block sm:w-full sm:px-4">
+                      <figure class="rounded-lg sm:rounded-2xl bg-gray-50 border-2 overflow-hidden border-white sm:p-2 text-sm/6">
                         <blockquote class="text-gray-900">
                           <div class="group relative">
                             <img src="{{ url_for("static", filename="img/images/photo_6_2025-02-01_20-27-23.jpg") }}" alt="Desk with leather desk pad, walnut desk organizer, wireless keyboard and mouse, and porcelain mug." class="w-full rounded-lg bg-white">
@@ -434,8 +348,8 @@
                       </figure>
                     </div>
 
-                    <div class="pt-8 sm:inline-block sm:w-full sm:px-4">
-                      <figure class="rounded-2xl bg-gray-50 p-2 text-sm/6">
+                    <div class="pt-4 sm:pt-8 sm:inline-block sm:w-full sm:px-4">
+                      <figure class="rounded-lg sm:rounded-2xl bg-gray-50 border-2 overflow-hidden border-white sm:p-2 text-sm/6">
                         <blockquote class="text-gray-900">
                           <div class="group relative">
                             <img src="{{ url_for("static", filename="img/images/photo_31_2025-02-01_20-27-23.jpg") }}" alt="Desk with leather desk pad, walnut desk organizer, wireless keyboard and mouse, and porcelain mug." class="w-full rounded-lg bg-white">
@@ -452,8 +366,8 @@
                       </figure>
                     </div>
 
-                    <div class="pt-8 sm:inline-block sm:w-full sm:px-4">
-                      <figure class="rounded-2xl bg-gray-50 p-2 text-sm/6">
+                    <div class="pt-4 sm:pt-8 sm:inline-block sm:w-full sm:px-4">
+                      <figure class="rounded-lg sm:rounded-2xl bg-gray-50 border-2 overflow-hidden border-white sm:p-2 text-sm/6">
                         <blockquote class="text-gray-900">
                           <div class="group relative">
                             <img src="{{ url_for("static", filename="img/images/photo_10_2025-02-01_20-27-45.jpg") }}" alt="Desk with leather desk pad, walnut desk organizer, wireless keyboard and mouse, and porcelain mug." class="w-full rounded-lg bg-white">
@@ -470,8 +384,8 @@
                       </figure>
                     </div>
 
-                    <div class="pt-8 sm:inline-block sm:w-full sm:px-4">
-                      <figure class="rounded-2xl bg-gray-50 p-2 text-sm/6">
+                    <div class="pt-4 sm:pt-8 sm:inline-block sm:w-full sm:px-4">
+                      <figure class="rounded-lg sm:rounded-2xl bg-gray-50 border-2 overflow-hidden border-white sm:p-2 text-sm/6">
                         <blockquote class="text-gray-900">
                           <div class="group relative">
                             <img src="{{ url_for("static", filename="img/images/photo_46_2025-02-01_20-27-23.jpg") }}" alt="Desk with leather desk pad, walnut desk organizer, wireless keyboard and mouse, and porcelain mug." class="w-full rounded-lg bg-white">
@@ -488,8 +402,8 @@
                       </figure>
                     </div>
 
-                    <div class="pt-8 sm:inline-block sm:w-full sm:px-4">
-                      <figure class="rounded-2xl bg-gray-50 p-2 text-sm/6">
+                    <div class="pt-4 sm:pt-8 sm:inline-block sm:w-full sm:px-4">
+                      <figure class="rounded-lg sm:rounded-2xl bg-gray-50 border-2 overflow-hidden border-white sm:p-2 text-sm/6">
                         <blockquote class="text-gray-900">
                           <div class="group relative">
                             <img src="{{ url_for("static", filename="img/images/photo_24_2025-02-01_20-27-23.jpg") }}" alt="Desk with leather desk pad, walnut desk organizer, wireless keyboard and mouse, and porcelain mug." class="w-full rounded-lg bg-white">
@@ -506,8 +420,8 @@
                       </figure>
                     </div>
 
-                    <div class="pt-8 sm:inline-block sm:w-full sm:px-4">
-                      <figure class="rounded-2xl bg-gray-50 p-2 text-sm/6">
+                    <div class="pt-4 sm:pt-8 sm:inline-block sm:w-full sm:px-4">
+                      <figure class="rounded-lg sm:rounded-2xl bg-gray-50 border-2 overflow-hidden border-white sm:p-2 text-sm/6">
                         <blockquote class="text-gray-900">
                           <div class="group relative">
                             <img src="{{ url_for("static", filename="img/images/photo_23_2025-02-01_20-27-23.jpg") }}" alt="Desk with leather desk pad, walnut desk organizer, wireless keyboard and mouse, and porcelain mug." class="w-full rounded-lg bg-white">
@@ -524,8 +438,8 @@
                       </figure>
                     </div>
 
-                    <div class="pt-8 sm:inline-block sm:w-full sm:px-4">
-                      <figure class="rounded-2xl bg-gray-50 p-2 text-sm/6">
+                    <div class="pt-4 sm:pt-8 sm:inline-block sm:w-full sm:px-4">
+                      <figure class="rounded-lg sm:rounded-2xl bg-gray-50 border-2 overflow-hidden border-white sm:p-2 text-sm/6">
                         <blockquote class="text-gray-900">
                           <div class="group relative">
                             <img src="{{ url_for("static", filename="img/images/photo_65_2025-02-01_20-27-23.jpg") }}" alt="Desk with leather desk pad, walnut desk organizer, wireless keyboard and mouse, and porcelain mug." class="w-full rounded-lg bg-white">
@@ -542,8 +456,8 @@
                       </figure>
                     </div>
 
-                    <div class="pt-8 sm:inline-block sm:w-full sm:px-4">
-                      <figure class="rounded-2xl bg-gray-50 p-2 text-sm/6">
+                    <div class="pt-4 sm:pt-8 sm:inline-block sm:w-full sm:px-4">
+                      <figure class="rounded-lg sm:rounded-2xl bg-gray-50 border-2 overflow-hidden border-white sm:p-2 text-sm/6">
                         <blockquote class="text-gray-900">
                           <div class="group relative">
                             <img src="{{ url_for("static", filename="img/images/photo_9_2025-02-01_20-27-45.jpg") }}" alt="Desk with leather desk pad, walnut desk organizer, wireless keyboard and mouse, and porcelain mug." class="w-full rounded-lg bg-white">
@@ -560,8 +474,8 @@
                       </figure>
                     </div>
 
-                    <div class="pt-8 sm:inline-block sm:w-full sm:px-4">
-                      <figure class="rounded-2xl bg-gray-50 p-2 text-sm/6">
+                    <div class="pt-4 sm:pt-8 sm:inline-block sm:w-full sm:px-4">
+                      <figure class="rounded-lg sm:rounded-2xl bg-gray-50 border-2 overflow-hidden border-white sm:p-2 text-sm/6">
                         <blockquote class="text-gray-900">
                           <div class="group relative">
                             <img src="{{ url_for("static", filename="img/images/photo_29_2025-02-01_20-27-23.jpg") }}" alt="Desk with leather desk pad, walnut desk organizer, wireless keyboard and mouse, and porcelain mug." class="w-full rounded-lg bg-white">
@@ -578,8 +492,8 @@
                       </figure>
                     </div>
 
-                    <div class="pt-8 sm:inline-block sm:w-full sm:px-4">
-                      <figure class="rounded-2xl bg-gray-50 p-2 text-sm/6">
+                    <div class="pt-4 sm:pt-8 sm:inline-block sm:w-full sm:px-4">
+                      <figure class="rounded-lg sm:rounded-2xl bg-gray-50 border-2 overflow-hidden border-white sm:p-2 text-sm/6">
                         <blockquote class="text-gray-900">
                           <div class="group relative">
                             <img src="{{ url_for("static", filename="img/images/photo_82_2025-02-01_20-27-23.jpg") }}" alt="Desk with leather desk pad, walnut desk organizer, wireless keyboard and mouse, and porcelain mug." class="w-full rounded-lg bg-white">
@@ -596,8 +510,8 @@
                       </figure>
                     </div>
 
-                    <div class="pt-8 sm:inline-block sm:w-full sm:px-4">
-                      <figure class="rounded-2xl bg-gray-50 p-2 text-sm/6">
+                    <div class="pt-4 sm:pt-8 sm:inline-block sm:w-full sm:px-4">
+                      <figure class="rounded-lg sm:rounded-2xl bg-gray-50 border-2 overflow-hidden border-white sm:p-2 text-sm/6">
                         <blockquote class="text-gray-900">
                           <div class="group relative">
                             <img src="{{ url_for("static", filename="img/images/photo_26_2025-02-01_20-27-23.jpg") }}" alt="Desk with leather desk pad, walnut desk organizer, wireless keyboard and mouse, and porcelain mug." class="w-full rounded-lg bg-white">
@@ -614,8 +528,8 @@
                       </figure>
                     </div>
 
-                    <div class="pt-8 sm:inline-block sm:w-full sm:px-4">
-                      <figure class="rounded-2xl bg-gray-50 p-2 text-sm/6">
+                    <div class="pt-4 sm:pt-8 sm:inline-block sm:w-full sm:px-4">
+                      <figure class="rounded-lg sm:rounded-2xl bg-gray-50 border-2 overflow-hidden border-white sm:p-2 text-sm/6">
                         <blockquote class="text-gray-900">
                           <div class="group relative">
                             <img src="{{ url_for("static", filename="img/images/photo_80_2025-02-01_20-27-23.jpg") }}" alt="Desk with leather desk pad, walnut desk organizer, wireless keyboard and mouse, and porcelain mug." class="w-full rounded-lg bg-white">
@@ -632,8 +546,8 @@
                       </figure>
                     </div>
 
-                    <div class="pt-8 sm:inline-block sm:w-full sm:px-4">
-                      <figure class="rounded-2xl bg-gray-50 p-2 text-sm/6">
+                    <div class="pt-4 sm:pt-8 sm:inline-block sm:w-full sm:px-4">
+                      <figure class="rounded-lg sm:rounded-2xl bg-gray-50 border-2 overflow-hidden border-white sm:p-2 text-sm/6">
                         <blockquote class="text-gray-900">
                           <div class="group relative">
                             <img src="{{ url_for("static", filename="img/images/photo_51_2025-02-01_20-27-23.jpg") }}" alt="Desk with leather desk pad, walnut desk organizer, wireless keyboard and mouse, and porcelain mug." class="w-full rounded-lg bg-white">
@@ -650,8 +564,8 @@
                       </figure>
                     </div>
 
-                    <div class="pt-8 sm:inline-block sm:w-full sm:px-4">
-                      <figure class="rounded-2xl bg-gray-50 p-2 text-sm/6">
+                    <div class="pt-4 sm:pt-8 sm:inline-block sm:w-full sm:px-4">
+                      <figure class="rounded-lg sm:rounded-2xl bg-gray-50 border-2 overflow-hidden border-white sm:p-2 text-sm/6">
                         <blockquote class="text-gray-900">
                           <div class="group relative">
                             <img src="{{ url_for("static", filename="img/images/photo_11_2025-02-01_20-27-23.jpg") }}" alt="Desk with leather desk pad, walnut desk organizer, wireless keyboard and mouse, and porcelain mug." class="w-full rounded-lg bg-white">
@@ -668,8 +582,8 @@
                       </figure>
                     </div>
 
-                    <div class="pt-8 sm:inline-block sm:w-full sm:px-4">
-                      <figure class="rounded-2xl bg-gray-50 p-2 text-sm/6">
+                    <div class="pt-4 sm:pt-8 sm:inline-block sm:w-full sm:px-4">
+                      <figure class="rounded-lg sm:rounded-2xl bg-gray-50 border-2 overflow-hidden border-white sm:p-2 text-sm/6">
                         <blockquote class="text-gray-900">
                           <div class="group relative">
                             <img src="{{ url_for("static", filename="img/images/photo_27_2025-02-01_20-27-23.jpg") }}" alt="Desk with leather desk pad, walnut desk organizer, wireless keyboard and mouse, and porcelain mug." class="w-full rounded-lg bg-white">
@@ -686,8 +600,8 @@
                       </figure>
                     </div>
 
-                    <div class="pt-8 sm:inline-block sm:w-full sm:px-4">
-                      <figure class="rounded-2xl bg-gray-50 p-2 text-sm/6">
+                    <div class="pt-4 sm:pt-8 sm:inline-block sm:w-full sm:px-4">
+                      <figure class="rounded-lg sm:rounded-2xl bg-gray-50 border-2 overflow-hidden border-white sm:p-2 text-sm/6">
                         <blockquote class="text-gray-900">
                           <div class="group relative">
                             <img src="{{ url_for("static", filename="img/images/photo_59_2025-02-01_20-27-23.jpg") }}" alt="Desk with leather desk pad, walnut desk organizer, wireless keyboard and mouse, and porcelain mug." class="w-full rounded-lg bg-white">
@@ -712,14 +626,15 @@
 
           </div>
 
-          <div x-show="activeTab === 2" x-cloak>
+          <div x-show="activeTab === 2" x-cloak
+            x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 transform translate-y-4" x-transition:enter-end="opacity-100 transform translate-y-0" >
             <div class="">
               <div class="mx-auto max-w-7xl px-6 lg:px-8">
                 
                 <div class="mx-auto mt-16 flow-root max-w-2xl sm:mt-20 lg:mx-0 lg:max-w-none">
-                  <div class="-mt-8 sm:-mx-4 sm:columns-2 sm:text-[0] lg:columns-3">
-                    <div class="pt-8 sm:inline-block sm:w-full sm:px-4">
-                      <figure class="rounded-2xl bg-gray-50 p-2 text-sm/6">
+                  <div class="-mt-8 sm:-mx-4 columns-2 sm:text-[0] lg:columns-3">
+                    <div class="pt-4 sm:pt-8 sm:inline-block sm:w-full sm:px-4">
+                      <figure class="rounded-lg sm:rounded-2xl bg-gray-50 border-2 overflow-hidden border-white sm:p-2 text-sm/6">
                         <blockquote class="text-gray-900">
                           <div class="group relative">
                             <img src="{{ url_for("static", filename="img/images/photo_70_2025-02-01_20-27-23.jpg") }}" alt="Desk with leather desk pad, walnut desk organizer, wireless keyboard and mouse, and porcelain mug." class="w-full rounded-lg bg-white">
@@ -736,8 +651,8 @@
                       </figure>
                     </div>
 
-                    <div class="pt-8 sm:inline-block sm:w-full sm:px-4">
-                      <figure class="rounded-2xl bg-gray-50 p-2 text-sm/6">
+                    <div class="pt-4 sm:pt-8 sm:inline-block sm:w-full sm:px-4">
+                      <figure class="rounded-lg sm:rounded-2xl bg-gray-50 border-2 overflow-hidden border-white sm:p-2 text-sm/6">
                         <blockquote class="text-gray-900">
                           <div class="group relative">
                             <img src="{{ url_for("static", filename="img/images/photo_1_2025-02-01_20-27-23.jpg") }}" alt="Desk with leather desk pad, walnut desk organizer, wireless keyboard and mouse, and porcelain mug." class="w-full rounded-lg bg-white">
@@ -754,8 +669,8 @@
                       </figure>
                     </div>
 
-                    <div class="pt-8 sm:inline-block sm:w-full sm:px-4">
-                      <figure class="rounded-2xl bg-gray-50 p-2 text-sm/6">
+                    <div class="pt-4 sm:pt-8 sm:inline-block sm:w-full sm:px-4">
+                      <figure class="rounded-lg sm:rounded-2xl bg-gray-50 border-2 overflow-hidden border-white sm:p-2 text-sm/6">
                         <blockquote class="text-gray-900">
                           <div class="group relative">
                             <img src="{{ url_for("static", filename="img/images/photo_43_2025-02-01_20-27-23.jpg") }}" alt="Desk with leather desk pad, walnut desk organizer, wireless keyboard and mouse, and porcelain mug." class="w-full rounded-lg bg-white">
@@ -772,8 +687,8 @@
                       </figure>
                     </div>
 
-                    <div class="pt-8 sm:inline-block sm:w-full sm:px-4">
-                      <figure class="rounded-2xl bg-gray-50 p-2 text-sm/6">
+                    <div class="pt-4 sm:pt-8 sm:inline-block sm:w-full sm:px-4">
+                      <figure class="rounded-lg sm:rounded-2xl bg-gray-50 border-2 overflow-hidden border-white sm:p-2 text-sm/6">
                         <blockquote class="text-gray-900">
                           <div class="group relative">
                             <img src="{{ url_for("static", filename="img/images/photo_88_2025-02-01_20-27-23.jpg") }}" alt="Desk with leather desk pad, walnut desk organizer, wireless keyboard and mouse, and porcelain mug." class="w-full rounded-lg bg-white">
@@ -797,14 +712,15 @@
             </div>
           </div>
 
-          <div x-show="activeTab === 3" x-cloak>
+          <div x-show="activeTab === 3" x-cloak
+            x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 transform translate-y-4" x-transition:enter-end="opacity-100 transform translate-y-0">
             <div class="">
               <div class="mx-auto max-w-7xl px-6 lg:px-8">
                 
                 <div class="mx-auto mt-16 flow-root max-w-2xl sm:mt-20 lg:mx-0 lg:max-w-none">
-                  <div class="-mt-8 sm:-mx-4 sm:columns-2 sm:text-[0] lg:columns-3">
-                    <div class="pt-8 sm:inline-block sm:w-full sm:px-4">
-                      <figure class="rounded-2xl bg-gray-50 p-2 text-sm/6">
+                  <div class="-mt-8 sm:-mx-4 columns-2 sm:text-[0] lg:columns-3">
+                    <div class="pt-4 sm:pt-8 sm:inline-block sm:w-full sm:px-4">
+                      <figure class="rounded-lg sm:rounded-2xl bg-gray-50 border-2 overflow-hidden border-white sm:p-2 text-sm/6">
                         <blockquote class="text-gray-900">
                           <div class="group relative">
                             <img src="{{ url_for("static", filename="img/images/photo_86_2025-02-01_20-27-23.jpg") }}" alt="Desk with leather desk pad, walnut desk organizer, wireless keyboard and mouse, and porcelain mug." class="w-full rounded-lg bg-white">
@@ -821,8 +737,8 @@
                       </figure>
                     </div>
 
-                    <div class="pt-8 sm:inline-block sm:w-full sm:px-4">
-                      <figure class="rounded-2xl bg-gray-50 p-2 text-sm/6">
+                    <div class="pt-4 sm:pt-8 sm:inline-block sm:w-full sm:px-4">
+                      <figure class="rounded-lg sm:rounded-2xl bg-gray-50 border-2 overflow-hidden border-white sm:p-2 text-sm/6">
                         <blockquote class="text-gray-900">
                           <div class="group relative">
                             <img src="{{ url_for("static", filename="img/images/photo_82_2025-02-01_20-27-23.jpg") }}" alt="Desk with leather desk pad, walnut desk organizer, wireless keyboard and mouse, and porcelain mug." class="w-full rounded-lg bg-white">
@@ -839,8 +755,8 @@
                       </figure>
                     </div>
 
-                    <div class="pt-8 sm:inline-block sm:w-full sm:px-4">
-                      <figure class="rounded-2xl bg-gray-50 p-2 text-sm/6">
+                    <div class="pt-4 sm:pt-8 sm:inline-block sm:w-full sm:px-4">
+                      <figure class="rounded-lg sm:rounded-2xl bg-gray-50 border-2 overflow-hidden border-white sm:p-2 text-sm/6">
                         <blockquote class="text-gray-900">
                           <div class="group relative">
                             <img src="{{ url_for("static", filename="img/images/photo_78_2025-02-01_20-27-23.jpg") }}" alt="Desk with leather desk pad, walnut desk organizer, wireless keyboard and mouse, and porcelain mug." class="w-full rounded-lg bg-white">
@@ -857,8 +773,8 @@
                       </figure>
                     </div>
 
-                    <div class="pt-8 sm:inline-block sm:w-full sm:px-4">
-                      <figure class="rounded-2xl bg-gray-50 p-2 text-sm/6">
+                    <div class="pt-4 sm:pt-8 sm:inline-block sm:w-full sm:px-4">
+                      <figure class="rounded-lg sm:rounded-2xl bg-gray-50 border-2 overflow-hidden border-white sm:p-2 text-sm/6">
                         <blockquote class="text-gray-900">
                           <div class="group relative">
                             <img src="{{ url_for("static", filename="img/images/photo_75_2025-02-01_20-27-23.jpg") }}" alt="Desk with leather desk pad, walnut desk organizer, wireless keyboard and mouse, and porcelain mug." class="w-full rounded-lg bg-white">
@@ -875,8 +791,8 @@
                       </figure>
                     </div>
 
-                    <div class="pt-8 sm:inline-block sm:w-full sm:px-4">
-                      <figure class="rounded-2xl bg-gray-50 p-2 text-sm/6">
+                    <div class="pt-4 sm:pt-8 sm:inline-block sm:w-full sm:px-4">
+                      <figure class="rounded-lg sm:rounded-2xl bg-gray-50 border-2 overflow-hidden border-white sm:p-2 text-sm/6">
                         <blockquote class="text-gray-900">
                           <div class="group relative">
                             <img src="{{ url_for("static", filename="img/images/photo_69_2025-02-01_20-27-23.jpg") }}" alt="Desk with leather desk pad, walnut desk organizer, wireless keyboard and mouse, and porcelain mug." class="w-full rounded-lg bg-white">
@@ -893,8 +809,8 @@
                       </figure>
                     </div>
 
-                    <div class="pt-8 sm:inline-block sm:w-full sm:px-4">
-                      <figure class="rounded-2xl bg-gray-50 p-2 text-sm/6">
+                    <div class="pt-4 sm:pt-8 sm:inline-block sm:w-full sm:px-4">
+                      <figure class="rounded-lg sm:rounded-2xl bg-gray-50 border-2 overflow-hidden border-white sm:p-2 text-sm/6">
                         <blockquote class="text-gray-900">
                           <div class="group relative">
                             <img src="{{ url_for("static", filename="img/images/photo_67_2025-02-01_20-27-23.jpg") }}" alt="Desk with leather desk pad, walnut desk organizer, wireless keyboard and mouse, and porcelain mug." class="w-full rounded-lg bg-white">
@@ -911,8 +827,8 @@
                       </figure>
                     </div>
 
-                    <div class="pt-8 sm:inline-block sm:w-full sm:px-4">
-                      <figure class="rounded-2xl bg-gray-50 p-2 text-sm/6">
+                    <div class="pt-4 sm:pt-8 sm:inline-block sm:w-full sm:px-4">
+                      <figure class="rounded-lg sm:rounded-2xl bg-gray-50 border-2 overflow-hidden border-white sm:p-2 text-sm/6">
                         <blockquote class="text-gray-900">
                           <div class="group relative">
                             <img src="{{ url_for("static", filename="img/images/photo_59_2025-02-01_20-27-23.jpg") }}" alt="Desk with leather desk pad, walnut desk organizer, wireless keyboard and mouse, and porcelain mug." class="w-full rounded-lg bg-white">
@@ -929,8 +845,8 @@
                       </figure>
                     </div>
 
-                    <div class="pt-8 sm:inline-block sm:w-full sm:px-4">
-                      <figure class="rounded-2xl bg-gray-50 p-2 text-sm/6">
+                    <div class="pt-4 sm:pt-8 sm:inline-block sm:w-full sm:px-4">
+                      <figure class="rounded-lg sm:rounded-2xl bg-gray-50 border-2 overflow-hidden border-white sm:p-2 text-sm/6">
                         <blockquote class="text-gray-900">
                           <div class="group relative">
                             <img src="{{ url_for("static", filename="img/images/photo_60_2025-02-01_20-27-23.jpg") }}" alt="Desk with leather desk pad, walnut desk organizer, wireless keyboard and mouse, and porcelain mug." class="w-full rounded-lg bg-white">
@@ -947,8 +863,8 @@
                       </figure>
                     </div>
 
-                    <div class="pt-8 sm:inline-block sm:w-full sm:px-4">
-                      <figure class="rounded-2xl bg-gray-50 p-2 text-sm/6">
+                    <div class="pt-4 sm:pt-8 sm:inline-block sm:w-full sm:px-4">
+                      <figure class="rounded-lg sm:rounded-2xl bg-gray-50 border-2 overflow-hidden border-white sm:p-2 text-sm/6">
                         <blockquote class="text-gray-900">
                           <div class="group relative">
                             <img src="{{ url_for("static", filename="img/images/photo_63_2025-02-01_20-27-23.jpg") }}" alt="Desk with leather desk pad, walnut desk organizer, wireless keyboard and mouse, and porcelain mug." class="w-full rounded-lg bg-white">
@@ -965,8 +881,8 @@
                       </figure>
                     </div>
 
-                    <div class="pt-8 sm:inline-block sm:w-full sm:px-4">
-                      <figure class="rounded-2xl bg-gray-50 p-2 text-sm/6">
+                    <div class="pt-4 sm:pt-8 sm:inline-block sm:w-full sm:px-4">
+                      <figure class="rounded-lg sm:rounded-2xl bg-gray-50 border-2 overflow-hidden border-white sm:p-2 text-sm/6">
                         <blockquote class="text-gray-900">
                           <div class="group relative">
                             <img src="{{ url_for("static", filename="img/images/photo_62_2025-02-01_20-27-23.jpg") }}" alt="Desk with leather desk pad, walnut desk organizer, wireless keyboard and mouse, and porcelain mug." class="w-full rounded-lg bg-white">
@@ -983,8 +899,8 @@
                       </figure>
                     </div>
 
-                    <div class="pt-8 sm:inline-block sm:w-full sm:px-4">
-                      <figure class="rounded-2xl bg-gray-50 p-2 text-sm/6">
+                    <div class="pt-4 sm:pt-8 sm:inline-block sm:w-full sm:px-4">
+                      <figure class="rounded-lg sm:rounded-2xl bg-gray-50 border-2 overflow-hidden border-white sm:p-2 text-sm/6">
                         <blockquote class="text-gray-900">
                           <div class="group relative">
                             <img src="{{ url_for("static", filename="img/images/photo_61_2025-02-01_20-27-23.jpg") }}" alt="Desk with leather desk pad, walnut desk organizer, wireless keyboard and mouse, and porcelain mug." class="w-full rounded-lg bg-white">
@@ -1001,8 +917,8 @@
                       </figure>
                     </div>
                     
-                    <div class="pt-8 sm:inline-block sm:w-full sm:px-4">
-                      <figure class="rounded-2xl bg-gray-50 p-2 text-sm/6">
+                    <div class="pt-4 sm:pt-8 sm:inline-block sm:w-full sm:px-4">
+                      <figure class="rounded-lg sm:rounded-2xl bg-gray-50 border-2 overflow-hidden border-white sm:p-2 text-sm/6">
                         <blockquote class="text-gray-900">
                           <div class="group relative">
                             <img src="{{ url_for("static", filename="img/images/photo_70_2025-02-01_20-27-23.jpg") }}" alt="Desk with leather desk pad, walnut desk organizer, wireless keyboard and mouse, and porcelain mug." class="w-full rounded-lg bg-white">
@@ -1019,8 +935,8 @@
                       </figure>
                     </div>
 
-                    <div class="pt-8 sm:inline-block sm:w-full sm:px-4">
-                      <figure class="rounded-2xl bg-gray-50 p-2 text-sm/6">
+                    <div class="pt-4 sm:pt-8 sm:inline-block sm:w-full sm:px-4">
+                      <figure class="rounded-lg sm:rounded-2xl bg-gray-50 border-2 overflow-hidden border-white sm:p-2 text-sm/6">
                         <blockquote class="text-gray-900">
                           <div class="group relative">
                             <img src="{{ url_for("static", filename="img/images/photo_90_2025-02-01_20-27-23.jpg") }}" alt="Desk with leather desk pad, walnut desk organizer, wireless keyboard and mouse, and porcelain mug." class="w-full rounded-lg bg-white">
@@ -1037,8 +953,8 @@
                       </figure>
                     </div>
 
-                    <div class="pt-8 sm:inline-block sm:w-full sm:px-4">
-                      <figure class="rounded-2xl bg-gray-50 p-2 text-sm/6">
+                    <div class="pt-4 sm:pt-8 sm:inline-block sm:w-full sm:px-4">
+                      <figure class="rounded-lg sm:rounded-2xl bg-gray-50 border-2 overflow-hidden border-white sm:p-2 text-sm/6">
                         <blockquote class="text-gray-900">
                           <div class="group relative">
                             <img src="{{ url_for("static", filename="img/images/photo_91_2025-02-01_20-27-23.jpg") }}" alt="Desk with leather desk pad, walnut desk organizer, wireless keyboard and mouse, and porcelain mug." class="w-full rounded-lg bg-white">
@@ -1055,8 +971,8 @@
                       </figure>
                     </div>
 
-                    <div class="pt-8 sm:inline-block sm:w-full sm:px-4">
-                      <figure class="rounded-2xl bg-gray-50 p-2 text-sm/6">
+                    <div class="pt-4 sm:pt-8 sm:inline-block sm:w-full sm:px-4">
+                      <figure class="rounded-lg sm:rounded-2xl bg-gray-50 border-2 overflow-hidden border-white sm:p-2 text-sm/6">
                         <blockquote class="text-gray-900">
                           <div class="group relative">
                             <img src="{{ url_for("static", filename="img/images/photo_52_2025-02-01_20-27-23.jpg") }}" alt="Desk with leather desk pad, walnut desk organizer, wireless keyboard and mouse, and porcelain mug." class="w-full rounded-lg bg-white">
@@ -1080,14 +996,15 @@
             </div>
           </div>
 
-          <div x-show="activeTab === 4" x-cloak>
+          <div x-show="activeTab === 4" x-cloak
+           x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 transform translate-y-4" x-transition:enter-end="opacity-100 transform translate-y-0" >
             <div class="">
               <div class="mx-auto max-w-7xl px-6 lg:px-8">
                 
                 <div class="mx-auto mt-16 flow-root max-w-2xl sm:mt-20 lg:mx-0 lg:max-w-none">
-                  <div class="-mt-8 sm:-mx-4 sm:columns-2 sm:text-[0] lg:columns-3">                    
-                    <div class="pt-8 sm:inline-block sm:w-full sm:px-4">
-                      <figure class="rounded-2xl bg-gray-50 p-2 text-sm/6">
+                  <div class="-mt-8 sm:-mx-4 columns-2 sm:text-[0] lg:columns-3">                    
+                    <div class="pt-4 sm:pt-8 sm:inline-block sm:w-full sm:px-4">
+                      <figure class="rounded-lg sm:rounded-2xl bg-gray-50 border-2 overflow-hidden border-white sm:p-2 text-sm/6">
                         <blockquote class="text-gray-900">
                           <div class="group relative">
                             <img src="{{ url_for("static", filename="img/images/photo_70_2025-02-01_20-27-23.jpg") }}" alt="Desk with leather desk pad, walnut desk organizer, wireless keyboard and mouse, and porcelain mug." class="w-full rounded-lg bg-white">
@@ -1104,8 +1021,8 @@
                       </figure>
                     </div>
 
-                    <div class="pt-8 sm:inline-block sm:w-full sm:px-4">
-                      <figure class="rounded-2xl bg-gray-50 p-2 text-sm/6">
+                    <div class="pt-4 sm:pt-8 sm:inline-block sm:w-full sm:px-4">
+                      <figure class="rounded-lg sm:rounded-2xl bg-gray-50 border-2 overflow-hidden border-white sm:p-2 text-sm/6">
                         <blockquote class="text-gray-900">
                           <div class="group relative">
                             <img src="{{ url_for("static", filename="img/images/photo_1_2025-02-01_20-27-23.jpg") }}" alt="Desk with leather desk pad, walnut desk organizer, wireless keyboard and mouse, and porcelain mug." class="w-full rounded-lg bg-white">
@@ -1122,8 +1039,8 @@
                       </figure>
                     </div>
 
-                    <div class="pt-8 sm:inline-block sm:w-full sm:px-4">
-                      <figure class="rounded-2xl bg-gray-50 p-2 text-sm/6">
+                    <div class="pt-4 sm:pt-8 sm:inline-block sm:w-full sm:px-4">
+                      <figure class="rounded-lg sm:rounded-2xl bg-gray-50 border-2 overflow-hidden border-white sm:p-2 text-sm/6">
                         <blockquote class="text-gray-900">
                           <div class="group relative">
                             <img src="{{ url_for("static", filename="img/images/photo_43_2025-02-01_20-27-23.jpg") }}" alt="Desk with leather desk pad, walnut desk organizer, wireless keyboard and mouse, and porcelain mug." class="w-full rounded-lg bg-white">
@@ -1140,8 +1057,8 @@
                       </figure>
                     </div>
 
-                    <div class="pt-8 sm:inline-block sm:w-full sm:px-4">
-                      <figure class="rounded-2xl bg-gray-50 p-2 text-sm/6">
+                    <div class="pt-4 sm:pt-8 sm:inline-block sm:w-full sm:px-4">
+                      <figure class="rounded-lg sm:rounded-2xl bg-gray-50 border-2 overflow-hidden border-white sm:p-2 text-sm/6">
                         <blockquote class="text-gray-900">
                           <div class="group relative">
                             <img src="{{ url_for("static", filename="img/images/photo_88_2025-02-01_20-27-23.jpg") }}" alt="Desk with leather desk pad, walnut desk organizer, wireless keyboard and mouse, and porcelain mug." class="w-full rounded-lg bg-white">
