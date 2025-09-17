@@ -11,6 +11,7 @@ from flask_migrate import Migrate
 from flask_login import LoginManager
 from flask_bcrypt import Bcrypt
 from flask_mail import Mail
+from datetime import datetime
 
 from config import config
 
@@ -84,6 +85,19 @@ def create_app(config_name="default"):
     if app.config['SSL_REDIRECT']:
         from flask_sslify import SSLify
         sslify = SSLify(app)
+
+    # Register context processor for template globals
+    @app.context_processor
+    def inject_template_vars():
+        """Inject template variables available across all templates."""
+        return {
+            'current_year': datetime.now().year,
+            'company_name': 'Joy Made Familiar Media',
+            'company_short_name': 'JMF Media',
+            'company_email': 'zoomin@jmf.co.ke',
+            'company_phones': ['+254 708 627 567', '+254 733 507 759'],
+            'company_location': 'Roysambu, Nairobi, Kenya'
+        }
 
     # Register blueprints
     from app.api import api_bp as api_blueprint
