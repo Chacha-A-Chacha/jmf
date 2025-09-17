@@ -75,7 +75,7 @@
     <meta name="theme-color" content="#293886">
     <meta name="msapplication-navbutton-color" content="#293886">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
     <meta name="format-detection" content="telephone=yes">
     
     <!-- Canonical URL -->
@@ -150,10 +150,11 @@
     </script>
     
     <!-- Favicon and Apple Touch Icons -->
-    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='img/logo/favicon.ico') }}">
-    <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='img/logo/apple-touch-icon.png') }}">
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='img/logo/favicon-32x32.png') }}">
-    <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', filename='img/logo/favicon-16x16.png') }}">
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='img/favicon_io/favicon.ico') }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='img/favicon_io/apple-touch-icon.png') }}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='img/favicon_io/favicon-32x32.png') }}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', filename='img/favicon_io/favicon-16x16.png') }}">
+    <link rel="manifest" href="{{ url_for('static', filename='img/favicon_io/site.webmanifest') }}">
     
     <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='/src/css/output.css') }}">
     <link href="https://cdn.jsdelivr.net/npm/keen-slider@6.8.6/keen-slider.min.css" rel="stylesheet" />
@@ -233,21 +234,21 @@
                             </svg>
                         </button>
                     </div>
-                    <nav class="hidden lg:flex space-x-8 justify-end justify-items-center items-center">
+                    <nav class="hidden lg:flex space-x-10 justify-end justify-items-center items-center">
                         <a href="{{ url_for('main.index') }}"
-                            class="nav-link py-2 px-4 text-base font-medium text-white hover:text-[#F68C1E] {{ 'active' if request.endpoint == 'main.index' else '' }}">
+                            class="nav-link py-2 text-base font-medium text-white hover:text-[#F68C1E] {{ 'active' if request.endpoint == 'main.index' else '' }}">
                             Home
                         </a> 
                         <a href="{{ url_for('main.about') }}"
-                            class="nav-link py-2 px-4 text-base font-medium text-white hover:text-[#F68C1E] {{ 'active' if request.endpoint == 'main.about' else '' }}">
+                            class="nav-link py-2 text-base font-medium text-white hover:text-[#F68C1E] {{ 'active' if request.endpoint == 'main.about' else '' }}">
                             About
                         </a>
                         <a href="{{ url_for('main.services') }}"
-                            class="nav-link py-2 px-4 text-base font-medium text-white hover:text-[#F68C1E] {{ 'active' if request.endpoint == 'main.services' else '' }}">
+                            class="nav-link py-2 text-base font-medium text-white hover:text-[#F68C1E] {{ 'active' if request.endpoint == 'main.services' else '' }}">
                             Services
                         </a>
                         <a href="{{ url_for('main.portfolio') }}"
-                            class="nav-link py-2 px-4 text-base font-medium text-white hover:text-[#F68C1E] {{ 'active' if request.endpoint == 'main.portfolio' else '' }}">
+                            class="nav-link py-2 text-base font-medium text-white hover:text-[#F68C1E] {{ 'active' if request.endpoint == 'main.portfolio' else '' }}">
                             Portfolio
                         </a>
 
