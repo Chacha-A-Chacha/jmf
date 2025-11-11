@@ -53,6 +53,6 @@ JMF Media Contact Management System
 This is an automated notification.
 
 JMF Media - Joy Made Familiar Media
-Roysambu, Nairobi, Kenya
+{{ company_address_area }}, {{ company_city }}, {{ company_country }}
 +254 708 627 567 / +254 733 507 759
 ================================

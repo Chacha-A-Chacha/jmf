@@ -22,7 +22,7 @@ bcrypt = Bcrypt()
 mail = Mail()
 
 login_manager = LoginManager()
-login_manager.login_view = "auth.login"  # Specify the login view for authentication
+login_manager.login_view = "auth.login"  # type: ignore[assignment]  # Specify the login view for authentication
 
 
 def validate_mail_config(app):
@@ -30,7 +30,7 @@ def validate_mail_config(app):
     app.logger.info("Starting mail configuration validation...")
 
     # Log current settings
-    app.logger.info(f"Current Mail Settings:")
+    app.logger.info("Current Mail Settings:")
     app.logger.info(
         f"MAIL_USE_SSL: {app.config['MAIL_USE_SSL']} (type: {type(app.config['MAIL_USE_SSL'])})"
     )
@@ -100,12 +100,6 @@ def create_app(config_name="default"):
     bcrypt.init_app(app)
     login_manager.init_app(app)
 
-    # Enable SSL if configured
-    if app.config["SSL_REDIRECT"]:
-        from flask_sslify import SSLify
-
-        sslify = SSLify(app)
-
     # Register context processor for template globals
     @app.context_processor
     def inject_template_vars():
@@ -116,7 +110,12 @@ def create_app(config_name="default"):
             "company_short_name": "JMF Media",
             "company_email": "zoomin@jmf.co.ke",
             "company_phones": ["+254 708 627 567", "+254 733 507 759"],
-            "company_location": "Roysambu, Nairobi, Kenya",
+            "company_location": "Garden Estate, Nairobi, Kenya",
+            "company_address_full": "Garden Estate, Garden Court No. B32, 2nd Ave",
+            "company_address_street": "Garden Court No. B32, 2nd Ave",
+            "company_address_area": "Garden Estate",
+            "company_city": "Nairobi",
+            "company_country": "Kenya",
         }
 
     # Register blueprints

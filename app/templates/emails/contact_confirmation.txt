@@ -29,7 +29,7 @@ NEED IMMEDIATE ASSISTANCE?
 ----------------------------------
 Phone: +254 708 627 567 / +254 733 507 759
 Email: zoomin@jmf.co.ke / jmfmediakenya@gmail.com
-Location: Roysambu, Nairobi, Kenya
+Location: {{ company_address_area }}, {{ company_city }}, {{ company_country }}
 
 CONNECT WITH US
 ----------------------------------
