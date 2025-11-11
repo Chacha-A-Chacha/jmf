@@ -2,31 +2,260 @@
 <html>
 <head>
     <style>
-        body { font-family: Arial, sans-serif; line-height: 1.6; }
-        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
-        .header { background: #4F46E5; color: white; padding: 20px; text-align: center; }
-        .content { padding: 20px; }
-        .footer { text-align: center; padding: 20px; color: #666; }
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #ffffff;
+        }
+        .header {
+            background: #293886;
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 8px 8px 0 0;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 600;
+        }
+        .badge {
+            display: inline-block;
+            background-color: #f68c1e;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+        .content {
+            padding: 30px 20px;
+            background-color: #ffffff;
+        }
+        .content h2 {
+            color: #293886;
+            margin-top: 0;
+            border-bottom: 2px solid #f68c1e;
+            padding-bottom: 10px;
+        }
+        .detail-row {
+            display: table;
+            width: 100%;
+            margin: 12px 0;
+            padding: 12px;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+        }
+        .detail-label {
+            font-weight: 600;
+            color: #293886;
+            display: inline-block;
+            width: 140px;
+        }
+        .detail-value {
+            color: #333;
+            display: inline;
+        }
+        .message-box {
+            background-color: #fff8e1;
+            border-left: 4px solid #f68c1e;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .message-box h3 {
+            margin-top: 0;
+            color: #293886;
+            font-size: 18px;
+        }
+        .message-box p {
+            margin: 0;
+            color: #333;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .action-buttons {
+            text-align: center;
+            padding: 20px;
+            background-color: #f8f9fa;
+            margin: 20px 0;
+            border-radius: 6px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            margin: 5px 10px;
+            background-color: #293886;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+        .btn-primary {
+            background-color: #f68c1e;
+        }
+        .btn:hover {
+            opacity: 0.9;
+        }
+        .priority-high {
+            background-color: #dc3545;
+        }
+        .priority-medium {
+            background-color: #ffc107;
+        }
+        .priority-normal {
+            background-color: #28a745;
+        }
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            background-color: #f8f9fa;
+            border-radius: 0 0 8px 8px;
+        }
+        .footer p {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+        .timestamp {
+            font-size: 12px;
+            color: #999;
+            font-style: italic;
+        }
+        .service-badge {
+            display: inline-block;
+            background-color: #293886;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .budget-badge {
+            display: inline-block;
+            background-color: #28a745;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 500;
+        }
     </style>
 </head>
 <body>
     <div class="container">
         <div class="header">
-            <h1>New Contact Form Submission</h1>
+            <h1>🔔 New Contact Form Submission</h1></h1>
+            <span class="badge">ACTION REQUIRED</span>
         </div>
+
         <div class="content">
-            <h2>Contact Details:</h2>
-            <p><strong>Name:</strong> {{ contact.first_name }} {{ contact.last_name }}</p>
-            <p><strong>Email:</strong> {{ contact.email }}</p>
-            <p><strong>Phone:</strong> {{ contact.phone_number }}</p>
-            <p><strong>Service Type:</strong> {{ contact.service_type }}</p>
-            <p><strong>Project Date:</strong> {{ contact.project_date }}</p>
-            <p><strong>Budget Range:</strong> {{ contact.budget_range }}</p>
-            <h3>Message:</h3>
-            <p>{{ contact.message }}</p>
+            <p class="timestamp">Received: {{ contact.created_at.strftime('%B %d, %Y at %I:%M %p') if contact.created_at else 'Just now' }}</p>
+
+            <h2>📋 Contact Details</h2>
+
+            <div class="detail-row">
+                <span class="detail-label">Name:</span>
+                <span class="detail-value"><strong>{{ contact.first_name }} {{ contact.last_name }}</strong></span>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Email:</span>
+                <span class="detail-value"><a href="mailto:{{ contact.email }}" style="color: #293886;">{{ contact.email }}</a></span>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Phone:</span>
+                <span class="detail-value"><a href="tel:{{ contact.phone_number }}" style="color: #293886;">{{ contact.phone_number }}</a></span>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Service Type:</span>
+                <span class="detail-value">
+                    <span class="service-badge">
+                        {% if contact.service_type == 'photography' %}
+                            📸 Photography Services
+                        {% elif contact.service_type == 'videography' %}
+                            🎥 Videography Services
+                        {% elif contact.service_type == 'drone' %}
+                            🚁 Aerial/Drone Services
+                        {% elif contact.service_type == 'design' %}
+                            🎨 Graphic Design Services
+                        {% elif contact.service_type == 'other' %}
+                            ⭐ Other Services
+                        {% else %}
+                            {{ contact.service_type or 'Not specified' }}
+                        {% endif %}
+                    </span>
+                </span>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Project Date:</span>
+                <span class="detail-value">{{ contact.project_date or 'Not specified' }}</span>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Budget Range:</span>
+                <span class="detail-value">
+                    <span class="budget-badge">
+                        {% if contact.budget_range == 'under_50k' %}
+                            💰 Under 50,000 KES
+                        {% elif contact.budget_range == '50k_100k' %}
+                            💰💰 50,000 - 100,000 KES
+                        {% elif contact.budget_range == '100k_200k' %}
+                            💰💰💰 100,000 - 200,000 KES
+                        {% elif contact.budget_range == 'above_200k' %}
+                            💰💰💰💰 Above 200,000 KES
+                        {% else %}
+                            {{ contact.budget_range or 'Not specified' }}
+                        {% endif %}
+                    </span>
+                </span>
+            </div>
+
+            <div class="message-box">
+                <h3>💬 Message from Client</h3>:</h3>
+                <p>{{ contact.message }}</p>
+            </div>
+
+            <div class="action-buttons">
+                <h3 style="color: #293886; margin-top: 0;">Quick Actions:</h3>
+                <a href="mailto:{{ contact.email }}?subject=Re: Your inquiry at JMF Media" class="btn btn-primary">
+                    📧 Reply via Email
+                </a>
+                <a href="tel:{{ contact.phone_number }}" class="btn">
+                    📞 Call Client
+                </a>
+                <a href="https://wa.me/{{ contact.phone_number.replace('+', '').replace(' ', '') }}" class="btn" target="_blank">
+                    💬 WhatsApp
+                </a>
+            </div>
+
+            <div style="background-color: #fff3cd; border: 1px solid #ffc107; padding: 15px; border-radius: 6px; margin: 20px 0;">
+                <p style="margin: 0; color: #856404;">
+                    <strong>⏰ Response Time Goal:</strong> Please respond within 24 hours to maintain our service standards.
+                </p>
+            </div>
         </div>
+
         <div class="footer">
-            <p>This is an automated message from JMF Media Contact System</p>
+            <p><strong>JMF Media Contact Management System</strong></p>
+            <p style="color: #999;">This is an automated notification. Do not reply to this email.</p>
+            <p style="margin-top: 15px; color: #666;">
+                JMF Media - Joy Made Familiar Media<br>
+                Roysambu, Nairobi, Kenya<br>
+                +254 708 627 567 / +254 733 507 759
+            </p>
         </div>
     </div>
 </body>

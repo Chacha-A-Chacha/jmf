@@ -1,14 +1,58 @@
-New Contact Form Submission
+================================
+JMF MEDIA - NEW CONTACT FORM SUBMISSION
+================================
 
-Contact Details:
-Name: {{ contact.first_name }} {{ contact.last_name }}
-Email: {{ contact.email }}
-Phone: {{ contact.phone_number }}
-Service Type: {{ contact.service_type }}
-Project Date: {{ contact.project_date }}
-Budget Range: {{ contact.budget_range }}
+🔔 ACTION REQUIRED
 
-Message:
+Received: {{ contact.created_at.strftime('%B %d, %Y at %I:%M %p') if contact.created_at else 'Just now' }}
+
+================================
+📋 CONTACT DETAILS
+================================
+
+Name:           {{ contact.first_name }} {{ contact.last_name }}
+Email:          {{ contact.email }}
+Phone:          {{ contact.phone_number }}
+
+Service Type:   {% if contact.service_type == 'photography' %}📸 Photography Services
+                {% elif contact.service_type == 'videography' %}🎥 Videography Services
+                {% elif contact.service_type == 'drone' %}🚁 Aerial/Drone Services
+                {% elif contact.service_type == 'design' %}🎨 Graphic Design Services
+                {% elif contact.service_type == 'other' %}⭐ Other Services
+                {% else %}{{ contact.service_type or 'Not specified' }}{% endif %}
+
+Project Date:   {{ contact.project_date or 'Not specified' }}
+
+Budget Range:   {% if contact.budget_range == 'under_50k' %}💰 Under 50,000 KES
+                {% elif contact.budget_range == '50k_100k' %}💰💰 50,000 - 100,000 KES
+                {% elif contact.budget_range == '100k_200k' %}💰💰💰 100,000 - 200,000 KES
+                {% elif contact.budget_range == 'above_200k' %}💰💰💰💰 Above 200,000 KES
+                {% else %}{{ contact.budget_range or 'Not specified' }}{% endif %}
+
+================================
+💬 MESSAGE FROM CLIENT
+================================
+
 {{ contact.message }}
 
-This is an automated message from JMF Media Contact System
+================================
+⚡ QUICK ACTIONS
+================================
+
+Reply via Email: mailto:{{ contact.email }}?subject=Re: Your inquiry at JMF Media
+Call Client:     tel:{{ contact.phone_number }}
+WhatsApp:        https://wa.me/{{ contact.phone_number.replace('+', '').replace(' ', '') }}
+
+================================
+⏰ RESPONSE TIME GOAL
+================================
+Please respond within 24 hours to maintain our service standards.
+
+================================
+JMF Media Contact Management System
+This is an automated notification.
+
+JMF Media - Joy Made Familiar Media
+Roysambu, Nairobi, Kenya
++254 708 627 567 / +254 733 507 759
+================================

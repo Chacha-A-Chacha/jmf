@@ -1,19 +1,44 @@
-Thank You for Contacting JMF Media
+================================
+JMF MEDIA - JOY MADE FAMILIAR MEDIA
+================================
+
+Life Through The Lens
+
+THANK YOU FOR CONTACTING US!
 
 Dear {{ user_name }},
 
-Thank you for reaching out to JMF Media. We have received your message and one of our team members will get back to you shortly.
+Thank you for reaching out to JMF Media. We have received your message and we're excited to learn more about your project!
 
-Here at JMF Media, we pride ourselves on delivering exceptional visual solutions tailored to our clients' needs.
+📧 YOUR INQUIRY HAS BEEN RECEIVED
+----------------------------------
+Your inquiry has been received and assigned to our team. We typically respond within 24 hours during business days.
 
-While you wait, feel free to:
-- Browse our portfolio
-- Follow us on social media for latest updates
-- Check out our blog for photography and videography tips
+ABOUT JMF MEDIA
+----------------------------------
+At JMF Media, we pride ourselves on delivering exceptional visual solutions tailored to our clients' needs. Whether you're looking for stunning photography, professional videography, aerial drone footage, or creative design services, we're here to bring your vision to life.
 
-If you have any immediate questions, you can reach us at:
+WHILE YOU WAIT, EXPLORE:
+----------------------------------
+📸 Browse our portfolio: https://www.jmf.co.ke/portfolio
+🎥 Check out our services: https://www.jmf.co.ke/services
+👥 Meet our team: https://www.jmf.co.ke/about
+📱 Follow us on social media for daily inspiration and updates
+
+NEED IMMEDIATE ASSISTANCE?
+----------------------------------
 Phone: +254 708 627 567 / +254 733 507 759
-Email: zoomin@jmf.co.ke
+Email: zoomin@jmf.co.ke / jmfmediakenya@gmail.com
+Location: Roysambu, Nairobi, Kenya
 
-Best regards,
-The JMF Media Team
+CONNECT WITH US
+----------------------------------
+Facebook: https://facebook.com/Jmfmedia/
+Instagram: https://www.instagram.com/jmf_media/
+X (Twitter): https://x.com/Jmfmedia_kenya
+YouTube: https://youtube.com/@jmfmedia
+
+================================
+Capturing moments that matter
+© {{ current_year or 2025 }} JMF Media. All rights reserved.
+================================

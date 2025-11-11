@@ -8,6 +8,7 @@ This is a docstring. Replace this with a description of your program.
 # from flask_login import login_required, current_user
 # from flask_sqlalchemy import get_debug_queries
 import os
+from datetime import datetime
 
 from flask import (
     current_app,
@@ -87,6 +88,7 @@ def contact_us():
                 subject="New Contact Form Submission",
                 template="emails/contact_notification",
                 contact=contact,
+                current_year=datetime.now().year,
             )
 
             # Send confirmation email to user
@@ -95,6 +97,7 @@ def contact_us():
                 subject="Thank you for contacting JMF Media",
                 template="emails/contact_confirmation",
                 user_name=f"{contact.first_name} {contact.last_name}",
+                current_year=datetime.now().year,
             )
 
             flash(

@@ -1,43 +1,271 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
-<head>
-    <style>
-        body { font-family: Arial, sans-serif; line-height: 1.6; }
-        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
-        .header { background: #4F46E5; color: white; padding: 20px; text-align: center; }
-        .content { padding: 20px; }
-        .footer { text-align: center; padding: 20px; color: #666; }
-        .social-links { text-align: center; padding: 20px; }
-        .social-links a { margin: 0 10px; color: #4F46E5; text-decoration: none; }
-    </style>
-</head>
-<body>
-    <div class="container">
-        <div class="header">
-            <h1>Thank You for Contacting JMF Media</h1>
+    <head>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                line-height: 1.6;
+                margin: 0;
+                padding: 0;
+                background-color: #f4f4f4;
+            }
+            .container {
+                max-width: 600px;
+                margin: 0 auto;
+                padding: 20px;
+                background-color: #ffffff;
+            }
+            .header {
+                background: #293886;
+                color: white;
+                padding: 30px 20px;
+                text-align: center;
+                border-radius: 8px 8px 0 0;
+            }
+            .header h1 {
+                margin: 0;
+                font-size: 24px;
+                font-weight: 600;
+            }
+            .logo {
+                margin-bottom: 10px;
+            }
+            .content {
+                padding: 30px 20px;
+                background-color: #ffffff;
+            }
+            .content p {
+                color: #333;
+                margin: 15px 0;
+            }
+            .highlight {
+                background-color: #fff8e1;
+                border-left: 4px solid #f68c1e;
+                padding: 15px;
+                margin: 20px 0;
+            }
+            .info-box {
+                background-color: #f8f9fa;
+                border-radius: 6px;
+                padding: 20px;
+                margin: 20px 0;
+            }
+            .info-box h3 {
+                color: #293886;
+                margin-top: 0;
+                font-size: 18px;
+            }
+            .info-box ul {
+                margin: 10px 0;
+                padding-left: 20px;
+            }
+            .info-box li {
+                margin: 8px 0;
+                color: #555;
+            }
+            .info-box a {
+                color: #293886;
+                text-decoration: none;
+                font-weight: 500;
+            }
+            .info-box a:hover {
+                color: #f68c1e;
+                text-decoration: underline;
+            }
+            .contact-info {
+                background-color: #293886;
+                color: white;
+                padding: 20px;
+                border-radius: 6px;
+                margin: 20px 0;
+            }
+            .contact-info h3 {
+                margin-top: 0;
+                color: #f68c1e;
+            }
+            .contact-info p {
+                margin: 8px 0;
+                color: white;
+            }
+            .contact-info a {
+                color: #f68c1e;
+                text-decoration: none;
+            }
+            .social-links {
+                text-align: center;
+                padding: 30px 20px;
+                background-color: #f8f9fa;
+            }
+            .social-links h3 {
+                color: #293886;
+                margin-bottom: 20px;
+                font-size: 18px;
+            }
+            .social-links a {
+                display: inline-block;
+                margin: 0 12px;
+                color: #293886;
+                text-decoration: none;
+                font-weight: 500;
+                padding: 8px 15px;
+                border-radius: 4px;
+                transition: all 0.3s ease;
+            }
+            .social-links a:hover {
+                background-color: #293886;
+                color: white;
+            }
+            .footer {
+                text-align: center;
+                padding: 20px;
+                color: #666;
+                background-color: #f8f9fa;
+                border-radius: 0 0 8px 8px;
+            }
+            .footer p {
+                margin: 5px 0;
+                font-size: 14px;
+            }
+            .tagline {
+                color: #f68c1e;
+                font-style: italic;
+                font-size: 16px;
+                margin-top: 10px;
+            }
+            .btn {
+                display: inline-block;
+                padding: 12px 24px;
+                background-color: #f68c1e;
+                color: white;
+                text-decoration: none;
+                border-radius: 6px;
+                font-weight: 600;
+                margin: 10px 0;
+            }
+            .btn:hover {
+                background-color: #d97a17;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <div class="header">
+                <div class="logo">
+                    <h1>JMF MEDIA</h1>
+                    <p class="tagline">Life Through The Lens</p>
+                </div>
+                <h1>Thank You for Contacting Us!</h1>
+            </div>
+
+            <div class="content">
+                <p><strong>Dear {{ user_name }},</strong></p>
+
+                <p>
+                    Thank you for reaching out to JMF Media. We have received
+                    your message and we're excited to learn more about your
+                    project!
+                </p>
+
+                <div class="highlight">
+                    <p style="margin: 0">
+                        <strong
+                            >📧 Your inquiry has been received and assigned to
+                            our team.</strong
+                        >
+                    </p>
+                    <p style="margin: 10px 0 0 0; font-size: 14px">
+                        We typically respond within 24 hours during business
+                        days.
+                    </p>
+                </div>
+
+                <p>
+                    At JMF Media, we pride ourselves on delivering exceptional
+                    visual solutions tailored to our clients' needs. Whether
+                    you're looking for stunning photography, professional
+                    videography, aerial drone footage, or creative design
+                    services, we're here to bring your vision to life.
+                </p>
+
+                <div class="info-box">
+                    <h3>While You Wait, Explore:</h3>
+                    <ul>
+                        <li>
+                            📸 Browse our
+                            <a href="https://www.jmf.co.ke/portfolio"
+                                >portfolio</a
+                            >
+                            to see our latest work
+                        </li>
+                        <li>
+                            🎥 Check out our
+                            <a href="https://www.jmf.co.ke/services"
+                                >services</a
+                            >
+                            to learn more about what we offer
+                        </li>
+                        <li>
+                            👥 Meet
+                            <a href="https://www.jmf.co.ke/about">our team</a>
+                            of creative professionals
+                        </li>
+                        <li>
+                            📱 Follow us on social media for daily inspiration
+                            and updates
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="contact-info">
+                    <h3>Need Immediate Assistance?</h3>
+                    <p>
+                        <strong>Phone:</strong>
+                        <a href="tel:+254708627567">+254 708 627 567</a> /
+                        <a href="tel:+254733507759">+254 733 507 759</a>
+                    </p>
+                    <p>
+                        <strong>Email:</strong>
+                        <a href="mailto:zoomin@jmf.co.ke">zoomin@jmf.co.ke</a> /
+                        <a href="mailto:jmfmediakenya@gmail.com"
+                            >jmfmediakenya@gmail.com</a
+                        >
+                    </p>
+                    <p><strong>Location:</strong> Roysambu, Nairobi, Kenya</p>
+                </div>
+
+                <p style="text-align: center; margin-top: 30px">
+                    <a href="https://www.jmf.co.ke/portfolio" class="btn"
+                        >View Our Portfolio</a
+                    >
+                </p>
+            </div>
+
+            <div class="social-links">
+                <h3>Connect With Us</h3>
+                <a href="https://facebook.com/Jmfmedia/" target="_blank"
+                    >Facebook</a
+                >
+                <a href="https://www.instagram.com/jmf_media/" target="_blank"
+                    >Instagram</a
+                >
+                <a href="https://x.com/Jmfmedia_kenya" target="_blank"
+                    >X (Twitter)</a
+                >
+                <a href="https://youtube.com/@jmfmedia" target="_blank"
+                    >YouTube</a
+                >
+            </div>
+
+            <div class="footer">
+                <p><strong>JMF Media - Joy Made Familiar Media</strong></p>
+                <p style="font-style: italic; color: #f68c1e">
+                    Capturing moments that matter
+                </p>
+                <p style="margin-top: 15px">
+                    © {{ current_year or 2025 }} JMF Media. All rights
+                    reserved.
+                </p>
+            </div>
         </div>
-        <div class="content">
-            <p>Dear {{ user_name }},</p>
-            <p>Thank you for reaching out to JMF Media. We have received your message and one of our team members will get back to you shortly.</p>
-            <p>Here at JMF Media, we pride ourselves on delivering exceptional visual solutions tailored to our clients' needs.</p>
-            <p>While you wait, feel free to:</p>
-            <ul>
-                <li>Browse our portfolio at [Portfolio Link]</li>
-                <li>Follow us on social media for latest updates</li>
-                <li>Check out our blog for photography and videography tips</li>
-            </ul>
-            <p>If you have any immediate questions, you can reach us at:</p>
-            <p>Phone: +254 708 627 567 / +254 733 507 759<br>
-               Email: zoomin@jmf.co.ke</p>
-        </div>
-        <div class="social-links">
-            <a href="#">Instagram</a>
-            <a href="#">Facebook</a>
-            <a href="#">Twitter</a>
-        </div>
-        <div class="footer">
-            <p>© 2024 JMF Media. All rights reserved.</p>
-        </div>
-    </div>
-</body>
+    </body>
 </html>
