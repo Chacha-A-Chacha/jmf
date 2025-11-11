@@ -107,6 +107,7 @@ def contact_us():
             db.session.rollback()
             flash("An error occurred. Please try again.", "error")
             print(f"Error processing contact form: {str(e)}")
+            return redirect(url_for("main.contact_us"))
 
     return render_template("contact_us.html", form=form, title="Contact Us - JMF Media")
 
@@ -114,6 +115,20 @@ def contact_us():
 @main_bp.route("/get_a_quote", methods=["GET", "POST"])
 def get_a_quote():
     return redirect(url_for("main.contact_us"))
+
+
+@main_bp.route("/test_flash")
+def test_flash():
+    """Test route to verify flash modal is working"""
+    flash("This is a test success message!", "success")
+    return redirect(url_for("main.index"))
+
+
+@main_bp.route("/test_flash_error")
+def test_flash_error():
+    """Test route to verify flash modal error state"""
+    flash("This is a test error message!", "error")
+    return redirect(url_for("main.index"))
 
 
 @main_bp.route("/test_email")
