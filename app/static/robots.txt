@@ -1,0 +1,53 @@
+# robots.txt for JMF Media - Joy Made Familiar Media
+# https://www.jmf.co.ke
+
+# Allow all search engines to crawl the site
+User-agent: *
+Allow: /
+
+# Disallow admin and API endpoints
+Disallow: /admin/
+Disallow: /api/
+Disallow: /auth/
+Disallow: /cms/
+Disallow: /_static/
+Disallow: /static/src/
+
+# Allow crawling of static assets
+Allow: /static/img/
+Allow: /static/videos/
+
+# Sitemap location
+Sitemap: https://www.jmf.co.ke/sitemap.xml
+
+# Crawl-delay for responsible crawling
+Crawl-delay: 1
+
+# Specific rules for different bots
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /static/img/
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Slurp
+Allow: /
+
+# Social media bots
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: LinkedInBot
+Allow: /
+
+User-agent: Pinterestbot
+Allow: /
+
+User-agent: InstagramBot
+Allow: /
