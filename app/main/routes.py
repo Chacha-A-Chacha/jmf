@@ -15,7 +15,6 @@ from flask import (
     flash,
     redirect,
     render_template,
-    request,
     send_from_directory,
     url_for,
 )
@@ -63,16 +62,15 @@ def contact_us():
     if form.validate_on_submit():
         try:
             # Create new contact entry
-            contact = Contact(
-                first_name=form.first_name.data,
-                last_name=form.last_name.data,
-                email=form.email.data,
-                phone_number=form.phone_number.data,
-                service_type=form.service_type.data,
-                project_date=form.project_date.data,
-                budget_range=form.budget_range.data,
-                message=form.message.data,
-            )
+            contact = Contact()
+            contact.first_name = form.first_name.data
+            contact.last_name = form.last_name.data
+            contact.email = form.email.data
+            contact.phone_number = form.phone_number.data
+            contact.service_type = form.service_type.data
+            contact.project_date = form.project_date.data
+            contact.budget_range = form.budget_range.data
+            contact.message = form.message.data
 
             # Save to database
             db.session.add(contact)
@@ -152,7 +150,10 @@ def send_test_email():
 
 @main_bp.route("/test_email_config")
 def test_email_config():
-    success, message = test_email_connection()
+    result = test_email_connection()
+    if result is None:
+        return {"success": False, "message": "Email connection test returned no result"}
+    success, message = result
     return {"success": success, "message": message}
 
 
@@ -174,3 +175,38 @@ def sitemap():
         "sitemap.xml",
         mimetype="application/xml",
     )
+
+
+@main_bp.route("/test_error")
+def test_error():
+    """Test endpoint to trigger an error for testing error logging"""
+    # This will raise a ZeroDivisionError
+    result = 1 / 0
+    return "This should never be reached"
+
+
+@main_bp.route("/test_error_logging")
+def test_error_logging():
+    """Test the error logging system with a custom error"""
+    from app import mail
+    from app.error_handler import test_error_logging
+
+    result = test_error_logging(current_app, mail)
+    return result
+
+
+@main_bp.route("/test_custom_error")
+def test_custom_error():
+    """Test endpoint with a more realistic error scenario"""
+    try:
+        # Simulate a database error
+        user_data = None
+        name = user_data["name"]  # This will raise TypeError
+    except Exception as e:
+        current_app.logger.error(
+            f"Failed to retrieve user data: {str(e)}", exc_info=True
+        )
+        return {
+            "success": False,
+            "message": "An error occurred and has been logged",
+        }, 500
