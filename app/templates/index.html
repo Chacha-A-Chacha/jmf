@@ -288,6 +288,24 @@
     <script type="module">
         import KeenSlider from 'https://cdn.jsdelivr.net/npm/keen-slider@6.8.6/+esm'
 
+        function updateSlideStyles(slider) {
+            const details = slider.track.details
+            if (!details) return
+            const slides = details.slides
+            slider.slides.forEach((slide, idx) => {
+                const portion = slides[idx].portion
+                const opacity = 0.5 + 0.5 * portion
+                const blur = 2 - 2 * portion
+                const scale = 0.95 + 0.05 * portion
+                const inner = slide.querySelector('blockquote')
+                if (inner) {
+                    inner.style.opacity = opacity
+                    inner.style.filter = `blur(${blur}px)`
+                    inner.style.transform = `scale(${scale})`
+                }
+            })
+        }
+
         const keenSlider = new KeenSlider(
             '#keen-slider',
             {
@@ -305,6 +323,9 @@
                             spacing: 32,
                         },
                     },
+                },
+                detailsChanged(slider) {
+                    updateSlideStyles(slider)
                 },
             },
             []
