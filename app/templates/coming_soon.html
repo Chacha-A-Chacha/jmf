@@ -3,3 +3,18 @@
   SPDX-License-Identifier: MIT
   Designed and developed by Chacha Technologies - https://chacha.ke
 -#}
+{% extends "base.html" %}
+
+{% block content %}
+<main class="mx-auto max-w-2xl px-6 py-24 sm:py-32 lg:px-8 text-center">
+    <p class="text-base font-semibold text-[#F68C1E]">Coming soon</p>
+    <h1 class="mt-4 text-4xl font-semibold tracking-tight text-[#293886] sm:text-5xl">We're working on this page</h1>
+    <p class="mt-6 text-lg text-gray-500">Check back soon, or get in touch to talk about your project.</p>
+    <div class="mt-10 flex items-center justify-center gap-x-6">
+        <a href="{{ url_for('main.contact_us') }}"
+           class="rounded-md bg-[#293886] px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm hover:opacity-80">
+            Contact us
+        </a>
+    </div>
+</main>
+{% endblock %}

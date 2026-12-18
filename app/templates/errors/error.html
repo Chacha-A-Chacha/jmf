@@ -1,0 +1,23 @@
+{#
+  SPDX-FileCopyrightText: 2025-2026 Chacha Chacha, Chacha Technologies <https://chacha.ke>
+  SPDX-License-Identifier: MIT
+  Designed and developed by Chacha Technologies - https://chacha.ke
+-#}
+{% extends "base.html" %}
+
+{% block content %}
+<main class="mx-auto max-w-2xl px-6 py-24 sm:py-32 lg:px-8 text-center">
+    <p class="text-base font-semibold text-[#F68C1E]">{{ code }}</p>
+    <h1 class="mt-4 text-4xl font-semibold tracking-tight text-[#293886] sm:text-5xl">{{ heading }}</h1>
+    <p class="mt-6 text-lg text-gray-500">{{ message }}</p>
+    <div class="mt-10 flex items-center justify-center gap-x-6">
+        <a href="{{ url_for('main.index') }}"
+           class="rounded-md bg-[#293886] px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm hover:opacity-80">
+            Back to home
+        </a>
+        <a href="{{ url_for('main.contact_us') }}" class="text-sm font-semibold text-gray-900 hover:opacity-80">
+            Contact us <span aria-hidden="true">&rarr;</span>
+        </a>
+    </div>
+</main>
+{% endblock %}
