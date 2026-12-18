@@ -174,3 +174,8 @@ cython_debug/
 /.idea
 
 *.sqlite
+
+# Local-only files kept out of the public repo
+/.idea/
+/sample_error_email.*
+/CONTACT_FORM_*.md

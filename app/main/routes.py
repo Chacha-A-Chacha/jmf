@@ -134,7 +134,7 @@ def test_flash_error():
 @main_bp.route("/test_email")
 def test_email():
     # Define recipients directly as a list
-    recipient_emails = ["admin@example.com", "admin@example.com"]
+    recipient_emails = current_app.config.get("ADMIN")
 
     try:
         send_email(
@@ -152,7 +152,7 @@ def test_email():
 def send_test_email():
     try:
         send_email(
-            "admin@example.com",
+            current_app.config.get("ADMIN"),
             "Test Email",
             "emails/test_email",
             name="Test User",
