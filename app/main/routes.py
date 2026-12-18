@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# SPDX-FileCopyrightText: 2025-2026 Chacha Chacha, Chacha Technologies <https://chacha.ke>
+# SPDX-License-Identifier: MIT
+# Designed and developed by Chacha Technologies - https://chacha.ke
 
 """
-This is a docstring. Replace this with a description of your program.
+Public site pages, contact form handling and crawler files.
 """
 
 # from flask_login import login_required, current_user
@@ -178,6 +181,26 @@ def robots():
     return send_from_directory(
         os.path.join(current_app.root_path, "static"),
         "robots.txt",
+        mimetype="text/plain",
+    )
+
+
+@main_bp.route("/humans.txt")
+def humans():
+    """Serve humans.txt crediting the people who built the site"""
+    return send_from_directory(
+        os.path.join(current_app.root_path, "static"),
+        "humans.txt",
+        mimetype="text/plain",
+    )
+
+
+@main_bp.route("/llms.txt")
+def llms():
+    """Serve llms.txt describing the site for AI crawlers"""
+    return send_from_directory(
+        os.path.join(current_app.root_path, "static"),
+        "llms.txt",
         mimetype="text/plain",
     )
 

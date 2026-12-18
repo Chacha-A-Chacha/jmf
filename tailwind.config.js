@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2025-2026 Chacha Chacha, Chacha Technologies <https://chacha.ke>
+// SPDX-License-Identifier: MIT
+// Designed and developed by Chacha Technologies - https://chacha.ke
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: [

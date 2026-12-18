@@ -1,3 +1,9 @@
+# SPDX-FileCopyrightText: 2025-2026 Chacha Chacha, Chacha Technologies <https://chacha.ke>
+# SPDX-License-Identifier: MIT
+# Designed and developed by Chacha Technologies - https://chacha.ke
+
+"""WSGI entry point for Phusion Passenger hosting."""
+
 # import imp
 # import os
 # import sys

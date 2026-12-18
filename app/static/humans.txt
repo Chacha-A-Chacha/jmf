@@ -1,0 +1,15 @@
+/* TEAM */
+Design, development and maintenance: Chacha Technologies
+Company: Chacha Technologies Limited
+Site: https://chacha.ke
+Location: Nairobi, Kenya
+
+/* CLIENT */
+JMF Media - Joy Made Familiar Media
+Site: https://www.jmf.co.ke
+
+/* SITE */
+Last update: 2026/12/18
+Language: English
+Standards: HTML5, CSS3
+Components: Flask, Jinja2, SQLAlchemy, Tailwind CSS, Alpine.js, Flowbite, Keen Slider

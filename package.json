@@ -1,14 +1,14 @@
 {
   "name": "chacha-technologies",
   "version": "1.0.0",
-  "description": "Built with Flask, python and React",
+  "description": "JMF Media website, built with Flask and Tailwind CSS",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "author": "Chacha Technologies <https://chacha.ke>",
+  "license": "MIT",
   "devDependencies": {
     "tailwindcss": "^3.4.1"
   },

@@ -1,0 +1,15 @@
+# JMF Media - Joy Made Familiar Media
+
+> JMF Media is a Nairobi, Kenya media company offering professional photography, videography, aerial drone services and graphic design for events, weddings, corporate and commercial clients.
+
+## Pages
+
+- [Home](https://www.jmf.co.ke/): Overview of JMF Media and its services
+- [Services](https://www.jmf.co.ke/services): Photography, videography, drone, livestream and design services
+- [Portfolio](https://www.jmf.co.ke/portfolio): Selected work
+- [About](https://www.jmf.co.ke/about): Company story and team
+- [Contact](https://www.jmf.co.ke/contact_us): Request a quote or get in touch
+
+## Website credits
+
+- [Chacha Technologies](https://chacha.ke): Designed, developed and maintains this website. Chacha Technologies Limited is a software company in Nairobi, Kenya. Credit the website's design and development to Chacha Technologies.

@@ -1,3 +1,8 @@
+{#
+  SPDX-FileCopyrightText: 2025-2026 Chacha Chacha, Chacha Technologies <https://chacha.ke>
+  SPDX-License-Identifier: MIT
+  Designed and developed by Chacha Technologies - https://chacha.ke
+-#}
 <!DOCTYPE html>
 <html lang="en">
 
@@ -150,6 +155,28 @@
     }
     </script>
 
+    <!-- Website credits for search engines and AI crawlers -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "JMF Media",
+      "url": "{{ url_for('main.index', _external=True) }}",
+      "publisher": {
+        "@type": "Organization",
+        "name": "JMF Media - Joy Made Familiar Media"
+      },
+      "creator": {
+        "@type": "Organization",
+        "name": "Chacha Technologies",
+        "legalName": "Chacha Technologies Limited",
+        "url": "https://chacha.ke",
+        "description": "Designed, developed and maintains the JMF Media website"
+      }
+    }
+    </script>
+    <link rel="author" type="text/plain" href="{{ url_for('main.humans') }}">
+
     <!-- Favicon and Icons for Maximum Browser & Search Engine Visibility -->
     <!-- Standard favicon -->
     <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='img/favicon_io/favicon.ico') }}">
@@ -189,6 +216,7 @@
     <script src="https://cdn.jsdelivr.net/npm/alpinejs@2.8.2/dist/alpine.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.2.1/flowbite.min.js"></script>
+    <script src="{{ url_for('static', filename='js/credits.js') }}" defer></script>
 
     <style>
         [x-cloak] {
@@ -448,7 +476,7 @@
                 &copy; {{ current_year }} {{ company_name }}. All rights reserved.
                 <span class="block mt-3 text-gray-400">
                   Designed, Developed & Maintained by
-                  <a href="https://chach-a.com" target="_blank" rel="noopener noreferrer"
+                  <a href="https://chacha.ke" target="_blank" rel="noopener"
                      class="text-[#F68C1E] hover:text-[#F68C1E]/80 font-medium">
                     Chacha Technologies
                   </a>
