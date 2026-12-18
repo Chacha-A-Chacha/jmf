@@ -7,28 +7,37 @@ This is a docstring. Replace this with a description of your program.
 
 import os
 
+from dotenv import load_dotenv
+
 basedir = os.path.abspath(os.path.dirname(__file__))
+
+# Settings and credentials come from the environment. A local .env file is
+# loaded if present; variables already set on the server take precedence.
+# See .env.example for the full list.
+load_dotenv(os.path.join(basedir, ".env"))
+
+
+def _email_list(value):
+    """Split a comma-separated list of addresses from an env variable."""
+    return [addr.strip() for addr in (value or "").split(",") if addr.strip()]
 
 
 class Config:
-    SECRET_KEY = os.environ.get("SECRET_KEY") or "hard to guess string"
+    SECRET_KEY = os.environ.get("SECRET_KEY")
 
     MAIL_SERVER = os.environ.get("MAIL_SERVER")
-    MAIL_PORT = int(os.environ.get("MAIL_PORT", "465"))  # Changed to 587 for TLS
-    MAIL_USE_TLS = os.environ.get("MAIL_USE_TLS", "false").lower()  # Set to true
-    MAIL_USE_SSL = os.environ.get("MAIL_USE_SSL", "true").lower()  # Set to false
-    MAIL_USERNAME = os.environ.get("MAIL_USERNAME", "no-reply@jmf.co.ke")
+    MAIL_PORT = int(os.environ.get("MAIL_PORT") or "465")
+    MAIL_USE_TLS = os.environ.get("MAIL_USE_TLS", "false").lower()
+    MAIL_USE_SSL = os.environ.get("MAIL_USE_SSL", "true").lower()
+    MAIL_USERNAME = os.environ.get("MAIL_USERNAME")
     MAIL_PASSWORD = os.environ.get("MAIL_PASSWORD")
 
-    MAIL_DEFAULT_SENDER = os.environ.get("MAIL_DEFAULT_SENDER") or "no-reply@jmf.co.ke"
-    MAIL_SUBJECT_PREFIX = "JMF Media"
-    MAIL_SENDER = "Joy Made Familiar Media <no-reply@jmf.co.ke>"
+    MAIL_DEFAULT_SENDER = os.environ.get("MAIL_DEFAULT_SENDER") or MAIL_USERNAME
+    MAIL_SUBJECT_PREFIX = os.environ.get("MAIL_SUBJECT_PREFIX", "JMF Media")
+    MAIL_SENDER = os.environ.get("MAIL_SENDER") or MAIL_DEFAULT_SENDER
     ADMIN = os.environ.get("ADMIN")
 
-    SALES_TEAM_EMAILS = os.environ.get("SALES_TEAM_EMAILS") or [
-        "zoomin@jmf.co.ke",
-        "jmfmediakenya@gmail.com",
-    ]
+    SALES_TEAM_EMAILS = _email_list(os.environ.get("SALES_TEAM_EMAILS"))
 
     SSL_REDIRECT = False
 
@@ -42,11 +51,14 @@ class Config:
 
 class DevelopmentConfig(Config):
     DEBUG = True
+    # Throwaway key for local runs only; sessions reset on restart.
+    SECRET_KEY = Config.SECRET_KEY or os.urandom(32).hex()
     SQLALCHEMY_DATABASE_URI = "sqlite:///" + os.path.join(basedir, "data-dev.sqlite")
 
 
 class TestingConfig(Config):
     TESTING = True
+    SECRET_KEY = Config.SECRET_KEY or "testing-only-key"
     SQLALCHEMY_DATABASE_URI = os.environ.get("TEST_DATABASE_URL") or "sqlite://"
     WTF_CSRF_ENABLED = False
 
@@ -59,6 +71,9 @@ class ProductionConfig(Config):
     @classmethod
     def init_app(cls, app):
         Config.init_app(app)
+
+        if not app.config.get("SECRET_KEY"):
+            raise RuntimeError("SECRET_KEY must be set in the environment or .env")
 
         # email errors to the administrators using custom template handler
         # The actual setup is done in create_app() after mail is initialized
