@@ -8,9 +8,12 @@
 Application factory: creates the Flask app, extensions and blueprints.
 """
 
+import json
+import os
 from datetime import datetime
+from urllib.parse import quote
 
-from flask import Flask
+from flask import Flask, redirect, request, url_for
 from flask_bcrypt import Bcrypt
 from flask_login import LoginManager
 from flask_mail import Mail
@@ -103,6 +106,24 @@ def create_app(config_name="default"):
     bcrypt.init_app(app)
     login_manager.init_app(app)
 
+    from app import content
+
+    manifest_path = os.path.join(app.static_folder, "img", "web", "manifest.json")
+    with open(manifest_path, encoding="utf-8") as fh:
+        image_manifest = json.load(fh)
+
+    # Changes whenever the CSS is rebuilt, so browsers fetch the new file.
+    css_path = os.path.join(app.static_folder, "src", "css", "output.css")
+    asset_version = str(int(os.path.getmtime(css_path))) if os.path.exists(css_path) else "1"
+    if app.config.get("SEND_FILE_MAX_AGE_DEFAULT") is None:
+        app.config["SEND_FILE_MAX_AGE_DEFAULT"] = 60 * 60 * 24 * 7
+
+    @app.template_filter("fmt_date")
+    def fmt_date(value):
+        """2026-12-15 -> 15 December 2026"""
+        d = datetime.strptime(value, "%Y-%m-%d")
+        return f"{d.day} {d:%B %Y}"
+
     # Register context processor for template globals
     @app.context_processor
     def inject_template_vars():
@@ -119,7 +140,38 @@ def create_app(config_name="default"):
             "company_address_area": "Garden Estate",
             "company_city": "Nairobi",
             "company_country": "Kenya",
+            "content": content,
+            "img_meta": image_manifest,
+            "canonical_url": app.config["SITE_URL"].rstrip("/") + request.path,
+            "whatsapp_url": whatsapp_url,
+            "img_url": img_url,
+            "service_href": service_href,
+            "asset_version": asset_version,
         }
+
+    def service_href(s):
+        """Service page, or the quote form for services without a page."""
+        if s.get("page", True):
+            return url_for("main.service_detail", slug=s["slug"])
+        return url_for("main.contact_us", service=s["key"]) + "#quote"
+
+    def img_url(key, size="max", external=False):
+        """URL of a processed photo: "max" = full resolution, "mid" = up to 1280px."""
+        widths = image_manifest[key]["widths"]
+        w = widths[-1] if size == "max" else max([x for x in widths if x <= 1280] or widths[:1])
+        return url_for("static", filename=f"img/web/{key}-{w}.webp", _external=external)
+
+    def whatsapp_url(topic="your services"):
+        text = content.WHATSAPP_GREETING + topic + "."
+        return f"https://wa.me/{content.WHATSAPP_NUMBER}?text={quote(text)}"
+
+    @app.before_request
+    def enforce_canonical_host():
+        """Serve every page from one host (e.g. www.jmf.co.ke) to avoid duplicates."""
+        host = app.config.get("CANONICAL_HOST")
+        if host and request.host != host and not request.host.startswith(("127.0.0.1", "localhost")):
+            target = app.config["SITE_URL"].rstrip("/") + request.full_path.rstrip("?")
+            return redirect(target, code=301)
 
     # Register blueprints
     from app.api import api_bp as api_blueprint

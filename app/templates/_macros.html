@@ -1,0 +1,135 @@
+{#
+  SPDX-FileCopyrightText: 2025-2026 Chacha Chacha, Chacha Technologies <https://chacha.ke>
+  SPDX-License-Identifier: MIT
+  Designed and developed by Chacha Technologies - https://chacha.ke
+-#}
+
+{# Responsive WebP image from img/web (see tools/optimize_images.py). #}
+{% macro img(key, alt, sizes="100vw", class="", eager=False, attrs="") -%}
+{%- set m = img_meta[key] -%}
+{%- set base = 'img/web/' ~ key -%}
+<img src="{{ img_url(key, 'mid') }}"
+     srcset="{% for w in m.widths %}{{ url_for('static', filename=base ~ '-' ~ w ~ '.webp') }} {{ w }}w{{ ', ' if not loop.last }}{% endfor %}"
+     sizes="{{ sizes }}" width="{{ m.w }}" height="{{ m.h }}" alt="{{ alt }}"
+     {% if eager %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async"
+     class="{{ class }}" {{ attrs|safe }}>
+{%- endmacro %}
+
+{# Full-resolution version of an image, opened in the lightbox. #}
+{% macro lightbox_href(key) -%}{{ img_url(key, 'max') }}{%- endmacro %}
+
+{# Full-bleed photo hero for inner pages. #}
+{% macro page_hero(eyebrow, title, intro="", image="p70", alt="", small=False) -%}
+<section class="on-image relative isolate flex {{ 'min-h-[60vh]' if small else 'min-h-[80vh]' }} items-end overflow-hidden">
+  <div class="parallax-frame absolute inset-0 -z-10">
+    {{ img(image, alt, eager=True, class="h-full w-full object-cover", attrs='data-parallax="0.18"') }}
+  </div>
+  <div class="absolute inset-0 -z-10 bg-gradient-to-t from-ink/80 via-ink/25 to-ink/40"></div>
+  <div class="container-x pb-14 pt-36 sm:pb-20">
+    <p class="eyebrow" data-reveal>{{ eyebrow }}</p>
+    <h1 class="h-display mt-4 max-w-4xl" data-reveal style="--d:.1s">{{ title }}</h1>
+    {% if intro %}<p class="lead mt-5 max-w-xl" data-reveal style="--d:.2s">{{ intro }}</p>{% endif %}
+  </div>
+</section>
+{%- endmacro %}
+
+{# The one call to action at the end of a page. #}
+{% macro cta(title="Let's create something together.", service_slug=None) -%}
+<section class="bg-slate-50">
+  <div class="container-x flex flex-col items-center py-20 text-center sm:py-28">
+    <h2 class="h-section max-w-2xl" data-reveal>{{ title }}</h2>
+    <a href="{{ url_for('main.contact_us', service=service_slug) if service_slug else url_for('main.contact_us') }}" class="btn-primary mt-8 !px-8 !py-4 text-base" data-reveal style="--d:.1s">Get a quote</a>
+    <p class="mt-4 text-sm text-slate-500" data-reveal style="--d:.15s">{{ content.REPLY_PROMISE }}</p>
+  </div>
+</section>
+{%- endmacro %}
+
+{% macro wa_icon(class="h-6 w-6") -%}
+<svg class="{{ class }}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.93.95-3.48-.22-.36a9.43 9.43 0 1 1 8 4.42zm8.02-17.45A11.33 11.33 0 0 0 12.05.72 11.36 11.36 0 0 0 2.21 17.75L.6 23.6l5.99-1.57a11.33 11.33 0 0 0 5.45 1.39h.01a11.36 11.36 0 0 0 8.02-19.38z"/></svg>
+{%- endmacro %}
+
+{% macro stars(n=5, class="h-4 w-4") -%}
+<span class="flex text-accent" aria-label="{{ n }} out of 5 stars">{% for _ in range(n) %}<svg class="{{ class }}" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.07 3.29a1 1 0 0 0 .95.69h3.46c.97 0 1.37 1.24.59 1.81l-2.8 2.03a1 1 0 0 0-.36 1.12l1.07 3.3c.3.92-.76 1.68-1.54 1.11l-2.8-2.03a1 1 0 0 0-1.18 0l-2.8 2.03c-.78.57-1.84-.2-1.54-1.12l1.07-3.29a1 1 0 0 0-.36-1.12L2.98 8.72c-.78-.57-.38-1.81.59-1.81h3.46a1 1 0 0 0 .95-.69l1.07-3.3z"/></svg>{% endfor %}</span>
+{%- endmacro %}
+
+{% macro nav_buttons(label) -%}
+<div class="mt-6 flex gap-3">
+  <button type="button" data-prev class="grid h-11 w-11 place-items-center rounded-full border border-slate-300 text-ink hover:bg-ink hover:text-white" aria-label="Previous {{ label }}"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <button type="button" data-next class="grid h-11 w-11 place-items-center rounded-full border border-slate-300 text-ink hover:bg-ink hover:text-white" aria-label="Next {{ label }}"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+</div>
+{%- endmacro %}
+
+{# Short client quotes + Google reviews. #}
+{% macro reviews_section(title="Why Choose To Work With Us") -%}
+<section class="container-x py-20 sm:py-28" aria-labelledby="reviews-title">
+  <div class="flex flex-wrap items-end justify-between gap-6">
+    <h2 id="reviews-title" class="h-section" data-reveal>{{ title }}</h2>
+    {% if content.GOOGLE_REVIEWS_URL %}
+    <a href="{{ content.GOOGLE_REVIEWS_URL }}" class="link-arrow" target="_blank" rel="noopener">
+      {% if content.GOOGLE_RATING %}{{ stars(5) }} {{ content.GOOGLE_RATING }} on Google{% else %}Google reviews{% endif %} &rarr;</a>
+    {% endif %}
+  </div>
+  <div class="mt-10" data-carousel data-autoplay="7000">
+    <div class="carousel">
+      {% for r in content.GOOGLE_REVIEWS %}
+      <figure class="card flex flex-col justify-between p-8">
+        <div>{{ stars(r.rating) }}<blockquote class="mt-5 text-lg leading-relaxed text-ink">&ldquo;{{ r.text|truncate(180) }}&rdquo;</blockquote></div>
+        <figcaption class="mt-6 text-sm"><span class="block font-semibold text-ink">{{ r.name }}</span><span class="text-slate-500">Google review</span></figcaption>
+      </figure>
+      {% endfor %}
+      {% for t in content.TESTIMONIALS %}
+      <figure class="card flex flex-col justify-between p-8">
+        <div>{{ stars(5) }}<blockquote class="mt-5 text-lg leading-relaxed text-ink">&ldquo;{{ t.excerpt }}&rdquo;</blockquote></div>
+        <figcaption class="mt-6 flex items-center gap-3 text-sm">
+          <img src="{{ url_for('static', filename=t.photo) }}" alt="{{ t.name }}" width="48" height="48" loading="lazy" class="h-12 w-12 rounded-full object-cover">
+          <span><a href="{{ url_for('main.case_study', slug=t.case_study) }}" class="block font-semibold text-ink hover:text-accent">{{ t.name }}</a><span class="text-slate-500">{{ t.role }}</span></span>
+        </figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+    {{ nav_buttons("review") }}
+  </div>
+</section>
+{%- endmacro %}
+
+{# Photo carousel; every image opens full screen. #}
+{% macro gallery_carousel(keys, group, label, alts={}, wide=False) -%}
+<div data-carousel data-autoplay="5000">
+  <div class="carousel {{ 'carousel-wide' if wide }}" aria-label="{{ label }}">
+    {% for k in keys %}
+    {% set alt = alts.get(k) or (label ~ ' photo ' ~ loop.index) %}
+    <a href="{{ lightbox_href(k) }}" data-lightbox="{{ group }}" data-caption="{{ alt }}" class="group block overflow-hidden rounded-2xl">
+      {{ img(k, alt, sizes="(min-width:1024px) 60vw, 90vw" if wide else "(min-width:1024px) 33vw, 85vw", class="aspect-[4/3] h-full w-full object-cover transition duration-700 group-hover:scale-105") }}
+    </a>
+    {% endfor %}
+  </div>
+  {{ nav_buttons("photo") }}
+</div>
+{%- endmacro %}
+
+
+{# A YouTube film: thumbnail + play button; opens in the viewer, YouTube loads on play. #}
+{% macro film_card(f, group, class="", sizes="(min-width:1024px) 33vw, 85vw", cat=None) -%}
+{%- set id, title, dur = f[0], f[1], f[2] -%}
+<a href="https://www.youtube.com/watch?v={{ id }}" data-lightbox="{{ group }}" data-youtube="{{ id }}" data-caption="{{ title }}"{% if cat %} data-cat="{{ cat }}"{% endif %}
+   class="film-card group relative block overflow-hidden rounded-2xl bg-ink {{ class }}">
+  <img src="https://i.ytimg.com/vi/{{ id }}/hqdefault.jpg"
+       srcset="https://i.ytimg.com/vi/{{ id }}/hqdefault.jpg 480w, https://i.ytimg.com/vi/{{ id }}/maxresdefault.jpg 1280w"
+       sizes="{{ sizes }}" width="1280" height="720" alt="{{ title }} (video)" loading="lazy" decoding="async"
+       class="aspect-video w-full object-cover transition duration-700 group-hover:scale-105">
+  <span class="film-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+  <span class="on-image absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-black/75 to-transparent px-4 pb-3 pt-10 text-sm font-semibold">
+    <span class="line-clamp-1">{{ title }}</span><span class="shrink-0 rounded bg-black/60 px-1.5 py-0.5 text-xs font-medium">{{ dur }}</span>
+  </span>
+</a>
+{%- endmacro %}
+
+{# Scrolling row of films. #}
+{% macro film_carousel(list, group, label) -%}
+<div data-carousel>
+  <div class="carousel" aria-label="{{ label }}">
+    {% for f in list %}{{ film_card(f, group) }}{% endfor %}
+  </div>
+  {{ nav_buttons("film") }}
+</div>
+{%- endmacro %}
