@@ -15,7 +15,7 @@
 
 {% block content %}
 {# ---------- Full-screen showreel / slideshow ---------- #}
-<section class="on-image relative isolate flex min-h-[64svh] sm:min-h-[100svh] items-end overflow-hidden">
+<section class="on-image relative isolate flex min-h-[74svh] sm:min-h-[100svh] items-end overflow-hidden">
     <div class="absolute inset-0 -z-10">
         {% if content.SHOWREEL.video %}
         {{ ui.img(content.SHOWREEL.poster, content.SHOWREEL.poster_alt, eager=True, class="absolute inset-0 h-full w-full object-cover") }}
