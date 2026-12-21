@@ -22,7 +22,7 @@
 {% macro page_hero(eyebrow, title, intro="", image="p70", alt="", small=False) -%}
 <section class="on-image relative isolate flex {{ 'min-h-[60vh]' if small else 'min-h-[80vh]' }} items-end overflow-hidden">
   <div class="parallax-frame absolute inset-0 -z-10">
-    {{ img(image, alt, eager=True, class="h-full w-full object-cover", attrs='data-parallax="0.18"') }}
+    {{ img(image, alt, sizes="(max-width: 639px) 250vw, 100vw", eager=True, class="h-full w-full object-cover", attrs='data-parallax="0.18"') }}
   </div>
   <div class="absolute inset-0 -z-10 bg-gradient-to-t from-ink/80 via-ink/25 to-ink/40"></div>
   <div class="container-x pb-14 pt-36 sm:pb-20">

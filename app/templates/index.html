@@ -10,12 +10,12 @@
 {% block head %}
 {% set first = content.SHOWREEL.slides[0].key if not content.SHOWREEL.video else content.SHOWREEL.poster %}
 <link rel="preload" as="image" href="{{ img_url(first, 'mid') }}"
-      imagesrcset="{% for w in img_meta[first].widths %}{{ url_for('static', filename='img/web/' ~ first ~ '-' ~ w ~ '.webp') }} {{ w }}w{{ ', ' if not loop.last }}{% endfor %}" imagesizes="100vw">
+      imagesrcset="{% for w in img_meta[first].widths %}{{ url_for('static', filename='img/web/' ~ first ~ '-' ~ w ~ '.webp') }} {{ w }}w{{ ', ' if not loop.last }}{% endfor %}" imagesizes="(max-width: 639px) 250vw, 100vw">
 {% endblock %}
 
 {% block content %}
 {# ---------- Full-screen showreel / slideshow ---------- #}
-<section class="on-image relative isolate flex min-h-[100svh] items-end overflow-hidden">
+<section class="on-image relative isolate flex min-h-[64svh] sm:min-h-[100svh] items-end overflow-hidden">
     <div class="absolute inset-0 -z-10">
         {% if content.SHOWREEL.video %}
         {{ ui.img(content.SHOWREEL.poster, content.SHOWREEL.poster_alt, eager=True, class="absolute inset-0 h-full w-full object-cover") }}
@@ -24,7 +24,7 @@
         {% else %}
         <div class="absolute inset-0" data-slides>
             {% for slide in content.SHOWREEL.slides %}
-            {{ ui.img(slide.key, content.IMAGE_ALT.get(slide.key, ''), eager=loop.first, class="hero-slide absolute inset-0 h-full w-full object-cover" ~ (" is-active" if loop.first else ""), attrs=('style="object-position:' ~ slide.pos ~ '"') if slide.pos else "") }}
+            {{ ui.img(slide.key, content.IMAGE_ALT.get(slide.key, ''), sizes="(max-width: 639px) 250vw, 100vw", eager=loop.first, class="hero-slide absolute inset-0 h-full w-full object-cover" ~ (" is-active" if loop.first else ""), attrs=('style="object-position:' ~ slide.pos ~ '"') if slide.pos else "") }}
             {% endfor %}
         </div>
         {% endif %}
