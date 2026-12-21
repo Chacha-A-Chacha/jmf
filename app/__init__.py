@@ -162,7 +162,11 @@ def create_app(config_name="default"):
         return url_for("static", filename=f"img/web/{key}-{w}.webp", _external=external)
 
     def whatsapp_url(topic="your services"):
-        text = content.WHATSAPP_GREETING + topic + "."
+        # Page topics arrive as escaped HTML (Markup); turn them back into plain
+        # text so "I'd" and "&" are not sent to WhatsApp as "&#39;" and "&amp;".
+        if hasattr(topic, "unescape"):
+            topic = topic.unescape()
+        text = str(content.WHATSAPP_GREETING) + str(topic) + "."
         return f"https://wa.me/{content.WHATSAPP_NUMBER}?text={quote(text)}"
 
     @app.before_request
