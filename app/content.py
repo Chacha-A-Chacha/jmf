@@ -258,8 +258,6 @@ SERVICES = [
             ("Weddings & memorials", "Let family abroad be part of the day."),
         ],
         "packages": [
-            {"name": "Single Camera", "for": "Talks, briefings and small services",
-             "includes": ["One camera stream", "Audio from your PA or our mics", "One platform", "Full recording after the event"]},
             {"name": "Multi-Camera", "for": "Conferences and launches", "featured": True,
              "includes": ["Up to three cameras with live switching", "Branded graphics and lower thirds", "Stream to several platforms", "Backup internet connection"]},
             {"name": "Hybrid Production", "for": "Large and hybrid events",

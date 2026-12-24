@@ -83,7 +83,7 @@
     <div class="container-x">
         <h2 id="packages-title" class="h-section" data-reveal>Packages</h2>
         <p class="mt-3 text-slate-500" data-reveal>Tailored to your date, venue and hours.</p>
-        <div class="mt-10 grid gap-5 {{ 'sm:grid-cols-2 xl:grid-cols-4' if service.packages|length == 4 else 'lg:grid-cols-3' }}">
+        <div class="mt-10 grid gap-5 {{ {2: 'md:grid-cols-2', 4: 'sm:grid-cols-2 xl:grid-cols-4'}.get(service.packages|length, 'lg:grid-cols-3') }}">
             {% for p in service.packages %}
             {% set badge = p.badge or ('Most booked' if p.featured) %}
             <div class="relative flex flex-col rounded-3xl bg-white p-8 {{ 'ring-2 ring-accent' if badge else 'border border-slate-200' }}" data-reveal style="--d:{{ loop.index0 * 0.1 }}s">
