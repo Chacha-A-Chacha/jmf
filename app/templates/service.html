@@ -139,5 +139,5 @@
     {% endfor %}
 </nav>
 
-{{ ui.cta("Planning " ~ (service.short|lower if service.key != 'product' else 'a product shoot') ~ "? Let's talk.", service_slug=service.slug) }}
+{{ ui.cta("Planning " ~ {'product': 'a product shoot', 'personal': 'a wedding or graduation'}.get(service.key, service.short|lower) ~ "? Let's talk.", service_slug=service.slug) }}
 {% endblock %}

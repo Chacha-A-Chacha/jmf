@@ -6,7 +6,7 @@
 {% extends "base.html" %}
 {% import "_macros.html" as ui with context %}
 {% block title %}Media Production Services in Nairobi | Photography, Video, Drone, Livestream, Product & Design | JMF Media{% endblock %}
-{% block description %}One crew for event photography, corporate video production, licensed drone filming, livestreaming, product photography and graphic design in Nairobi and across Kenya.{% endblock %}
+{% block description %}One crew for event photography, corporate video production, wedding and graduation films, licensed drone filming, livestreaming, product photography and graphic design in Nairobi and across Kenya.{% endblock %}
 {% block og_image %}p13{% endblock %}
 
 {% block content %}
@@ -15,7 +15,7 @@
 <section class="container-x py-16 sm:py-24">
     <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-6">
         {% for s in content.SERVICES %}
-        <a href="{{ service_href(s) }}" class="on-image group relative block overflow-hidden rounded-3xl {{ 'lg:col-span-3' if loop.length % 3 != 0 and loop.index <= 2 else 'lg:col-span-2' }}" data-reveal style="--d:{{ (loop.index0 % 3) * 0.08 }}s">
+        <a href="{{ service_href(s) }}" class="on-image group relative block overflow-hidden rounded-3xl {{ 'lg:col-span-3' if loop.index <= {0: 0, 1: 4, 2: 2}[loop.length % 3] else 'lg:col-span-2' }} {{ 'md:col-span-2' if loop.last and loop.length is odd }}" data-reveal style="--d:{{ (loop.index0 % 3) * 0.08 }}s">
             {{ ui.img(s.hero, content.IMAGE_ALT.get(s.hero, s.name), sizes="(min-width:1024px) 50vw, (min-width:768px) 50vw, 100vw", class="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105") }}
             <div class="absolute inset-0 bg-gradient-to-t from-ink/75 via-transparent to-transparent"></div>
             <div class="absolute inset-x-0 bottom-0 p-6 sm:p-8">

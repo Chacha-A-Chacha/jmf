@@ -159,6 +159,42 @@ SERVICES = [
         ],
     },
     {
+        "slug": "personal-event-videography-nairobi",
+        "key": "personal",
+        "category": "video",
+        "name": "Personal Event Videography",
+        "short": "Personal events",
+        "title": "Wedding & Graduation Videography in Nairobi | Personal Event Films | JMF Media",
+        "description": "Personal event videographers in Nairobi for weddings, ruracio, graduations, birthdays "
+                       "and family celebrations. Highlight films and full ceremony videos. Request a quote.",
+        "h1": "Wedding & graduation videography in Nairobi",
+        "tagline": "Your day, on film.",
+        "hero": "p93",
+        "intro": [
+            "Weddings, graduations and family celebrations, filmed with care so you can relive the day.",
+        ],
+        "features": [
+            ("Weddings & ruracio", "Preparations, ceremony, speeches and dancing, told as one story."),
+            ("Graduations", "The gown, the walk and the family celebration after."),
+            ("Birthdays & anniversaries", "Milestones filmed without getting in the way."),
+            ("Family celebrations", "Baby showers, homecomings and thanksgiving ceremonies."),
+        ],
+        "packages": [
+            {"name": "Highlight", "for": "Graduations, birthdays and small events",
+             "includes": ["One videographer", "Up to half a day of coverage", "Short edited highlight film", "Vertical cut for social media"]},
+            {"name": "Full Day", "for": "Weddings and ruracio", "featured": True,
+             "includes": ["Two videographers", "Full-day coverage", "Highlight film set to music", "Full ceremony and speeches edit"]},
+            {"name": "Full Story", "for": "Large weddings and multi-day events",
+             "includes": ["Video team sized to your event", "Photography and drone coverage", "Highlight film and full-length film", "Livestream for family abroad on request"]},
+        ],
+        "gallery": ["p93", "p77", "p76", "p85", "p31", "p74", "p69", "p65", "p89", "q4", "p18", "p32"],
+        "faqs": [
+            ("Can we have photos and video from the same team?", "Yes, and it usually saves you money. Ask for a combined photo and video quote."),
+            ("Can family abroad watch live?", "Yes. We can livestream the day on YouTube, Facebook or Zoom. Ask us to add it to your quote."),
+            ("Do you travel outside Nairobi?", "Yes. We regularly travel across Kenya and East Africa; travel and accommodation are quoted separately."),
+        ],
+    },
+    {
         "slug": "drone-videography-nairobi",
         "key": "drone",
         "category": "drone",
@@ -580,6 +616,8 @@ IMAGE_ALT.update({key: alt for key, _, alt in PORTFOLIO if key not in IMAGE_ALT}
 # ---------------------------------------------------------------------------
 YOUTUBE_CHANNEL = "https://www.youtube.com/@jmfmedia"
 FILMS = [
+    ("fYXNgvsI098", "Africa Tech Challenge awards", "2:55:24", "livestream", ["corporate", "livestream"]),
+    ("rBZ1NrKMVJM", "Africa Tech Challenge Season VII", "2:42", "video", ["corporate"]),
     ("QBBGIjNzCu0", "Mary weds Boniface", "4:23", "video", ["home", "wedding"]),
     ("Rur2mRinWlY", "CEO Conclave & Investor Dinner 2024", "4:22", "video", ["home", "corporate"]),
     ("WPLlyrI7IgE", "Nyayo Stadium's new look", "4:15", "drone", ["home", "drone"]),
@@ -599,9 +637,8 @@ FILMS = [
     ("joYU27FXJCs", "Sue & Nick", "4:05", "video", ["wedding"]),
     ("3Xl4G9gK_pI", "Maryam weds Kevin", "5:41", "video", ["wedding"]),
     ("261GmNNbldQ", "VSH 2025 advert", "0:50", "video", ["corporate"]),
-    ("rBZ1NrKMVJM", "Africa Tech Challenge Season VII", "2:42", "video", ["corporate"]),
     ("qeeaLghxszI", "IYF Weekend Academy", "6:34", "video", ["corporate"]),
-    ("NCE7xLryKoU", "IYF Weekend Academy graduation", "6:57", "video", ["school"]),
+    ("NCE7xLryKoU", "IYF Weekend Academy graduation", "6:57", "video", ["school", "graduation"]),
     ("ISXu5ZAPR5s", "National Mind Education Program launch", "5:59", "video", ["corporate"]),
     ("ex9VTMxOvko", "Urbanisation – HelpAge International", "4:07", "video", ["documentary"]),
     ("OIfx7kc7QPE", "Energy Stories: Martin", "2:01", "video", ["documentary"]),
@@ -610,7 +647,6 @@ FILMS = [
     ("Lemz_HF4Re4", "Merishaw Soccer Academy tournament", "4:20", "video", ["school"]),
     ("jWh1SLPyUs0", "Garden Brook School 2021", "22:59", "video", ["school"]),
     ("iKrPoiP4aOM", "Mahanaim University construction", "0:31", "video", ["school"]),
-    ("fYXNgvsI098", "Africa Tech Challenge awards", "2:55:24", "livestream", ["livestream"]),
     ("PiUnPO8dGTE", "Joseph Nduati Kamachu memorial", "10:32:55", "livestream", ["livestream"]),
     ("KAAvFomC4Qc", "Jane Wanjiku Kamau memorial", "9:05:01", "livestream", ["livestream"]),
 ]
@@ -623,7 +659,8 @@ def films(*groups):
 
 # Which films each service page shows.
 SERVICE_FILMS = {
-    "videography": ("corporate", "wedding", "school", "documentary"),
+    "videography": ("corporate", "school", "documentary"),
+    "personal": ("wedding", "graduation"),
     "drone": ("drone",),
     "livestream": ("livestream",),
 }
