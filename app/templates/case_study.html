@@ -1,0 +1,74 @@
+{#
+  SPDX-FileCopyrightText: 2025-2026 Chacha Chacha, Chacha Technologies <https://chacha.ke>
+  SPDX-License-Identifier: MIT
+  Designed and developed by Chacha Technologies - https://chacha.ke
+-#}
+{% extends "base.html" %}
+{% import "_macros.html" as ui with context %}
+{% block title %}{{ study.title }}{% endblock %}
+{% block description %}{{ study.description }}{% endblock %}
+{% block og_image %}{{ study.hero }}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block schema %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": {{ study.headline|tojson }},
+  "about": {{ study.client|tojson }},
+  "description": {{ study.description|tojson }},
+  "url": "{{ canonical_url }}",
+  "image": "{{ img_url(study.hero, 'mid', True) }}",
+  "creator": {"@id": "{{ config.SITE_URL }}/#business"}
+}
+</script>
+{% endblock %}
+
+{% block content %}
+{% set t = content.TESTIMONIALS[study.testimonial] %}
+{{ ui.page_hero(study.client, study.headline, study.services|join(' · '), study.hero, content.IMAGE_ALT.get(study.hero, study.client)) }}
+
+<section class="container-x grid gap-10 py-16 sm:py-24 md:grid-cols-3">
+    {% for heading, body in [("Challenge", study.challenge), ("Approach", study.approach), ("Result", study.result)] %}
+    <div data-reveal style="--d:{{ loop.index0 * 0.1 }}s">
+        <h2 class="eyebrow">{{ heading }}</h2>
+        <p class="mt-3 text-lg leading-relaxed text-ink">{{ body }}</p>
+    </div>
+    {% endfor %}
+</section>
+
+{% if study.film %}{% set f = (content.FILMS|selectattr(0, "equalto", study.film)|first) %}
+<section class="pb-10 sm:pb-14" aria-label="Project film">
+    <div class="container-x">{{ ui.film_card(f, "case-film", sizes="(min-width:1280px) 1200px, 100vw") }}</div>
+</section>
+{% endif %}
+<section class="pb-20 sm:pb-28" aria-label="Project photos">
+    <div class="container-x">{{ ui.gallery_carousel(study.gallery, study.slug, study.client, content.IMAGE_ALT, wide=True) }}</div>
+</section>
+
+<section class="bg-slate-50 py-20 sm:py-28">
+    <figure class="container-x max-w-4xl text-center" data-reveal>
+        <div class="flex justify-center">{{ ui.stars(5, "h-6 w-6") }}</div>
+        <blockquote class="mt-8 font-display text-xl leading-relaxed text-ink sm:text-2xl">&ldquo;{{ t.text }}&rdquo;</blockquote>
+        <figcaption class="mt-8 flex items-center justify-center gap-4">
+            <img src="{{ url_for('static', filename=t.photo) }}" alt="{{ t.name }}" width="56" height="56" class="h-14 w-14 rounded-full object-cover" loading="lazy">
+            <span class="text-left"><span class="block font-semibold text-ink">{{ t.name }}</span><span class="text-slate-500">{{ t.role }}</span></span>
+        </figcaption>
+    </figure>
+</section>
+
+<section class="container-x py-16" aria-labelledby="more-cases">
+    <h2 id="more-cases" class="text-sm font-semibold uppercase tracking-widest text-slate-400">More case studies</h2>
+    <div class="mt-6 grid gap-5 md:grid-cols-2">
+        {% for c in others %}
+        <a href="{{ url_for('main.case_study', slug=c.slug) }}" class="on-image group relative block overflow-hidden rounded-3xl">
+            {{ ui.img(c.hero, content.IMAGE_ALT.get(c.hero, c.client), sizes="(min-width:768px) 50vw, 100vw", class="aspect-[16/7] w-full object-cover transition duration-700 group-hover:scale-105") }}
+            <div class="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent"></div>
+            <h3 class="absolute inset-x-0 bottom-0 p-6 text-xl font-semibold">{{ c.client }}</h3>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+
+{{ ui.cta() }}
+{% endblock %}

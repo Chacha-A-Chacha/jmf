@@ -2,3 +2,134 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-white text-slate-600 font-sans antialiased; }
+  h1, h2, h3, h4 { @apply font-display text-ink tracking-tight; }
+  .on-image, .on-image h1, .on-image h2, .on-image h3 { @apply text-white; }
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-accent; }
+  [hidden] { display: none !important; }
+  body { overflow-x: clip; }
+}
+
+/* ---- Hero slideshow: slow crossfade with a gentle zoom ---- */
+.hero-slide { opacity: 0; transition: opacity 1.6s ease; }
+.hero-slide.is-active { opacity: 1; }
+.fx .hero-slide.is-active { animation: kenburns 9s ease-out both; }
+/* Per-slide headlines: fade and rise in with their photo */
+.hero-title { text-shadow: 0 2px 24px rgba(0,0,0,.35); opacity: 0; transform: translateY(14px); transition: opacity .9s ease, transform .9s ease; }
+.hero-title.is-active { opacity: 1; transform: none; transition-delay: .35s; }
+@keyframes kenburns { from { transform: scale(1.12); } to { transform: scale(1); } }
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
+  .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.25em] text-accent; }
+  .h-display { @apply font-display text-4xl font-semibold leading-[1.05] sm:text-6xl lg:text-7xl; }
+  .h-section { @apply font-display text-3xl font-semibold leading-tight sm:text-5xl; }
+  .lead { @apply text-lg leading-relaxed text-slate-600; }
+  .on-image .lead { @apply text-white/85; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition duration-200; }
+  .btn-primary { @apply btn bg-accent text-white hover:bg-brand; }
+  .btn-ghost { @apply btn border border-ink/20 text-ink hover:border-ink hover:bg-ink hover:text-white; }
+  .btn-light { @apply btn border border-white/60 text-white hover:bg-white hover:text-ink; }
+  .btn-whatsapp { @apply btn bg-[#25D366] text-white hover:bg-[#1da851]; }
+  .link-arrow { @apply inline-flex items-center gap-1 text-sm font-semibold text-brand hover:text-accent; }
+  .card { @apply rounded-2xl border border-slate-200 bg-white; }
+  .chip { @apply rounded-full border border-slate-300 px-4 py-2 text-sm font-medium text-slate-600 transition hover:border-ink hover:text-ink; }
+  .chip[aria-pressed="true"] { @apply border-ink bg-ink text-white; }
+  .field { @apply mt-1.5 block w-full rounded-xl border-slate-300 bg-white px-4 py-3 text-ink placeholder:text-slate-400 focus:border-accent focus:ring-accent; }
+  .label { @apply block text-sm font-medium text-ink; }
+  .prose-jmf { @apply max-w-none text-lg leading-relaxed text-slate-700; }
+  .prose-jmf h2 { @apply mt-12 mb-4 text-2xl font-semibold sm:text-3xl; }
+  .prose-jmf h3 { @apply mt-8 mb-3 text-xl font-semibold; }
+  .prose-jmf p, .prose-jmf ul, .prose-jmf ol { @apply mb-5; }
+  .prose-jmf ul { @apply list-disc pl-6 space-y-2; }
+  .prose-jmf ol { @apply list-decimal pl-6 space-y-2; }
+  .prose-jmf a { @apply text-brand underline underline-offset-4 hover:text-accent; }
+  .prose-jmf strong { @apply text-ink; }
+}
+
+/* ---- Scroll effects (site.js adds .fx when motion is allowed) ---- */
+.fx [data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
+@media (min-width: 1024px) {
+  .fx [data-reveal="left"] { transform: translateX(-40px); }
+  .fx [data-reveal="right"] { transform: translateX(40px); }
+}
+main, footer { overflow-x: clip; }
+.fx [data-reveal="zoom"] { transform: scale(.94); }
+.fx [data-reveal].is-in { opacity: 1; transform: none; }
+[data-parallax], [data-zoom] { will-change: transform; }
+.parallax-frame { overflow: hidden; }
+.parallax-frame > [data-parallax] { position: absolute; inset: -12% 0; height: 124%; width: 100%; object-fit: cover; }
+
+/* ---- Header ---- */
+.site-header { transition: background-color .3s ease, backdrop-filter .3s ease, box-shadow .3s ease; }
+.site-header.is-solid, .site-header.is-open { background: rgba(41,56,134,.96); backdrop-filter: blur(10px); box-shadow: 0 4px 24px rgba(11,14,26,.15); }
+
+/* ---- Carousel (CSS scroll-snap, no library) ---- */
+.carousel { display: grid; grid-auto-flow: column; grid-auto-columns: 85%; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.carousel::-webkit-scrollbar { display: none; }
+.carousel > * { scroll-snap-align: start; }
+@media (min-width: 640px) { .carousel { grid-auto-columns: 46%; } }
+@media (min-width: 1024px) { .carousel { grid-auto-columns: 31.5%; } .carousel.carousel-wide { grid-auto-columns: 64%; } }
+.carousel.carousel-wide { grid-auto-columns: 88%; }
+/* Testimonials: one card in focus, the next one peeking in, softly faded by site.js */
+.carousel.carousel-quotes { grid-auto-columns: 80%; padding-inline: 10%; }
+.carousel-quotes > * { scroll-snap-align: center; }
+@media (min-width: 1024px) {
+  .carousel.carousel-quotes { grid-auto-columns: 65%; gap: 2rem; padding-inline: 0; }
+  .carousel-quotes > * { scroll-snap-align: start; }
+}
+
+/* ---- Lightbox ---- */
+.lightbox { position: fixed; inset: 0; z-index: 9998; background: rgba(5,7,14,.96); display: flex; align-items: center; justify-content: center; }
+.lightbox img, .lightbox video { max-width: 94vw; max-height: 84vh; object-fit: contain; border-radius: .5rem; }
+.lightbox iframe { width: min(94vw, calc(80vh * 16 / 9)); aspect-ratio: 16 / 9; height: auto; border: 0; border-radius: .5rem; background: #000; }
+.film-play { position: absolute; left: 50%; top: 50%; width: 3.5rem; height: 3.5rem; margin: -1.75rem 0 0 -1.75rem; display: grid; place-items: center; border-radius: 9999px; background: rgba(255,255,255,.92); color: #0b0e1a; box-shadow: 0 6px 24px rgba(0,0,0,.35); transition: transform .3s ease, background .3s ease; }
+.film-play svg { width: 1.5rem; height: 1.5rem; margin-left: .15rem; }
+.film-card:hover .film-play, .film-card:focus-visible .film-play { transform: scale(1.1); background: #F68C1E; color: #fff; }
+.lightbox button { position: absolute; color: #fff; background: rgba(255,255,255,.08); border-radius: 9999px; width: 3rem; height: 3rem; display: grid; place-items: center; }
+.lightbox button:hover { background: rgba(255,255,255,.2); }
+.lightbox .lb-close { top: 1rem; right: 1rem; }
+.lightbox .lb-prev { left: 1rem; top: 50%; transform: translateY(-50%); }
+.lightbox .lb-next { right: 1rem; top: 50%; transform: translateY(-50%); }
+.lightbox figcaption { position: absolute; bottom: 1.25rem; left: 0; right: 0; text-align: center; color: #cbd5e1; font-size: .9rem; padding: 0 4rem; }
+
+/* ---- Portfolio filter ---- */
+.portfolio-item { transition: opacity .35s ease, transform .35s ease; }
+.portfolio-item.is-hidden { display: none; }
+
+/* ---- WhatsApp button ---- */
+.wa-float { position: fixed; right: 1.1rem; bottom: 1.1rem; z-index: 60; }
+.wa-float::before { content: ""; position: absolute; inset: 0; border-radius: 9999px; background: #25D366; animation: wa-pulse 2.4s ease-out infinite; z-index: -1; }
+@keyframes wa-pulse { 0% { transform: scale(1); opacity: .6; } 100% { transform: scale(1.7); opacity: 0; } }
+
+/* ---- Work page captions: slide up on hover; always shown on touch screens ---- */
+.portfolio-cap {
+  position: absolute; inset-inline: 0; bottom: 0; padding: 2.5rem .875rem .75rem;
+  background: linear-gradient(to top, rgba(0,0,0,.78), rgba(0,0,0,0));
+  font-size: .8125rem; line-height: 1.35; font-weight: 500;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  opacity: 0; transform: translateY(8px); transition: opacity .35s ease, transform .35s ease;
+}
+.portfolio-item:hover .portfolio-cap, .portfolio-item:focus-visible .portfolio-cap { opacity: 1; transform: none; }
+@media (hover: none) {
+  .portfolio-cap { display: none; }
+  .portfolio-cap.has-label { display: -webkit-box; opacity: 1; transform: none; font-size: .75rem; font-weight: 600; padding: 1.75rem .625rem .5rem; -webkit-line-clamp: 2; }
+}
+
+/* ---- Client logo strip: slow, seamless scroll; pauses on hover ---- */
+.logo-marquee { overflow: hidden; -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent); }
+.logo-track { display: flex; width: max-content; align-items: center; animation: logo-scroll 40s linear infinite; }
+.logo-track > li { flex: none; padding-inline: 1.75rem; }
+.logo-marquee:hover .logo-track { animation-play-state: paused; }
+@keyframes logo-scroll { to { transform: translateX(-50%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-track { animation: none !important; flex-wrap: wrap; justify-content: center; width: auto; row-gap: 1.5rem; }
+  .logo-track > [aria-hidden="true"] { display: none; }
+  html { scroll-behavior: auto; }
+  .wa-float::before { animation: none; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}

@@ -3,567 +3,200 @@
   SPDX-License-Identifier: MIT
   Designed and developed by Chacha Technologies - https://chacha.ke
 -#}
+{% import "_macros.html" as ui with context %}
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en-KE">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    {% set page_configs = {
-        'main.index': {
-            'title': 'JMF Media - Professional Photography, Videography & Drone Services in Nairobi',
-            'description': 'Capturing moments that matter. Professional photography, videography, and drone services in Nairobi, Kenya. Transform your vision into stunning visual reality with JMF Media.',
-            'keywords': 'photography Nairobi, videography Kenya, drone services, aerial photography, event photography, commercial photography, wedding photography, corporate events',
-            'og_title': 'JMF Media - Capturing Moments That Matter',
-            'og_description': 'Professional Photography, Videography & Drone Services in Nairobi, Kenya',
-            'og_type': 'website',
-            'schema_type': 'Organization'
-        },
-        'main.about': {
-            'title': 'About JMF Media - Our Story, Team & Values | Professional Media Services',
-            'description': 'Learn about JMF Media\'s journey in visual storytelling. Meet our expert team led by John Muthiani, Samuel Kimani, and Kingati Eustace. Excellence, passion, and collaboration drive us.',
-            'keywords': 'JMF Media team, John Muthiani photographer, Samuel Kimani, Kingati Eustace designer, photography company Nairobi, media company Kenya',
-            'og_title': 'About JMF Media - Life Through The Lens',
-            'og_description': 'Meet the creative minds behind JMF Media. Our story of turning moments into masterpieces through excellence and passion.',
-            'og_type': 'about',
-            'schema_type': 'AboutPage'
-        },
-        'main.services': {
-            'title': 'Professional Media Services - Photography, Videography, Drone & Design | JMF Media',
-            'description': 'Comprehensive media services: Event photography, commercial videography, aerial drone footage, and graphic design. All your visual needs under one roof in Nairobi.',
-            'keywords': 'photography services, videography services, drone photography, aerial videography, graphic design, commercial photography, event coverage, marketing videos',
-            'og_title': 'JMF Media Services - Turning Moments into Masterpieces',
-            'og_description': 'Professional photography, videography, drone services, and design solutions in Nairobi, Kenya',
-            'og_type': 'service',
-            'schema_type': 'Service'
-        },
-        'main.portfolio': {
-            'title': 'JMF Media Portfolio - Photography, Videography & Drone Work | Nairobi Kenya',
-            'description': 'Explore our portfolio of stunning photography, videography, and drone work. See how we capture stories that matter for clients across Kenya.',
-            'keywords': 'photography portfolio, videography portfolio, drone photography examples, aerial footage, event photography gallery, commercial photography work',
-            'og_title': 'JMF Media Portfolio - Capturing Stories That Matter',
-            'og_description': 'Explore our visual journey through photography, videography, and drone services across various projects',
-            'og_type': 'website',
-            'schema_type': 'CreativeWork'
-        },
-        'main.contact_us': {
-            'title': 'Contact JMF Media - Get Your Quote | Professional Photography & Videography Services',
-            'description': 'Ready to create something beautiful? Contact JMF Media for professional photography, videography, and drone services. Located in Garden Estate, Nairobi. Get your free quote today.',
-            'keywords': 'contact JMF Media, photography quote, videography quote, drone services quote, Nairobi photographer contact, Garden Estate media services',
-            'og_title': 'Contact JMF Media - Let\'s Create Something Beautiful Together',
-            'og_description': 'Get in touch for professional photography, videography, and drone services in Nairobi, Kenya',
-            'og_type': 'contact',
-            'schema_type': 'ContactPage'
-        },
-        'main.get_a_quote': {
-            'title': 'Get a Quote - JMF Media Professional Services | Photography, Videography & Drone',
-            'description': 'Get a customized quote for your photography, videography, or drone project. Professional media services tailored to your needs and budget in Nairobi, Kenya.',
-            'keywords': 'photography quote, videography quote, drone services pricing, media services quote, professional photography rates Nairobi',
-            'og_title': 'Get a Quote - JMF Media Services',
-            'og_description': 'Request a customized quote for professional photography, videography, and drone services',
-            'og_type': 'service',
-            'schema_type': 'Offer'
-        }
-    } %}
-
-    {% set current_config = page_configs.get(request.endpoint, page_configs['main.index']) %}
-
-    <title>{{ current_config.title }}</title>
-    <meta name="description" content="{{ current_config.description }}">
-    <meta name="keywords" content="{{ current_config.keywords }}">
-    <meta name="author" content="JMF Media - Joy Made Familiar Media">
-    <meta name="robots" content="index, follow">
-    <meta name="revisit-after" content="7 days">
-    <meta name="language" content="English">
-    <meta name="generator" content="JMF Media">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% set page_title = self.title() | trim %}
+    {% set page_description = self.description() | trim %}
+    <title>{{ page_title }}</title>
+    <meta name="description" content="{{ page_description }}">
+    <meta name="robots" content="{% block robots %}index, follow, max-image-preview:large{% endblock %}">
     <meta name="theme-color" content="#293886">
-    <meta name="msapplication-navbutton-color" content="#293886">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="mobile-web-app-capable" content="yes">
     <meta name="format-detection" content="telephone=yes">
+    <link rel="canonical" href="{{ canonical_url }}">
 
-    <!-- Canonical URL -->
-    <link rel="canonical" href="{{ request.url }}">
-
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="{{ current_config.og_type }}">
-    <meta property="og:url" content="{{ request.url }}">
-    <meta property="og:title" content="{{ current_config.og_title }}">
-    <meta property="og:description" content="{{ current_config.og_description }}">
-    <meta property="og:image" content="{{ url_for('static', filename='img/logo/logo_fullmdpi.svg', _external=True) }}">
-    <meta property="og:image:alt" content="JMF Media Logo">
+    {% set og_image = self.og_image() | trim %}
+    <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+    <meta property="og:url" content="{{ canonical_url }}">
+    <meta property="og:title" content="{{ page_title }}">
+    <meta property="og:description" content="{{ page_description }}">
+    <meta property="og:image" content="{{ img_url(og_image or 'p70', 'mid', True) }}">
     <meta property="og:site_name" content="JMF Media">
     <meta property="og:locale" content="en_KE">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@Jmfmedia_kenya">
 
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="{{ request.url }}">
-    <meta property="twitter:title" content="{{ current_config.og_title }}">
-    <meta property="twitter:description" content="{{ current_config.og_description }}">
-    <meta property="twitter:image" content="{{ url_for('static', filename='img/logo/logo_fullmdpi.svg', _external=True) }}">
-    <meta property="twitter:image:alt" content="JMF Media Logo">
-    <meta property="twitter:creator" content="@JMFMedia">
-    <meta property="twitter:site" content="@JMFMedia">
-
-    <!-- Business/Location Meta -->
-    <meta name="geo.region" content="KE-30">
-    <meta name="geo.placename" content="Nairobi">
-    <meta name="geo.position" content="-1.2921;36.8219">
-    <meta name="ICBM" content="-1.2921,36.8219">
-
-    <!-- Schema.org structured data -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "{{ current_config.schema_type }}",
+      "@type": "ProfessionalService",
+      "@id": "{{ config.SITE_URL }}/#business",
       "name": "JMF Media - Joy Made Familiar Media",
-      "description": "{{ current_config.description }}",
-      "url": "{{ request.url }}",
-      "logo": "{{ url_for('static', filename='img/logo/logo_fullmdpi.svg', _external=True) }}",
-      "sameAs": [
-        "https://facebook.com/Jmfmedia/",
-        "https://www.instagram.com/jmf_media/",
-        "https://x.com/Jmfmedia_kenya",
-        "https://youtube.com/@jmfmedia"
-      ],
-      {% if current_config.schema_type == 'Organization' %}
+      "alternateName": "JMF Media",
+      "url": "{{ config.SITE_URL }}/",
+      "logo": "{{ url_for('static', filename='img/favicon_io/android-chrome-512x512.png', _external=True) }}",
+      "image": "{{ img_url('p36', 'mid', True) }}",
+      "description": "Photography, videography, drone, livestream, product photography and design production house in Nairobi, Kenya.",
+      "telephone": "+254708627567",
+      "email": "{{ company_email }}",
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "{{ company_address_full }}",
         "addressLocality": "{{ company_city }}",
         "addressCountry": "KE"
       },
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "telephone": "+254708627567",
-        "contactType": "customer service",
-        "email": "zoomin@jmf.co.ke"
-      },
-      "founder": [
-        {
-          "@type": "Person",
-          "name": "John Muthiani",
-          "jobTitle": "Chief Operations Officer"
-        }
-      ],
-      {% endif %}
-      "serviceArea": {
-        "@type": "Place",
-        "name": "Nairobi, Kenya"
-      }
+      "areaServed": ["Nairobi", "Kenya", "East Africa"],
+      "sameAs": [
+        "https://facebook.com/Jmfmedia/",
+        "https://www.instagram.com/jmf_media/",
+        "https://x.com/Jmfmedia_kenya",
+        "https://youtube.com/@jmfmedia",
+        "https://www.tiktok.com/@jmfmedia"
+      ]{% if content.GOOGLE_RATING and content.GOOGLE_REVIEW_COUNT %},
+      "aggregateRating": {"@type": "AggregateRating", "ratingValue": "{{ content.GOOGLE_RATING }}", "reviewCount": "{{ content.GOOGLE_REVIEW_COUNT }}"}{% endif %}
     }
     </script>
+    {% block schema %}{% endblock %}
 
-    <!-- Website credits for search engines and AI crawlers -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "JMF Media",
-      "url": "{{ url_for('main.index', _external=True) }}",
-      "publisher": {
-        "@type": "Organization",
-        "name": "JMF Media - Joy Made Familiar Media"
-      },
-      "creator": {
-        "@type": "Organization",
-        "name": "Chacha Technologies",
-        "legalName": "Chacha Technologies Limited",
-        "url": "https://chacha.ke",
-        "description": "Designed, developed and maintains the JMF Media website"
-      }
-    }
-    </script>
+    <link rel="icon" href="{{ url_for('static', filename='img/favicon_io/favicon.ico') }}" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='img/favicon_io/favicon-32x32.png') }}">
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='img/favicon_io/apple-touch-icon.png') }}">
+    <link rel="manifest" href="{{ url_for('static', filename='img/favicon_io/site.webmanifest') }}">
     <link rel="author" type="text/plain" href="{{ url_for('main.humans') }}">
 
-    <!-- Favicon and Icons for Maximum Browser & Search Engine Visibility -->
-    <!-- Standard favicon -->
-    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='img/favicon_io/favicon.ico') }}">
-    <link rel="shortcut icon" type="image/x-icon" href="{{ url_for('static', filename='img/favicon_io/favicon.ico') }}">
-
-    <!-- PNG favicons for modern browsers -->
-    <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', filename='img/favicon_io/favicon-16x16.png') }}">
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='img/favicon_io/favicon-32x32.png') }}">
-    <link rel="icon" type="image/png" sizes="192x192" href="{{ url_for('static', filename='img/favicon_io/android-chrome-192x192.png') }}">
-    <link rel="icon" type="image/png" sizes="512x512" href="{{ url_for('static', filename='img/favicon_io/android-chrome-512x512.png') }}">
-
-    <!-- Apple Touch Icons -->
-    <link rel="apple-touch-icon" href="{{ url_for('static', filename='img/favicon_io/apple-touch-icon.png') }}">
-    <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='img/favicon_io/apple-touch-icon.png') }}">
-
-    <!-- Apple Mobile Web App -->
-    <meta name="apple-mobile-web-app-title" content="JMF Media">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-
-    <!-- Android/Chrome -->
-    <meta name="application-name" content="JMF Media">
-
-    <!-- Web App Manifest -->
-    <link rel="manifest" href="{{ url_for('static', filename='img/favicon_io/site.webmanifest') }}">
-
-    <!-- Microsoft Tiles -->
-    <meta name="msapplication-TileColor" content="#293886">
-    <meta name="msapplication-TileImage" content="{{ url_for('static', filename='img/favicon_io/android-chrome-512x512.png') }}">
-    <meta name="msapplication-config" content="none">
-
-    <!-- Safari Pinned Tab (optional - can add if you have an SVG icon) -->
-    <!-- <link rel="mask-icon" href="{{ url_for('static', filename='img/favicon_io/safari-pinned-tab.svg') }}" color="#293886"> -->
-
-    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='/src/css/output.css') }}">
-    <link href="https://cdn.jsdelivr.net/npm/keen-slider@6.8.6/keen-slider.min.css" rel="stylesheet" />
-
-    <script src="https://cdn.jsdelivr.net/npm/alpinejs@2.8.2/dist/alpine.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.2.1/flowbite.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap">
+    <link rel="stylesheet" href="{{ url_for('static', filename='src/css/output.css', v=asset_version) }}">
+    {% block head %}{% endblock %}
+    <script src="{{ url_for('static', filename='js/site.js', v=asset_version) }}" defer></script>
     <script src="{{ url_for('static', filename='js/credits.js') }}" defer></script>
-
-    <style>
-        [x-cloak] {
-            display: none !important;
-        }
-
-        /* Active navigation styles */
-        .nav-link {
-            position: relative;
-            transition: color 0.3s ease;
-        }
-
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 2px;
-            bottom: -4px;
-            left: 50%;
-            background-color: #F68C1E;
-            transition: all 0.3s ease;
-            transform: translateX(-50%);
-        }
-
-        .nav-link.active {
-            color: #F68C1E !important;
-        }
-
-        .nav-link.active::after {
-            width: 100%;
-        }
-
-        .nav-link:hover::after {
-            width: 100%;
-        }
-
-        /* Mobile nav active styles */
-        .mobile-nav-link.active {
-            color: #F68C1E !important;
-            background-color: rgba(246, 140, 30, 0.1);
-        }
-    </style>
 </head>
 
 <body>
-    <div class="relative bg-[#293886]">
-        <header x-data="{ isOpen: false }">
-            <div class="relative z-20">
-                <div
-                    class="flex justify-between items-center max-w-7xl mx-auto px-4 sm:px-6 md:justify-start lg:px-8">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-ink">Skip to content</a>
 
-                    <div class="flex justify-start lg:w-0 lg:flex-1">
-                        <a href="{{ url_for('main.index') }}">
-                            <span class="sr-only">Joy Made Familiar Media</span>
-                            <!-- Logo -->
-                            <img class="h-16 w-auto sm:h-20 py-2" src="{{ url_for('static', filename='/img/logo/logo_fullmdpi.svg') }}" alt="JMF Media Logo" />
-                        </a>
-                    </div>
+    {% set ep = request.endpoint %}
+    <header class="site-header fixed inset-x-0 top-0 z-50" {% block header_attrs %}data-transparent{% endblock %}>
+        <div class="container-x flex h-20 items-center justify-between">
+            <a href="{{ url_for('main.index') }}" class="shrink-0">
+                <span class="sr-only">JMF Media home</span>
+                <img class="h-14 w-auto" src="{{ url_for('static', filename='img/logo/logo_fullmdpi.svg') }}" alt="JMF Media - Joy Made Familiar Media" width="160" height="56">
+            </a>
 
-                    <div class="md:hidden">
-                        <button type="button" @click="isOpen = true" x-show="!isOpen"
-                            class="bg-[#183B59]/10 rounded-md p-2 inline-flex items-center justify-center text-gray-300 hover:text-gray-300 hover:bg-white/10 focus:outline-none focus:ring-1 focus:ring-inset focus:bg-[#F68C1E]"
-                            aria-expanded="false">
-                            <span class="sr-only">Open menu</span>
-                            <!-- Heroicon name: outline/menu -->
-                            <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                stroke="currentColor" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M4 6h16M4 12h16M4 18h16"></path>
-                            </svg>
-                        </button>
-                    </div>
-                    <nav class="hidden lg:flex space-x-10 justify-end justify-items-center items-center">
-                        <a href="{{ url_for('main.index') }}"
-                            class="nav-link py-2 text-base font-medium text-white hover:text-[#F68C1E] {{ 'active' if request.endpoint == 'main.index' else '' }}">
-                            Home
-                        </a>
-                        <a href="{{ url_for('main.about') }}"
-                            class="nav-link py-2 text-base font-medium text-white hover:text-[#F68C1E] {{ 'active' if request.endpoint == 'main.about' else '' }}">
-                            About
-                        </a>
-                        <a href="{{ url_for('main.services') }}"
-                            class="nav-link py-2 text-base font-medium text-white hover:text-[#F68C1E] {{ 'active' if request.endpoint == 'main.services' else '' }}">
-                            Services
-                        </a>
-                        <a href="{{ url_for('main.portfolio') }}"
-                            class="nav-link py-2 text-base font-medium text-white hover:text-[#F68C1E] {{ 'active' if request.endpoint == 'main.portfolio' else '' }}">
-                            Portfolio
-                        </a>
-
-                        <a href="{{ url_for('main.get_a_quote') }}"
-                            class="py-2 px-4 text-base font-medium border rounded-md border-[#F68C1E] text-[#F68C1E] hover:text-[#293886] hover:bg-[#F68C1E]">
-                            Get a Quote
-                        </a>
-                    </nav>
-
-                </div>
-
-
-                <div x-show="isOpen" x-transition:enter="duration-150 ease-out"
-                    x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
-                    x-transition:leave="duration-100 ease-in" x-transition:leave-start="opacity-100 scale-100"
-                    x-transition:leave-end="opacity-0 scale-95"
-                    class="absolute z-30 top-0 inset-x-0 p-2 transition transform origin-top-right md:hidden">
-                    <div class="rounded-lg shadow-lg ring-1 ring-black ring-opacity-5 bg-[#183B59] divide-y-2 divide-gray-50">
-                        <div class="pt-5 pb-6 px-5">
-                            <div class="flex items-center justify-between">
-                                <div>
-                                    <!-- TO DO -->
-                                    <img class="h-16 w-auto" src="{{ url_for('static', filename='/img/logo/logomarkmdpi.svg') }}"
-                                        alt="Joy Made Familiar Media Logo" />
-                                </div>
-                                <div class="-mr-2">
-                                    <button type="button" @click="isOpen = false" @click.away="isOpen = false"
-                                        x-show="isOpen"
-                                        class="bg-white/10 rounded-md p-2 inline-flex items-center justify-center text-gray-300 hover:text-gray-300 hover:bg-white/50">
-                                        <span class="sr-only">Close menu</span>
-                                        <!-- Heroicon name: outline/x -->
-                                        <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none"
-                                            viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                d="M6 18L18 6M6 6l12 12"></path>
-                                        </svg>
-                                    </button>
-                                </div>
-                            </div>
-                            <div class="mt-6">
-                                <nav class="grid grid-cols-1 gap-7">
-                                    <a href="{{ url_for('main.index') }}"
-                                        class="mobile-nav-link -m-3 p-3 flex items-center rounded-lg hover:bg-white/10 {{ 'active' if request.endpoint == 'main.index' else '' }}">
-                                        <div class="text-base font-medium text-gray-300">
-                                            Home
-                                        </div>
-                                    </a>
-
-                                    <a href="{{ url_for('main.about') }}"
-                                        class="mobile-nav-link -m-3 p-3 flex items-center rounded-lg hover:bg-white/10 {{ 'active' if request.endpoint == 'main.about' else '' }}">
-                                        <div class="text-base font-medium text-gray-300">
-                                            About
-                                        </div>
-                                    </a>
-
-                                    <a href="{{ url_for('main.services') }}"
-                                        class="mobile-nav-link -m-3 p-3 flex items-center rounded-lg hover:bg-white/10 {{ 'active' if request.endpoint == 'main.services' else '' }}">
-                                        <div class="text-base font-medium text-gray-300">
-                                            Services
-                                        </div>
-                                    </a>
-
-                                    <a href="{{ url_for('main.portfolio') }}"
-                                        class="mobile-nav-link -m-3 p-3 flex items-center rounded-lg hover:bg-white/10 {{ 'active' if request.endpoint == 'main.portfolio' else '' }}">
-                                      <div class="text-base font-medium text-gray-300">
-                                        Portfolio
-                                      </div>
-                                    </a>
-                                </nav>
-
-                            <div class="mt-6">
-                                <a href="{{ url_for('main.get_a_quote') }}"
-                                    class="w-full flex items-center justify-center bg-gradient-to-r from-green-500 to-green-600 bg-origin-border px-4 py-2 border border-transparent rounded-full shadow-sm text-base font-medium text-white hover:from-green-300 hover:to-green-700">
-                                    Get a Quote
-                                </a>
-                            </div>
-                        </div>
+            <nav class="hidden items-center gap-8 md:flex" aria-label="Main">
+                <div class="group relative">
+                    <a href="{{ url_for('main.services') }}" class="flex items-center gap-1 py-6 text-sm font-medium {{ 'text-accent' if ep in ['main.services', 'main.service_detail'] else 'text-white hover:text-accent' }}">
+                        Services <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06z" clip-rule="evenodd"/></svg>
+                    </a>
+                    <div class="invisible absolute left-1/2 top-full w-72 -translate-x-1/2 rounded-2xl border border-slate-200 bg-white p-2 opacity-0 shadow-2xl transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                        {% for s in content.PAGE_SERVICES %}
+                        <a href="{{ url_for('main.service_detail', slug=s.slug) }}" class="block rounded-xl px-4 py-3 text-sm text-ink hover:bg-slate-100">{{ s.name }}</a>
+                        {% endfor %}
                     </div>
                 </div>
-            </div>
-        </header>
+                <a href="{{ url_for('main.portfolio') }}" class="text-sm font-medium {{ 'text-accent' if ep in ['main.portfolio', 'main.case_study'] else 'text-white hover:text-accent' }}">Work</a>
+                <a href="{{ url_for('main.about') }}" class="text-sm font-medium {{ 'text-accent' if ep == 'main.about' else 'text-white hover:text-accent' }}">About</a>
+                <a href="{{ url_for('main.blog') }}" class="text-sm font-medium {{ 'text-accent' if ep in ['main.blog', 'main.blog_post'] else 'text-white hover:text-accent' }}">Blog</a>
+                <a href="{{ url_for('main.contact_us') }}" class="btn-primary !py-2.5">Get a quote</a>
+            </nav>
 
+            <button type="button" class="grid h-11 w-11 place-items-center rounded-full text-white md:hidden" data-menu-toggle aria-controls="mobile-menu" aria-expanded="false">
+                <span class="sr-only">Menu</span>
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+            </button>
+        </div>
 
-        <main>
-            {% block content %}
+        <div id="mobile-menu" class="h-[calc(100dvh-5rem)] overflow-y-auto border-t border-white/10 bg-brand px-5 pb-10 md:hidden" hidden>
+            <nav class="flex flex-col py-6 text-lg" aria-label="Mobile">
+                <p class="eyebrow pb-2 pt-2">Services</p>
+                {% for s in content.PAGE_SERVICES %}
+                <a href="{{ url_for('main.service_detail', slug=s.slug) }}" class="py-2.5 text-white">{{ s.name }}</a>
+                {% endfor %}
+                <span class="my-4 h-px bg-white/10"></span>
+                <a href="{{ url_for('main.portfolio') }}" class="py-2.5 text-white">Our work</a>
+                <a href="{{ url_for('main.about') }}" class="py-2.5 text-white">About</a>
+                <a href="{{ url_for('main.blog') }}" class="py-2.5 text-white">Blog</a>
+            </nav>
+            <div class="grid gap-3">
+                <a href="{{ url_for('main.contact_us') }}" class="btn-primary">Get a quote</a>
+                <a href="{{ whatsapp_url() }}" class="btn-whatsapp" target="_blank" rel="noopener">{{ ui.wa_icon("h-5 w-5") }} WhatsApp us</a>
+            </div>
+        </div>
+    </header>
 
-            {% endblock %}
-        </main>
+    <main id="main">
+        {% block content %}{% endblock %}
+    </main>
 
-      <footer class="">
-        <div class="mx-auto max-w-7xl overflow-hidden px-6 py-20 sm:py-24 lg:px-8">
-          <nav class="-mb-6 columns-2 sm:flex sm:justify-center sm:space-x-12" aria-label="Footer">
-            <div class="pb-6">
-              <a href="{{ url_for('main.index') }}" class="text-sm leading-6 text-gray-300 hover:text-white">Home</a>
+    <footer class="bg-brand text-white/70">
+        <div class="container-x grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-4">
+            <div>
+                <img class="h-14 w-auto" src="{{ url_for('static', filename='img/logo/logo_fullmdpi.svg') }}" alt="JMF Media" width="160" height="56" loading="lazy">
+                <p class="mt-5 text-sm leading-relaxed text-white/70">Photography, videography, drone, livestream, product photography and design production house in Nairobi, Kenya.</p>
+                <div class="mt-6 flex gap-4 text-white/70">
+                    <a href="https://facebook.com/Jmfmedia/" target="_blank" rel="noopener" class="hover:text-accent"><span class="sr-only">Facebook</span><svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.9 3.78-3.9 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.45 2.89h-2.33v6.99A10 10 0 0 0 22 12z"/></svg></a>
+                    <a href="https://www.instagram.com/jmf_media/" target="_blank" rel="noopener" class="hover:text-accent"><span class="sr-only">Instagram</span><svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+                    <a href="https://youtube.com/@jmfmedia" target="_blank" rel="noopener" class="hover:text-accent"><span class="sr-only">YouTube</span><svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.58 7.19a2.5 2.5 0 0 0-1.77-1.77C18.25 5 12 5 12 5s-6.25 0-7.81.42a2.5 2.5 0 0 0-1.77 1.77C2 8.75 2 12 2 12s0 3.25.42 4.81a2.5 2.5 0 0 0 1.77 1.77C5.75 19 12 19 12 19s6.25 0 7.81-.42a2.5 2.5 0 0 0 1.77-1.77C22 15.25 22 12 22 12s0-3.25-.42-4.81zM10 15V9l5.2 3L10 15z"/></svg></a>
+                    <a href="https://x.com/Jmfmedia_kenya" target="_blank" rel="noopener" class="hover:text-accent"><span class="sr-only">X</span><svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.68 10.62 20.24 3h-1.55l-5.7 6.62L8.44 3H3.2l6.88 10.01L3.2 21h1.55l6.02-6.99L15.57 21h5.24l-7.13-10.38zm-2.13 2.48-.7-1L5.31 4.17H7.7l4.47 6.4.7 1 5.82 8.31H16.3l-4.75-6.78z"/></svg></a>
+                    <a href="https://www.tiktok.com/@jmfmedia" target="_blank" rel="noopener" class="hover:text-accent"><span class="sr-only">TikTok</span><svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 1 1-2.59-2.59c.27 0 .53.04.77.12V9.77a5.7 5.7 0 1 0 4.91 5.63V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3a4.3 4.3 0 0 1-3.24-1.48z"/></svg></a>
+                </div>
             </div>
-            <div class="pb-6">
-              <a href="{{ url_for('main.about') }}" class="text-sm leading-6 text-gray-300 hover:text-white">About</a>
+            <div>
+                <h2 class="text-sm font-semibold uppercase tracking-widest !text-white">Services</h2>
+                <ul class="mt-5 space-y-3 text-sm">
+                    {% for s in content.SERVICES %}<li><a href="{{ service_href(s) }}" class="text-white/70 hover:text-accent">{{ s.name }}</a></li>{% endfor %}
+                </ul>
             </div>
-            <div class="pb-6">
-              <a href="{{ url_for('main.services') }}" class="text-sm leading-6 text-gray-300 hover:text-white">Services</a>
+            <div>
+                <h2 class="text-sm font-semibold uppercase tracking-widest !text-white">Explore</h2>
+                <ul class="mt-5 space-y-3 text-sm">
+                    <li><a href="{{ url_for('main.portfolio') }}" class="text-white/70 hover:text-accent">Portfolio</a></li>
+                    {% for c in content.CASE_STUDIES %}<li><a href="{{ url_for('main.case_study', slug=c.slug) }}" class="text-white/70 hover:text-accent">Case study: {{ c.client }}</a></li>{% endfor %}
+                    <li><a href="{{ url_for('main.about') }}" class="text-white/70 hover:text-accent">About us</a></li>
+                    <li><a href="{{ url_for('main.blog') }}" class="text-white/70 hover:text-accent">Blog</a></li>
+                </ul>
             </div>
-            <div class="pb-6">
-              <a href="{{ url_for('main.portfolio') }}" class="text-sm leading-6 text-gray-300 hover:text-white">Portfolio</a>
+            <div>
+                <h2 class="text-sm font-semibold uppercase tracking-widest !text-white">Contact</h2>
+                <address class="mt-5 space-y-3 text-sm not-italic text-white/70">
+                    <p>{{ company_address_full }}, {{ company_city }}</p>
+                    {% for phone in company_phones %}<p><a href="tel:{{ phone|replace(' ', '') }}" class="hover:text-accent">{{ phone }}</a></p>{% endfor %}
+                    <p><a href="mailto:{{ company_email }}" class="hover:text-accent">{{ company_email }}</a></p>
+                </address>
+                <a href="{{ url_for('main.contact_us') }}" class="mt-6 inline-block font-semibold text-accent hover:text-white">Get a quote &rarr;</a>
             </div>
-            <div class="pb-6">
-              <a href="{{ url_for('main.contact_us') }}" class="text-sm leading-6 text-gray-300 hover:text-white">Contact Us</a>
-            </div>
-            <div class="pb-6">
-              <a href="{{ url_for('main.contact_us') }}#faq" class="text-sm leading-6 text-gray-300 hover:text-white">FAQs</a>
-            </div>
-          </nav>
-          <div class="mt-10 flex justify-center space-x-10">
-            <a href="https://facebook.com/Jmfmedia/" target="_blank" rel="noopener noreferrer" class="text-[#1877F2] hover:text-[#145DB2]"> <!-- Facebook -->
-              <span class="sr-only">Facebook</span>
-              <svg class="h-8 w-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path fill-rule="evenodd"
-                  d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"
-                  clip-rule="evenodd" />
-              </svg>
-            </a>
-            <a href="https://www.instagram.com/jmf_media/" target="_blank" rel="noopener noreferrer" class="text-[#E1306C] hover:text-[#B22455]"> <!-- Instagram -->
-              <span class="sr-only">Instagram</span>
-              <svg class="h-8 w-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path fill-rule="evenodd"
-                  d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z"
-                  clip-rule="evenodd" />
-              </svg>
-            </a>
-            <a href="https://x.com/Jmfmedia_kenya" target="_blank" rel="noopener noreferrer" class="text-[#1DA1F2] hover:text-[#1A8CD8]"> <!-- X (formerly Twitter) -->
-              <span class="sr-only">X</span>
-              <svg class="h-8 w-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  d="M13.6823 10.6218L20.2391 3H18.6854L12.9921 9.61788L8.44486 3H3.2002L10.0765 13.0074L3.2002 21H4.75404L10.7663 14.0113L15.5685 21H20.8131L13.6819 10.6218H13.6823ZM11.5541 13.0956L10.8574 12.0991L5.31391 4.16971H7.70053L12.1742 10.5689L12.8709 11.5655L18.6861 19.8835H16.2995L11.5541 13.096V13.0956Z" />
-              </svg>
-            </a>
-            <a href="https://youtube.com/@jmfmedia" target="_blank" rel="noopener noreferrer" class="text-[#FF0000] hover:text-[#CC0000]"> <!-- YouTube -->
-              <span class="sr-only">YouTube</span>
-              <svg class="h-8 w-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path fill-rule="evenodd"
-                  d="M19.812 5.418c.861.23 1.538.907 1.768 1.768C21.998 8.746 22 12 22 12s0 3.255-.418 4.814a2.504 2.504 0 0 1-1.768 1.768c-1.56.419-7.814.419-7.814.419s-6.255 0-7.814-.419a2.505 2.505 0 0 1-1.768-1.768C2 15.255 2 12 2 12s0-3.255.417-4.814a2.507 2.507 0 0 1 1.768-1.768C5.744 5 11.998 5 11.998 5s6.255 0 7.814.418ZM15.194 12 10 15V9l5.194 3Z"
-                  clip-rule="evenodd" />
-              </svg>
-            </a>
-
-            <!-- <a href="#" class="text-white hover:text-gray-300">
-              <span class="sr-only">Dribble</span>
-              <svg class="h-8 w-8" fill="currentColor" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24"
-                height="24" fill="currentColor" viewBox="0 0 24 24">
-                <path fill-rule="evenodd"
-                  d="M12 2a10 10 0 1 0 10 10A10.009 10.009 0 0 0 12 2Zm6.613 4.614a8.523 8.523 0 0 1 1.93 5.32 20.093 20.093 0 0 0-5.949-.274c-.059-.149-.122-.292-.184-.441a23.879 23.879 0 0 0-.566-1.239 11.41 11.41 0 0 0 4.769-3.366ZM10 3.707a8.82 8.82 0 0 1 2-.238 8.5 8.5 0 0 1 5.664 2.152 9.608 9.608 0 0 1-4.476 3.087A45.755 45.755 0 0 0 10 3.707Zm-6.358 6.555a8.57 8.57 0 0 1 4.73-5.981 53.99 53.99 0 0 1 3.168 4.941 32.078 32.078 0 0 1-7.9 1.04h.002Zm2.01 7.46a8.51 8.51 0 0 1-2.2-5.707v-.262a31.641 31.641 0 0 0 8.777-1.219c.243.477.477.964.692 1.449-.114.032-.227.067-.336.1a13.569 13.569 0 0 0-6.942 5.636l.009.003ZM12 20.556a8.508 8.508 0 0 1-5.243-1.8 11.717 11.717 0 0 1 6.7-5.332.509.509 0 0 1 .055-.02 35.65 35.65 0 0 1 1.819 6.476 8.476 8.476 0 0 1-3.331.676Zm4.772-1.462A37.232 37.232 0 0 0 15.113 13a12.513 12.513 0 0 1 5.321.364 8.56 8.56 0 0 1-3.66 5.73h-.002Z"
-                  clip-rule="evenodd" />
-              </svg>
-
-            </a>
-            <a href="#" class="text-white hover:text-gray-300">
-              <span class="sr-only">Behance</span>
-              <svg class="h-8 w-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path fill-rule="evenodd"
-                  d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
-                  clip-rule="evenodd" />
-              </svg>
-            </a> -->
-            <a href="https://www.tiktok.com/@jmfmedia" target="_blank" class="text-white hover:opacity-80">
-              <span class="sr-only">Tiktok</span>
-              <img src="{{ url_for('static', filename='img/logo/tiktok-svgrepo-com.svg') }}" alt="Tiktok Logo" class="h-8 w-8">
-            </a>
-
-          </div>
-          <p class="mt-10 text-center text-xs leading-5 text-gray-300">
+        </div>
+        <div class="border-t border-white/10">
+            <p class="container-x py-6 text-xs text-white/60">
                 &copy; {{ current_year }} {{ company_name }}. All rights reserved.
-                <span class="block mt-3 text-gray-400">
-                  Designed, Developed & Maintained by
-                  <a href="https://chacha.ke" target="_blank" rel="noopener"
-                     class="text-[#F68C1E] hover:text-[#F68C1E]/80 font-medium">
-                    Chacha Technologies
-                  </a>
-                </span>
-              </p>
-          </div>
-      </footer>
+                <span class="sm:float-right">Designed, developed &amp; maintained by <a href="https://chacha.ke" target="_blank" rel="noopener" class="font-medium text-accent hover:text-white">Chacha Technologies</a></span>
+            </p>
+        </div>
+    </footer>
 
-    </div>
+    {# Floating WhatsApp button on every page #}
+    <a href="{{ whatsapp_url(self.wa_topic() | trim or 'your services') }}" class="wa-float grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-xl shadow-black/40 transition hover:scale-105" target="_blank" rel="noopener" aria-label="Chat with JMF Media on WhatsApp">
+        {{ ui.wa_icon("h-7 w-7") }}
+    </a>
 
-    <!-- Flash Message Modal with Alpine.js -->
     {% with messages = get_flashed_messages(with_categories=true) %}
     {% if messages %}
-    <div x-data="{ showFlash: true }"
-         x-init="setTimeout(() => showFlash = false, 5000)"
-         x-show="showFlash"
-         x-transition:enter="transition ease-out duration-300"
-         x-transition:enter-start="opacity-0"
-         x-transition:enter-end="opacity-100"
-         x-transition:leave="transition ease-in duration-200"
-         x-transition:leave-start="opacity-100"
-         x-transition:leave-end="opacity-0"
-         @keydown.escape.window="showFlash = false"
-         class="fixed inset-0 z-[9999] overflow-y-auto"
-         aria-labelledby="modal-title"
-         role="dialog"
-         aria-modal="true"
-         style="display: none;">
-
-      <!-- Backdrop -->
-      <div class="fixed inset-0 bg-gray-900/75 backdrop-blur-sm" @click="showFlash = false"></div>
-
-      <!-- Modal Container -->
-      <div class="flex min-h-full items-center justify-center p-4 text-center sm:p-0">
-        <div class="relative transform overflow-hidden rounded-lg bg-gray-800 px-4 pb-4 pt-5 text-left shadow-xl outline outline-1 -outline-offset-1 outline-white/10 transition-all sm:my-8 sm:w-full sm:max-w-lg sm:p-6">
-
-          {% for category, message in messages %}
-          <!-- Message block -->
-          <div class="{% if not loop.first %}mt-4 pt-4 border-t border-gray-700{% endif %}">
-            <!-- Icon -->
-            <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full
-              {% if category == 'success' %}bg-green-500/10{% elif category == 'error' %}bg-red-500/10{% else %}bg-blue-500/10{% endif %}">
-
-              {% if category == 'success' %}
-                <!-- Success Checkmark -->
-                <svg class="h-6 w-6 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
-                </svg>
-              {% elif category == 'error' %}
-                <!-- Error X -->
-                <svg class="h-6 w-6 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              {% else %}
-                <!-- Info Icon -->
-                <svg class="h-6 w-6 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
-                </svg>
-              {% endif %}
-            </div>
-
-            <!-- Content -->
-            <div class="mt-3 text-center sm:mt-5">
-              <h3 id="modal-title" class="text-base font-semibold text-white">
-                {% if category == 'success' %}Message Sent Successfully{% elif category == 'error' %}Submission Failed{% else %}Notification{% endif %}
-              </h3>
-              <div class="mt-2">
-                <p class="text-sm text-gray-400">{{ message }}</p>
-              </div>
-            </div>
-          </div>
-          {% endfor %}
-
-          <!-- Single Button for all messages -->
-          <div class="mt-5 sm:mt-6">
-            <button type="button" @click="showFlash = false"
-              class="inline-flex w-full justify-center rounded-md bg-indigo-600 hover:bg-indigo-500 px-3 py-2 text-sm font-semibold text-white shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
-              Close
-            </button>
-          </div>
+    <div class="fixed inset-x-4 top-24 z-[70] mx-auto max-w-md space-y-3" role="status" aria-live="polite" id="flash">
+        {% for category, message in messages %}
+        <div class="card flex items-start gap-3 p-5 shadow-2xl shadow-xl {{ 'border-green-500/50' if category == 'success' else 'border-red-500/50' }}">
+            <span class="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full {{ 'bg-green-100 text-green-700' if category == 'success' else 'bg-red-100 text-red-700' }}">{{ '&#10003;'|safe if category == 'success' else '!' }}</span>
+            <p class="text-sm text-ink">{{ message }}</p>
+            <button type="button" class="ml-auto text-slate-400 hover:text-ink" onclick="this.closest('#flash').remove()" aria-label="Dismiss">&times;</button>
         </div>
-      </div>
+        {% endfor %}
     </div>
     {% endif %}
     {% endwith %}
-
-
-
 </body>
 </html>
+{# Blocks pages fill in #}
+{% if false %}{% block title %}JMF Media | Photography, Videography & Drone Production House in Nairobi{% endblock %}{% block description %}Photography, videography, drone, livestream, product photography and design production house in Nairobi, Kenya.{% endblock %}{% block og_image %}{% endblock %}{% block wa_topic %}{% endblock %}{% endif %}

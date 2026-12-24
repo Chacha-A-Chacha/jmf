@@ -4,651 +4,103 @@
   Designed and developed by Chacha Technologies - https://chacha.ke
 -#}
 {% extends "base.html" %}
+{% import "_macros.html" as ui with context %}
+{% block title %}About JMF Media | Nairobi Photography, Film & Drone Production Team{% endblock %}
+{% block description %}Meet JMF Media, a Nairobi production house with over 8 years of photography, documentary filmmaking, licensed drone and design work for families, businesses, NGOs and government.{% endblock %}
+{% block og_image %}p14{% endblock %}
 
 {% block content %}
-    <main class="isolate">
-        <!-- Hero section -->
+{{ ui.page_hero("About us", "Life through the lens.", "8+ years of telling Kenyan stories.", "p14", "JMF Media crew on location", small=True) }}
 
-        <div class="relative isolate overflow-hidden bg-gray-900 py-24 sm:py-32">
-            <div class="absolute inset-0">
-                <img src="{{ url_for("static", filename="img/images/photo_14_2025-02-01_20-27-23.jpg") }}" alt=""
-                     class="absolute inset-0 -z-10 size-full object-cover object-center">
-                <div class="absolute inset-0 bg-[#293886]/70 mix-blend-multiply"></div>
-            </div>
-            <!-- <div class="hidden sm:absolute sm:-top-10 sm:right-1/2 sm:-z-10 sm:mr-10 sm:block sm:transform-gpu sm:blur-3xl" aria-hidden="true">
-              <div class="aspect-[1097/845] w-[68.5625rem] bg-gradient-to-tr from-[#ff4694] to-[#776fff] opacity-20" style="clip-path: polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)"></div>
-            </div>
-            <div class="absolute -top-52 left-1/2 -z-10 -translate-x-1/2 transform-gpu blur-3xl sm:top-[-28rem] sm:ml-16 sm:translate-x-0 sm:transform-gpu" aria-hidden="true">
-              <div class="aspect-[1097/845] w-[68.5625rem] bg-gradient-to-tr from-[#ff4694] to-[#776fff] opacity-20" style="clip-path: polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)"></div>
-            </div> -->
-            <div class=" relative mx-auto max-w-7xl px-6 lg:px-8">
-                <div class="mx-auto max-w-2xl lg:mx-0">
-
-                    <h2 class="text-4xl font-semibold tracking-tight text-white sm:text-5xl">Life Through The Lens</h2>
-                    <p class="mt-8 text-pretty text-xl text-indigo-200 sm:text-xl/8">Where every frame tells a story and
-                        every moment becomes a masterpiece. We transform your vision into captivating visual narratives
-                        that resonate and inspire.</p>
-                </div>
-            </div>
-        </div>
-
-
-        <div class="relative isolate -z-10 overflow-hidden bg-[#293886]">
-            <div class="mx-auto max-w-7xl px-6 py-6 sm:py-32 lg:px-8">
-                <div class="mx-auto max-w-2xl lg:mx-0 lg:grid lg:max-w-none lg:grid-cols-2 lg:gap-x-16 lg:gap-y-6 xl:grid-cols-1 xl:grid-rows-1 xl:gap-x-8">
-                    <h1 class="max-w-2xl text-4xl font-semibold tracking-tight text-[#F68C1E] sm:text-5xl lg:col-span-2 xl:col-auto">
-                        Our Story</h1>
-                    <div class="mt-6 max-w-xl lg:mt-0 xl:col-end-1 xl:row-start-1">
-                        <p class="text-xl/7 leading-8 text-gray-300">At JMF Media, we believe in making joy familiar
-                            through the power of authentic storytelling. From our roots in capturing life's meaningful
-                            moments, we've evolved into Kenya's premier documentary filmmaking partner, combining
-                            technical excellence with deep cultural understanding. We transform real-world stories
-                            into compelling visual narratives that inform, inspire, and drive meaningful change
-                            across communities and organizations.
-                        </p>
-                        <p class="text-lg leading-8 mt-2 md:mt-4 text-gray-400">With over 8 years of experience
-                            serving families, businesses, NGOs, and government agencies, our reputation is built
-                            on professionalism, meticulous planning, and high-quality cinematography. Our licensed
-                            drone pilots and seasoned filmmakers bring unique perspectives to every project, ensuring
-                            that community voices are heard and stories are told with authenticity, impact, and
-                            unwavering commitment to excellence.
-                        </p>
-                    </div>
-                    <img src="{{ url_for('static', filename='img/images/photo_80_2025-02-01_20-27-23.jpg') }}"
-                         alt=""
-                         class="mt-10 aspect-square w-full max-w-lg rounded-2xl object-cover lg:mt-0 lg:max-w-none xl:row-span-2 xl:row-end-2">
-                </div>
-            </div>
-        </div>
-
-        <div class="bg-slate-300">
-            <div class="mx-auto max-w-7xl py-24 sm:px-2 sm:py-32 lg:px-4">
-                <div class="mx-auto max-w-2xl px-4 lg:max-w-none">
-
-
-                    <div class="grid grid-cols-1 items-center gap-x-16 gap-y-10 lg:grid-cols-2">
-                        <div>
-                            <h2 class="text-4xl font-semibold tracking-tight text-gray-900 sm:text-5xl">Our Mission</h2>
-                            <p class="mt-4 text-xl text-gray-500">To stand at the forefront of documentary filmmaking in
-                                Kenya,delivering world-class visual storytelling grounded in technical excellence,
-                                professionalism, and deep cultural understanding—transforming real-world stories into
-                                compelling narratives that inform, inspire, and drive action.
-                            </p>
-                        </div>
-                        <img src="{{ url_for("static", filename="img/images/photo_70_2025-02-01_20-27-23.jpg") }}"
-                             alt="" class="aspect-[3/2] w-full rounded-lg bg-gray-100 object-cover">
-                    </div>
-
-                </div>
-            </div>
-        </div>
-
-        <!-- Sale and testimonials -->
-        <div class="relative overflow-hidden">
-            <!-- Decorative background image and gradient -->
-            <div aria-hidden="true" class="absolute inset-0">
-                <div class="absolute inset-0 mx-auto w-full overflow-hidden">
-                    <img src="{{ url_for("static", filename="img/images/photo_70_2025-02-01_20-27-23.jpg") }}" alt=""
-                         class="size-full object-cover">
-                </div>
-                <div class="absolute inset-0 bg-slate-300/60"></div>
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-300 via-slate-50"></div>
-            </div>
-
-            <!-- Sale -->
-            <section aria-labelledby="sale-heading"
-                     class="relative mx-auto flex max-w-7xl flex-col items-center px-4 pt-32 text-center sm:px-6 lg:px-8">
-                <div class="mx-auto max-w-2xl lg:max-w-none">
-                    <h2 id="sale-heading" class="text-4xl font-semibold tracking-tight text-gray-900 sm:text-5xl">Our
-                        Values</h2>
-                </div>
-            </section>
-
-            <!-- Testimonials -->
-            <div class="relative">
-                <div class="mx-auto max-w-7xl pt-10 pb-24 sm:px-8 sm:pb-32">
-                    <div class="mx-auto grid max-w-2xl grid-cols-1 gap-x-8 gap-y-8 px-4 lg:max-w-none lg:grid-cols-3 lg:gap-y-16">
-                        <div class="mt-6 sm:flex">
-                            <div class="">
-                                <div class="flow-root">
-                                    <div class="mb-6 flex size-14 items-center justify-center rounded-lg bg-[#293886]">
-                                        <svg class="size-10 text-[#F68C1E]" xmlns="http://www.w3.org/2000/svg"
-                                             fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-                                            <path stroke-linecap="round" stroke-linejoin="round"
-                                                  d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456ZM16.894 20.567 16.5 21.75l-.394-1.183a2.25 2.25 0 0 0-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 0 0 1.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 0 0 1.423 1.423l1.183.394-1.183.394a2.25 2.25 0 0 0-1.423 1.423Z"/>
-                                        </svg>
-
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="mt-3 sm:ml-4 sm:mt-0">
-                                <h3 class="text-xl/7 font-medium text-gray-900">Excellence</h3>
-                                <p class="mt-2 text-base/7 text-gray-500">We maintain the highest standards in every
-                                    project, constantly evolving our skills to stay ahead in an ever-changing
-                                    industry.</p>
-                            </div>
-                        </div>
-                        <div class="mt-6 sm:flex mx-auto">
-                            <div class="sm:shrink-0">
-                                <div class="flow-root">
-                                    <div class="mb-6 flex size-14 items-center justify-center rounded-lg bg-[#293886]">
-                                        <svg class="size-10 text-[#F68C1E]" fill="currentColor" viewBox="0 0 24 24"
-                                             xmlns="http://www.w3.org/2000/svg">
-                                            <path d="m11.645 20.91-.007-.003-.022-.012a15.247 15.247 0 0 1-.383-.218 25.18 25.18 0 0 1-4.244-3.17C4.688 15.36 2.25 12.174 2.25 8.25 2.25 5.322 4.714 3 7.688 3A5.5 5.5 0 0 1 12 5.052 5.5 5.5 0 0 1 16.313 3c2.973 0 5.437 2.322 5.437 5.25 0 3.925-2.438 7.111-4.739 9.256a25.175 25.175 0 0 1-4.244 3.17 15.247 15.247 0 0 1-.383.219l-.022.012-.007.004-.003.001a.752.752 0 0 1-.704 0l-.003-.001Z"/>
-                                        </svg>
-
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="mt-3 sm:ml-4 sm:mt-0">
-                                <h3 class="text-xl/7 font-medium text-gray-900">Passion</h3>
-                                <p class="mt-2 text-base/7 text-gray-500">Our love for visual storytelling drives us to
-                                    go above and beyond in every project we undertake.</p>
-                            </div>
-                        </div>
-                        <div class="mt-6 sm:flex">
-                            <div class="sm:shrink-0">
-                                <div class="flow-root">
-                                    <div class="mb-6 flex size-14 items-center justify-center rounded-lg bg-[#293886]">
-                                        <svg class="size-10 text-[#F68C1E]" xmlns="http://www.w3.org/2000/svg"
-                                             fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-                                            <path stroke-linecap="round" stroke-linejoin="round"
-                                                  d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z"/>
-                                        </svg>
-
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="mt-3 sm:ml-4 sm:mt-0">
-                                <h3 class="text-xl/7 font-medium text-gray-900">Collaboration</h3>
-                                <p class="mt-2 text-base/7 text-gray-500">We believe in the power of partnership,
-                                    working closely with our clients to achieve their vision.</p>
-                            </div>
-                        </div>
-                        <div class="mt-6 sm:flex">
-                            <div class="sm:shrink-0">
-                                <div class="flow-root">
-                                    <div class="mb-6 flex size-14 items-center justify-center rounded-lg bg-[#293886]">
-                                        <svg class="size-10 text-[#F68C1E]" xmlns="http://www.w3.org/2000/svg"
-                                             fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-                                            <path stroke-linecap="round" stroke-linejoin="round"
-                                                  d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/>
-                                        </svg>
-
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="mt-3 sm:ml-4 sm:mt-0">
-                                <h3 class="text-xl/7 font-medium text-gray-900">Commitment</h3>
-                                <p class="mt-2 text-base/7 text-gray-500">Your success is our priority, and we stand
-                                    behind every project with unwavering dedication.</p>
-                            </div>
-                        </div>
-                        <div class="mt-6 sm:flex">
-                            <div class="sm:shrink-0">
-                                <div class="flow-root">
-                                    <div class="mb-6 flex size-14 items-center justify-center rounded-lg bg-[#293886]">
-                                        <svg class="size-10 text-[#F68C1E]" xmlns="http://www.w3.org/2000/svg"
-                                             fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-                                            <path stroke-linecap="round" stroke-linejoin="round"
-                                                  d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
-                                        </svg>
-
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="mt-3 sm:ml-4 sm:mt-0">
-                                <h3 class="text-xl/7 font-medium text-gray-900">Reliability</h3>
-                                <p class="mt-2 text-base/7 text-gray-500">We understand the value of time and deliver
-                                    exceptional results within agreed timelines.</p>
-                            </div>
-                        </div>
-
-                        <div class="mt-6 sm:flex">
-                            <div class="sm:shrink-0">
-                                <div class="flow-root">
-                                    <div class="mb-6 flex size-14 items-center justify-center rounded-lg bg-[#293886]">
-                                        <svg class="size-10 text-[#F68C1E]" xmlns="http://www.w3.org/2000/svg"
-                                             fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-                                            <path stroke-linecap="round" stroke-linejoin="round"
-                                                  d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z"/>
-                                        </svg>
-
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="mt-3 sm:ml-4 sm:mt-0">
-                                <h3 class="text-xl/7 font-medium text-gray-900">Impact</h3>
-                                <p class="mt-2 text-base/7 text-gray-500">We create documentaries that drive meaningful
-                                    change,
-                                    transforming stories into catalysts for action, awareness, and social progress.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-
-
-        <div class="bg-[#293886]">
-            <div class="mx-auto max-w-2xl px-4 py-24 sm:px-6 sm:py-32 lg:max-w-7xl lg:px-8">
-                <div class="mx-auto max-w-3xl text-center">
-                    <h2 class="text-4xl font-semibold tracking-tight text-[#F68C1E] sm:text-5xl">Our Expertise</h2>
-                </div>
-
-                <div class="mt-16 space-y-16">
-                    <!-- Documentary Filmmaking - Section 1 -->
-                    <div class="flex flex-col-reverse lg:grid lg:grid-cols-12 lg:items-center lg:gap-x-8">
-                        <div class="mt-6 lg:col-span-5 lg:col-start-1 lg:row-start-1 lg:mt-0 xl:col-span-4">
-                            <h3 class="text-3xl font-semibold tracking-wide text-gray-100">Documentary Filmmaking</h3>
-                            <p class="mt-4 text-gray-300">We transform real-world stories into powerful visual
-                                narratives that drive meaningful change:</p>
-                            <ul role="list" class="mt-6 grid grid-cols-1 gap-x-8 gap-y-3 text-base/7 text-gray-300">
-                                <li class="flex gap-x-3">
-                                    <svg class="h-7 w-5 flex-none" viewBox="0 0 20 20" fill="currentColor"
-                                         aria-hidden="true" data-slot="icon">
-                                        <path fill-rule="evenodd"
-                                              d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z"
-                                              clip-rule="evenodd"/>
-                                    </svg>
-                                    Impact-driven documentaries for NGOs and government agencies
-                                </li>
-                                <li class="flex gap-x-3">
-                                    <svg class="h-7 w-5 flex-none" viewBox="0 0 20 20" fill="currentColor"
-                                         aria-hidden="true" data-slot="icon">
-                                        <path fill-rule="evenodd"
-                                              d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z"
-                                              clip-rule="evenodd"/>
-                                    </svg>
-                                    Authentic community storytelling with cultural understanding
-                                </li>
-                                <li class="flex gap-x-3">
-                                    <svg class="h-7 w-5 flex-none" viewBox="0 0 20 20" fill="currentColor"
-                                         aria-hidden="true" data-slot="icon">
-                                        <path fill-rule="evenodd"
-                                              d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z"
-                                              clip-rule="evenodd"/>
-                                    </svg>
-                                    Full production cycle from concept to post-production
-                                </li>
-                            </ul>
-                        </div>
-                        <div class="flex-auto lg:col-span-7 lg:col-start-6 lg:row-start-1 xl:col-span-8 xl:col-start-5">
-                            <img src="{{ url_for("static", filename="img/images/photo_60_2025-02-01_20-27-23.jpg") }}"
-                                 alt="Documentary filmmaking with professional equipment"
-                                 class="aspect-[5/3] w-full rounded-lg bg-gray-100 object-cover">
-                        </div>
-                    </div>
-
-                    <!-- Marketing & Advertising - Section 2 -->
-                    <div class="flex flex-col-reverse lg:grid lg:grid-cols-12 lg:items-center lg:gap-x-8">
-                        <div class="mt-6 lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:mt-0 xl:col-span-4 xl:col-start-9">
-                            <h3 class="text-3xl font-semibold tracking-wide text-gray-100">Marketing & Advertising</h3>
-                            <p class="mt-2 text-gray-300">Creating compelling visual content that helps brands tell
-                                their stories and connect with their audience.</p>
-                        </div>
-                        <div class="flex-auto lg:col-span-7 lg:col-start-1 lg:row-start-1 xl:col-span-8">
-                            <img src="{{ url_for("static", filename="img/images/photo_73_2025-02-01_20-27-23.jpg") }}"
-                                 alt="Marketing and advertising visual content"
-                                 class="aspect-[5/3] w-full rounded-lg bg-gray-100 object-cover">
-                        </div>
-                    </div>
-
-                    <!-- Aerial Photography - Section 3 -->
-                    <div class="flex flex-col-reverse lg:grid lg:grid-cols-12 lg:items-center lg:gap-x-8">
-                        <div class="mt-6 lg:col-span-5 lg:col-start-1 lg:row-start-1 lg:mt-0 xl:col-span-4">
-                            <h3 class="text-3xl font-semibold tracking-wide text-gray-100">Aerial Photography</h3>
-                            <p class="mt-4 text-gray-300">Our licensed drone pilots bring a unique perspective to your
-                                projects, offering:</p>
-                            <ul role="list" class="mt-6 grid grid-cols-1 gap-x-8 gap-y-3 text-base/7 text-gray-300">
-                                <li class="flex gap-x-3">
-                                    <svg class="h-7 w-5 flex-none" viewBox="0 0 20 20" fill="currentColor"
-                                         aria-hidden="true" data-slot="icon">
-                                        <path fill-rule="evenodd"
-                                              d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z"
-                                              clip-rule="evenodd"/>
-                                    </svg>
-                                    Breathtaking aerial views
-                                </li>
-                                <li class="flex gap-x-3">
-                                    <svg class="h-7 w-5 flex-none" viewBox="0 0 20 20" fill="currentColor"
-                                         aria-hidden="true" data-slot="icon">
-                                        <path fill-rule="evenodd"
-                                              d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z"
-                                              clip-rule="evenodd"/>
-                                    </svg>
-                                    Professional drone photography
-                                </li>
-                                <li class="flex gap-x-3">
-                                    <svg class="h-7 w-5 flex-none" viewBox="0 0 20 20" fill="currentColor"
-                                         aria-hidden="true" data-slot="icon">
-                                        <path fill-rule="evenodd"
-                                              d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z"
-                                              clip-rule="evenodd"/>
-                                    </svg>
-                                    Specialized aerial documentation
-                                </li>
-                            </ul>
-                        </div>
-                        <div class="flex-auto lg:col-span-7 lg:col-start-6 lg:row-start-1 xl:col-span-8 xl:col-start-5">
-                            <img src="{{ url_for("static", filename="img/images/photo_63_2025-02-01_20-27-23.jpg") }}"
-                                 alt="Professional aerial drone photography"
-                                 class="aspect-[5/3] w-full rounded-lg bg-gray-100 object-cover">
-                        </div>
-                    </div>
-
-                    <!-- Event Photography - Section 4 -->
-                    <div class="flex flex-col-reverse lg:grid lg:grid-cols-12 lg:items-center lg:gap-x-8">
-                        <div class="mt-6 lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:mt-0 xl:col-span-4 xl:col-start-9">
-                            <h3 class="text-3xl font-semibold tracking-wide text-gray-100">Event Photography</h3>
-                            <p class="mt-4 text-gray-300">We specialize in capturing the perfect moments at:</p>
-                            <ul role="list" class="mt-6 grid grid-cols-1 gap-x-8 gap-y-3 text-base/7 text-gray-300">
-                                <li class="flex gap-x-3">
-                                    <svg class="h-7 w-5 flex-none" viewBox="0 0 20 20" fill="currentColor"
-                                         aria-hidden="true" data-slot="icon">
-                                        <path fill-rule="evenodd"
-                                              d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z"
-                                              clip-rule="evenodd"/>
-                                    </svg>
-                                    Personal celebrations and milestones
-                                </li>
-                                <li class="flex gap-x-3">
-                                    <svg class="h-7 w-5 flex-none" viewBox="0 0 20 20" fill="currentColor"
-                                         aria-hidden="true" data-slot="icon">
-                                        <path fill-rule="evenodd"
-                                              d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z"
-                                              clip-rule="evenodd"/>
-                                    </svg>
-                                    Corporate events and conferences
-                                </li>
-                                <li class="flex gap-x-3">
-                                    <svg class="h-7 w-5 flex-none" viewBox="0 0 20 20" fill="currentColor"
-                                         aria-hidden="true" data-slot="icon">
-                                        <path fill-rule="evenodd"
-                                              d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z"
-                                              clip-rule="evenodd"/>
-                                    </svg>
-                                    Social gatherings and community functions
-                                </li>
-                            </ul>
-                        </div>
-                        <div class="flex-auto lg:col-span-7 lg:col-start-1 lg:row-start-1 xl:col-span-8">
-                            <img src="{{ url_for("static", filename="img/images/photo_50_2025-02-01_20-27-23.jpg") }}"
-                                 alt="Professional event photography coverage"
-                                 class="aspect-[5/3] w-full rounded-lg bg-gray-100 object-cover">
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="bg-slate-300 py-24 md:py-32">
-  <div class="mx-auto max-w-7xl px-6 lg:px-8">
-    <div class="mx-auto max-w-3xl text-base/7 text-gray-700">
-      <p class="text-base/7 font-semibold text-[#293886]">Meet the Visionary</p>
-      <h1 class="mt-2 text-pretty text-4xl font-semibold tracking-tight text-gray-900 sm:text-5xl">Leadership & Vision</h1>
-      <p class="mt-6 text-xl/8 text-gray-600">Combining over 8 years of creative industry expertise with licensed drone operations and strategic leadership to deliver world-class documentary content.</p>
-
-      <div class="mt-10 max-w-2xl">
-        <p class="text-gray-600">As a skilled drone pilot, experienced photographer, and the Chief Operations Officer at JMF Media, my expertise spans over 8 years in the creative industry, where I combine technical proficiency with a strong eye for visual storytelling. As a licensed drone pilot, I aim to capture breathtaking aerial imagery, bringing a unique perspective to my work.</p>
-
-        <p class="mt-8 text-gray-600">At JMF Media, I play a critical role in operations management, overseeing project execution, team coordination, and strategic planning. My leadership ensures smooth project workflows and top-tier quality in delivering media content.</p>
-
-        <figure class="mt-10 border-l-4 border-[#F68C1E] pl-9">
-          <blockquote class="font-semibold text-gray-900">
-            <p>"As a professional, I am deeply passionate about using advanced technology to push the boundaries of photography and videography, ensuring every project we deliver creates meaningful impact."</p>
-          </blockquote>
-          <figcaption class="mt-6 flex gap-x-4">
-            <div class="text-sm/6">
-              <strong class="font-semibold text-gray-900">John Muthiani</strong> – Chief Operations Officer
-            </div>
-          </figcaption>
-        </figure>
-
-        <p class="mt-10 text-gray-600">From managing complex documentary productions to coordinating licensed drone operations for aerial coverage, my approach combines meticulous planning with creative excellence. This ensures that JMF Media consistently delivers professionally executed content that meets the highest standards of quality and ethical storytelling.</p>
-      </div>
-
-      <figure class="mt-16">
-        <img src="{{ url_for('static', filename='img/images/ceo_landscape_01.jpeg') }}" alt="John Muthiani - Chief Operations Officer" class="aspect-video rounded-xl bg-gray-50 object-cover" />
-        <figcaption class="mt-4 flex gap-x-2 text-sm/6 text-gray-500">
-          <svg viewBox="0 0 20 20" fill="currentColor" data-slot="icon" aria-hidden="true" class="mt-0.5 size-5 flex-none text-gray-400">
-            <path d="M10 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16Zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z" clip-rule="evenodd" fill-rule="evenodd" />
-          </svg>
-          Licensed drone pilot with 8+ years of creative industry experience
-        </figcaption>
-      </figure>
+{# Story: one photo, two short lines #}
+<section class="container-x grid items-center gap-10 py-16 sm:py-24 lg:grid-cols-2 lg:gap-16">
+    <div data-reveal>
+        <h2 class="h-section">Making joy familiar.</h2>
+        <p class="lead mt-5">We turn real moments into films and photos people keep, for families, businesses, NGOs and government.</p>
+        <dl class="mt-8 grid grid-cols-3 gap-4 border-t border-slate-200 pt-6">
+            <div><dt class="text-sm">Years</dt><dd class="font-display text-2xl font-semibold text-ink sm:text-3xl">8+</dd></div>
+            <div><dt class="text-sm">Services</dt><dd class="font-display text-2xl font-semibold text-ink sm:text-3xl">{{ content.SERVICES|length }}</dd></div>
+            <div><dt class="text-sm">Based in</dt><dd class="font-display text-2xl font-semibold text-ink sm:text-3xl">Nairobi</dd></div>
+        </dl>
     </div>
-  </div>
-</div>
+    <a href="{{ ui.lightbox_href('p80') }}" data-lightbox="about" class="block overflow-hidden rounded-3xl" data-reveal>
+        {{ ui.img('p80', content.IMAGE_ALT.get('p80', 'JMF Media at work'), sizes="(min-width:1024px) 50vw, 100vw", class="aspect-[4/3] w-full object-cover transition duration-700 hover:scale-105") }}
+    </a>
+</section>
 
+{# What we shoot: photo mosaic, one word each #}
+<section class="container-x pb-16 sm:pb-24" aria-label="What we do">
+    <div class="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        {% for key, label in [("p60", "Documentary"), ("p73", "Brand film"), ("p63", "Aerial"), ("p50", "Events")] %}
+        <a href="{{ ui.lightbox_href(key) }}" data-lightbox="about" class="on-image group relative block overflow-hidden rounded-2xl" data-reveal style="--d:{{ loop.index0 * 0.08 }}s">
+            {{ ui.img(key, content.IMAGE_ALT.get(key, label), sizes="(min-width:1024px) 25vw, 50vw", class="aspect-[3/4] w-full object-cover transition duration-700 group-hover:scale-105") }}
+            <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-4 font-display text-lg font-semibold">{{ label }}</span>
+        </a>
+        {% endfor %}
+    </div>
+</section>
 
-        <!-- Client Section  -->
-        <div class="bg-[#293886] py-24 sm:py-32">
-            <div class="mx-auto max-w-7xl px-6 lg:px-8">
-                <div class="mx-auto max-w-3xl text-center">
-                    <h2 class="text-4xl font-semibold tracking-tight text-[#F68C1E] sm:text-5xl">Our Clients</h2>
-                </div>
-
-
-                <div class="mt-16 -mx-6 grid grid-cols-2 gap-0.5 overflow-hidden sm:mx-0 sm:rounded-2xl md:grid-cols-3">
-                    <div class="bg-white p-6 sm:p-10">
-                        <img class="max-h-16 w-full object-contain text-slate-100"
-                             src="{{ url_for("static", filename="img/clients/wfp-logo-extended-blue-en.png") }}" alt="Transistor"
-                             width="158" height="48">
-                    </div>
-                    <div class="bg-white p-6 sm:p-10">
-                        <img class="max-h-16 w-full object-contain"
-                             src="{{ url_for("static", filename="img/clients/greenpeace_africa.jpeg") }}" alt="Reform"
-                             width="158" height="48">
-                    </div>
-                    <div class="bg-[#e96124] p-6 sm:p-10">
-                        <img class="max-h-16 w-full object-contain"
-                             src="{{ url_for("static", filename="img/clients/caf.jpg") }}" alt="Tuple"
-                             >
-                    </div>
-
-                    <div class="bg-white p-8 sm:p-10">
-                        <img class="max-h-16 w-full object-contain text-slate-100"
-                             src="{{ url_for("static", filename="img/clients/kenha.png") }}" alt="Transistor"
-                             width="158" height="48">
-                    </div>
-                    <div class="bg-white p-6 sm:p-10">
-                        <img class="max-h-16 w-full object-contain"
-                             src="{{ url_for("static", filename="img/clients/gardenbrook.svg") }}" alt="Reform"
-                             width="158" height="48">
-                    </div>
-                    <div class="bg-white p-6 sm:p-10">
-                        <img class="max-h-16 w-full object-contain"
-                             src="{{ url_for("static", filename="img/clients/lindseymdpi.png") }}" alt="Tuple"
-                             width="158" height="48">
-                    </div>
-                    <div class="bg-white p-6 sm:p-10">
-                        <img class="max-h-16 w-full object-contain"
-                             src="{{ url_for("static", filename="img/clients/a_j_global_consult_logo.jpg") }}"
-                             alt="Laravel" width="158" height="48">
-                    </div>
-                    <div class="bg-white p-6 sm:p-10">
-                        <img class="max-h-16 w-full object-contain"
-                             src="{{ url_for("static", filename="img/clients/avenue_healthcare.jpg") }}" alt="SavvyCal"
-                             width="158" height="48">
-                    </div>
-                    <div class="bg-[#EE3769] p-6 sm:p-10">
-                        <img class="max-h-16 w-full object-contain"
-                             src="{{ url_for("static", filename="img/clients/CDSK-Logo.png") }}" alt="Statamic"
-                             width="158" height="48">
-                    </div>
-                    <div class="bg-white p-8 sm:p-10">
-                        <img class="max-h-16 w-full object-contain"
-                             src="{{ url_for("static", filename="img/clients/MerishawSchool.png") }}" alt="Transistor"
-                             width="158" height="48">
-                    </div>
-                    <div class="bg-white p-6 sm:p-10">
-                        <img class="max-h-16 w-full object-contain"
-                             src="{{ url_for("static", filename="img/clients/mgc_logo.png") }}" alt="Reform" width="158"
-                             height="48">
-                    </div>
-                    <div class="bg-slate-300/30 p-6 sm:p-10">
-                        <img class="max-h-16 w-full object-contain"
-                             src="{{ url_for("static", filename="img/clients/shelter_afrique.png") }}" alt="Tuple"
-                             width="158" height="48">
-                    </div>
-                    <div class="bg-slate-300/30 p-6 sm:p-10">
-                        <img class="max-h-16 w-full object-contain"
-                             src="{{ url_for("static", filename="img/clients/turkish_airlines.webp") }}" alt="Laravel"
-                             width="158" height="48">
-                    </div>
-                    <div class="bg-white p-6 sm:p-10">
-                        <img class="max-h-16 w-full object-contain"
-                             src="{{ url_for("static", filename="img/clients/value_8.png") }}" alt="SavvyCal"
-                             width="158" height="48">
-                    </div>
-                    <div class="bg-white p-6 sm:p-10">
-                        <img class="max-h-16 w-full object-contain"
-                             src="{{ url_for("static", filename="img/clients/visa_solutionsmdpi.png") }}" alt="Statamic"
-                             width="158" height="48">
-                    </div>
-                </div>
-            </div>
+{# Leadership #}
+<section class="bg-slate-50">
+    <div class="container-x grid items-center gap-10 py-16 sm:py-24 lg:grid-cols-2 lg:gap-16">
+        <div class="overflow-hidden rounded-3xl" data-reveal>
+            {{ ui.img('ceo1', 'John Muthiani, Chief Operations Officer, JMF Media', sizes="(min-width:1024px) 50vw, 100vw", class="aspect-video w-full object-cover") }}
         </div>
+        <figure data-reveal>
+            <p class="eyebrow">Leadership</p>
+            <blockquote class="mt-4 font-display text-2xl font-semibold leading-snug text-ink sm:text-3xl">
+                “As a professional, I am deeply passionate about using advanced technology to push the boundaries of photography and videography, ensuring every project we deliver creates meaningful impact.”
+            </blockquote>
+            <figcaption class="mt-6 text-sm"><strong class="text-ink">John Muthiani</strong> · Chief Operations Officer, licensed drone pilot</figcaption>
+        </figure>
+    </div>
+</section>
 
+{# Team: names and roles #}
+<section class="container-x py-16 sm:py-24">
+    <h2 class="h-section" data-reveal>The team.</h2>
+    <ul role="list" class="mt-10 grid gap-6 sm:grid-cols-3">
+        {% for name, role in [("John Muthiani", "Chief Operations Officer"), ("Samuel Kimani", "General Manager"), ("Kingati Eustace", "Graphic Designer")] %}
+        <li class="card p-6" data-reveal style="--d:{{ loop.index0 * 0.08 }}s">
+            <p class="font-display text-lg font-semibold text-ink">{{ name }}</p>
+            <p class="mt-1 text-sm">{{ role }}</p>
+        </li>
+        {% endfor %}
+    </ul>
+</section>
 
-        <div class="bg-slate-300">
-            <div class="mx-auto max-w-7xl px-6 py-24 sm:py-32 lg:flex lg:items-center lg:justify-between lg:px-8">
-                <h2 class="max-w-2xl text-4xl  font-semibold tracking-tight text-gray-900 sm:text-5xl">Ready to freeze
-                    time?<br>Schedule your photoshoot today!</h2>
-                <div class="mt-10 flex items-center gap-x-6 lg:mt-0 lg:shrink-0">
-                    <a href="{{ url_for('main.contact_us') }}"
-                       class="rounded-md bg-[#293886] px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-[#293886]/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#293886]">Book
-                        Your Session</a>
-                    <a href="{{ url_for('main.portfolio') }}"
-                       class="text-sm/6 font-semibold text-gray-900 hover:text-gray-700">View Our Work<span
-                            aria-hidden="true">→</span></a>
-                </div>
-            </div>
-        </div>
+{# Clients #}
+<section class="border-t border-slate-100">
+    <div class="container-x py-16 sm:py-20">
+        <h2 class="eyebrow text-center">Trusted by</h2>
+        <ul role="list" class="mt-8 grid grid-cols-3 items-center gap-x-8 gap-y-10 sm:grid-cols-5">
+            {% for file, name in [
+                ("wfp-logo-extended-blue-en.webp", "World Food Programme"),
+                ("greenpeace_africa.jpeg", "Greenpeace Africa"),
+                ("caf.jpg", "CAF"),
+                ("kenha.webp", "Kenya National Highways Authority"),
+                ("gardenbrook.svg", "Garden Brook School"),
+                ("lindseymdpi.png", "Cunningham Lindsey"),
+                ("a_j_global_consult_logo.jpg", "AJ Global Consult"),
+                ("avenue_healthcare.jpg", "Avenue Healthcare"),
+                ("CDSK-Logo.png", "Cheshire Disability Services Kenya"),
+                ("MerishawSchool.png", "Merishaw School"),
+                ("mgc_logo.png", "MGC"),
+                ("shelter_afrique-dark.webp", "Shelter Afrique"),
+                ("turkish_airlines-dark.webp", "Turkish Airlines"),
+                ("value_8.png", "Value 8"),
+                ("visa_solutionsmdpi.png", "Visa Solutions"),
+                ("mahanaim_school.webp", "Mahanaim International School"),
+                ("good_news_kenya.webp", "Good News Kenya"),
+            ] %}
+            <li class="flex justify-center">
+                <img src="{{ url_for('static', filename='img/clients/' ~ file) }}" alt="{{ name }} logo" loading="lazy"
+                     class="h-12 w-full max-w-[10rem] object-contain">
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>
 
-
-    </main>
-
-
+{{ ui.cta() }}
 {% endblock %}
-
-
-
-{#
-        <div class="bg-slate-300 py-24 md:py-32">
-            <div class="mx-auto grid max-w-7xl grid-cols-1 gap-20 px-6 lg:px-8 md:grid-cols-5">
-                <div class="max-w-2xl md:col-span-2">
-                    <h2 class="text-pretty text-4xl font-semibold tracking-tight text-gray-900 sm:text-5xl">Meet Our
-                        Team</h2>
-                    <p class="mt-6 text-lg/8 text-gray-600">We're a tight-knit crew of creative visionaries who live and
-                        breathe visual storytelling. </p>
-                </div>
-                <ul role="list" class="-mt-12 space-y-12 divide-y divide-gray-200 md:col-span-3">
-                    <li class="flex flex-col gap-10 pt-12 sm:flex-row">
-                        <img class="aspect-[4/5] w-52 flex-none rounded-2xl object-cover"
-                             src="{{ url_for("static", filename="img/images/photo_36_2025-02-01_20-27-23.jpg") }}"
-                             alt="">
-                        <div class="max-w-xl flex-auto">
-                            <h3 class="text-lg/8 font-semibold tracking-tight text-gray-900">John Muthiani</h3>
-                            <p class="text-base/7 text-gray-600">Chief Operations Officer</p>
-                            <p class="mt-6 text-base/7 text-gray-600">A seasoned photographer and licensed drone pilot,
-                                John leads our creative projects with precision and an expert eye for detail. His
-                                passion for visual storytelling and technical expertise in aerial photography ensures
-                                every project achieves its highest potential.</p>
-                            <ul role="list" class="mt-6 flex gap-x-6">
-                                <li>
-                                    <a href="#" class="text-gray-400 hover:text-gray-500">
-                                        <span class="sr-only">X</span>
-                                        <svg class="size-5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
-                                            <path d="M11.4678 8.77491L17.2961 2H15.915L10.8543 7.88256L6.81232 2H2.15039L8.26263 10.8955L2.15039 18H3.53159L8.87581 11.7878L13.1444 18H17.8063L11.4675 8.77491H11.4678ZM9.57608 10.9738L8.95678 10.0881L4.02925 3.03974H6.15068L10.1273 8.72795L10.7466 9.61374L15.9156 17.0075H13.7942L9.57608 10.9742V10.9738Z"/>
-                                        </svg>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="#" class="text-gray-400 hover:text-gray-500">
-                                        <span class="sr-only">LinkedIn</span>
-                                        <svg class="size-5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
-                                            <path fill-rule="evenodd"
-                                                  d="M16.338 16.338H13.67V12.16c0-.995-.017-2.277-1.387-2.277-1.39 0-1.601 1.086-1.601 2.207v4.248H8.014v-8.59h2.559v1.174h.037c.356-.675 1.227-1.387 2.526-1.387 2.703 0 3.203 1.778 3.203 4.092v4.711zM5.005 6.575a1.548 1.548 0 11-.003-3.096 1.548 1.548 0 01.003 3.096zm-1.337 9.763H6.34v-8.59H3.667v8.59zM17.668 1H2.328C1.595 1 1 1.581 1 2.298v15.403C1 18.418 1.595 19 2.328 19h15.34c.734 0 1.332-.582 1.332-1.299V2.298C19 1.581 18.402 1 17.668 1z"
-                                                  clip-rule="evenodd"/>
-                                        </svg>
-                                    </a>
-                                </li>
-                            </ul>
-                        </div>
-                    </li>
-
-                    <li class="flex flex-col gap-10 pt-12 sm:flex-row">
-                        <img class="aspect-[4/5] w-52 flex-none rounded-2xl object-cover"
-                             src="{{ url_for("static", filename="img/images/photo_36_2025-02-01_20-27-23.jpg") }}"
-                             alt="">
-                        <div class="max-w-xl flex-auto">
-                            <h3 class="text-lg/8 font-semibold tracking-tight text-gray-900">Samuel Kimani</h3>
-                            <p class="text-base/7 text-gray-600">General Manager</p>
-                            <p class="mt-6 text-base/7 text-gray-600">As our Projects Manager, Samuel leads the creation
-                                of high-quality visual content. His comprehensive expertise in photography, videography,
-                                and aerial imagery enables him to deliver compelling media solutions tailored to each
-                                client's unique needs.</p>
-                            <ul role="list" class="mt-6 flex gap-x-6">
-                                <li>
-                                    <a href="#" class="text-gray-400 hover:text-gray-500">
-                                        <span class="sr-only">X</span>
-                                        <svg class="size-5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
-                                            <path d="M11.4678 8.77491L17.2961 2H15.915L10.8543 7.88256L6.81232 2H2.15039L8.26263 10.8955L2.15039 18H3.53159L8.87581 11.7878L13.1444 18H17.8063L11.4675 8.77491H11.4678ZM9.57608 10.9738L8.95678 10.0881L4.02925 3.03974H6.15068L10.1273 8.72795L10.7466 9.61374L15.9156 17.0075H13.7942L9.57608 10.9742V10.9738Z"/>
-                                        </svg>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="#" class="text-gray-400 hover:text-gray-500">
-                                        <span class="sr-only">LinkedIn</span>
-                                        <svg class="size-5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
-                                            <path fill-rule="evenodd"
-                                                  d="M16.338 16.338H13.67V12.16c0-.995-.017-2.277-1.387-2.277-1.39 0-1.601 1.086-1.601 2.207v4.248H8.014v-8.59h2.559v1.174h.037c.356-.675 1.227-1.387 2.526-1.387 2.703 0 3.203 1.778 3.203 4.092v4.711zM5.005 6.575a1.548 1.548 0 11-.003-3.096 1.548 1.548 0 01.003 3.096zm-1.337 9.763H6.34v-8.59H3.667v8.59zM17.668 1H2.328C1.595 1 1 1.581 1 2.298v15.403C1 18.418 1.595 19 2.328 19h15.34c.734 0 1.332-.582 1.332-1.299V2.298C19 1.581 18.402 1 17.668 1z"
-                                                  clip-rule="evenodd"/>
-                                        </svg>
-                                    </a>
-                                </li>
-                            </ul>
-                        </div>
-                    </li>
-
-                    <li class="flex flex-col gap-10 pt-12 sm:flex-row">
-                        <img class="aspect-[4/5] w-52 flex-none rounded-2xl object-cover"
-                             src="{{ url_for("static", filename="img/images/photo_36_2025-02-01_20-27-23.jpg") }}"
-                             alt="">
-                        <div class="max-w-xl flex-auto">
-                            <h3 class="text-lg/8 font-semibold tracking-tight text-gray-900">Kingati Eustace</h3>
-                            <p class="text-base/7 text-gray-600">Graphic Designer</p>
-                            <p class="mt-6 text-base/7 text-gray-600">A talented visual artist who transforms ideas into
-                                engaging designs. With an acute attention to detail and mastery of color and typography,
-                                Kingati creates striking visuals across print, digital, and branding platforms.</p>
-                            <ul role="list" class="mt-6 flex gap-x-6">
-                                <li>
-                                    <a href="#" class="text-gray-400 hover:text-gray-500">
-                                        <span class="sr-only">X</span>
-                                        <svg class="size-5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
-                                            <path d="M11.4678 8.77491L17.2961 2H15.915L10.8543 7.88256L6.81232 2H2.15039L8.26263 10.8955L2.15039 18H3.53159L8.87581 11.7878L13.1444 18H17.8063L11.4675 8.77491H11.4678ZM9.57608 10.9738L8.95678 10.0881L4.02925 3.03974H6.15068L10.1273 8.72795L10.7466 9.61374L15.9156 17.0075H13.7942L9.57608 10.9742V10.9738Z"/>
-                                        </svg>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="#" class="text-gray-400 hover:text-gray-500">
-                                        <span class="sr-only">LinkedIn</span>
-                                        <svg class="size-5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
-                                            <path fill-rule="evenodd"
-                                                  d="M16.338 16.338H13.67V12.16c0-.995-.017-2.277-1.387-2.277-1.39 0-1.601 1.086-1.601 2.207v4.248H8.014v-8.59h2.559v1.174h.037c.356-.675 1.227-1.387 2.526-1.387 2.703 0 3.203 1.778 3.203 4.092v4.711zM5.005 6.575a1.548 1.548 0 11-.003-3.096 1.548 1.548 0 01.003 3.096zm-1.337 9.763H6.34v-8.59H3.667v8.59zM17.668 1H2.328C1.595 1 1 1.581 1 2.298v15.403C1 18.418 1.595 19 2.328 19h15.34c.734 0 1.332-.582 1.332-1.299V2.298C19 1.581 18.402 1 17.668 1z"
-                                                  clip-rule="evenodd"/>
-                                        </svg>
-                                    </a>
-                                </li>
-                            </ul>
-                        </div>
-                    </li>
-
-                    <!-- More people... -->
-                </ul>
-            </div>
-        </div>
-#}

@@ -44,6 +44,12 @@ class Config:
 
     SSL_REDIRECT = False
 
+    # Public address of the site, used for canonical links and the sitemap.
+    SITE_URL = os.environ.get("SITE_URL", "https://www.jmf.co.ke")
+    # When set (e.g. www.jmf.co.ke), requests for any other host, such as
+    # jmf.co.ke, are sent there with a 301 so Google sees one copy of each page.
+    CANONICAL_HOST = os.environ.get("CANONICAL_HOST", "")
+
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     SQLALCHEMY_RECORD_QUERIES = True
 
