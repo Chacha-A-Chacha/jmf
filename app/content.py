@@ -210,6 +210,7 @@ SERVICES = [
             "Licensed drone pilots, including our COO John Muthiani, filming property, construction, events and landscapes safely and legally.",
         ],
         "features": [
+            ("Search & rescue", "Aerial searches when someone is lost, such as on a hike."),
             ("Real estate & property", "Show location, access and amenities from above."),
             ("Construction & infrastructure", "Regular progress flights for roads, plants and estates."),
             ("Events & crowds", "Reveal the scale of rallies, festivals, graduations and sports days."),
