@@ -180,6 +180,11 @@ SERVICES = [
             ("Tourism & hospitality", "Hotels, lodges and landscapes filmed for marketing."),
         ],
         "packages": [
+            {"name": "Search & Rescue", "for": "When someone is lost, such as on a hike",
+             "includes": ["Licensed drone pilot", "Aerial search of trails, forests, valleys and riverbanks",
+                          "Live view from the air for the team on the ground",
+                          "Location and photos of anything we spot",
+                          "Works alongside family, rangers and rescue teams"]},
             {"name": "Aerial Stills", "for": "Property and site photos",
              "includes": ["Licensed pilot", "Single-location flight", "Edited aerial photos", "Flight planning and safety checks"]},
             {"name": "Aerial Film", "for": "Marketing and event aerials", "featured": True,
@@ -189,6 +194,7 @@ SERVICES = [
         ],
         "gallery": ["p70", "p87", "p91", "p76", "p69", "p61", "p82", "p78", "p79", "p67", "p60", "p62", "p90", "p86", "p75"],
         "faqs": [
+            ("Someone is lost right now. What should I do?", "Call the emergency services first on 999 or 112, and alert the park or forest rangers. Then call or WhatsApp us instead of using the form. Tell us where they were last seen, when, and what they were wearing."),
             ("Are your drone pilots licensed?", "Yes. Our pilots are licensed and we fly in line with Kenya Civil Aviation Authority (KCAA) rules. Some locations need extra permission, which we arrange with you."),
             ("Can you fly anywhere?", "Not everywhere. Airports, some government sites and national parks are restricted or need special permits. Tell us the location and we'll check before quoting."),
             ("What if the weather is bad?", "Safety comes first. If wind or rain makes flying unsafe, we reschedule the aerial part at no extra cost."),
