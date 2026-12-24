@@ -71,7 +71,7 @@
 <section class="pb-20 sm:pb-28" aria-labelledby="films-title">
     <div class="container-x">
         <div class="flex flex-wrap items-end justify-between gap-4">
-            <h2 id="films-title" class="h-section" data-reveal>Films</h2>
+            <h2 id="films-title" class="h-section" data-reveal>{{ "Livestreams" if service.key == "livestream" else "Films" }}</h2>
             <a href="{{ content.YOUTUBE_CHANNEL }}" target="_blank" rel="noopener" class="link-arrow" data-reveal>YouTube &rarr;</a>
         </div>
         <div class="mt-10">{{ ui.film_carousel(content.films(*groups), "films", service.short ~ " films") }}</div>

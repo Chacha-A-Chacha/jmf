@@ -604,6 +604,9 @@ FILMS = [
     ("Lemz_HF4Re4", "Merishaw Soccer Academy tournament", "4:20", "video", ["school"]),
     ("jWh1SLPyUs0", "Garden Brook School 2021", "22:59", "video", ["school"]),
     ("iKrPoiP4aOM", "Mahanaim University construction", "0:31", "video", ["school"]),
+    ("fYXNgvsI098", "Africa Tech Challenge awards", "2:55:24", "livestream", ["livestream"]),
+    ("PiUnPO8dGTE", "Joseph Nduati Kamachu memorial", "10:32:55", "livestream", ["livestream"]),
+    ("KAAvFomC4Qc", "Jane Wanjiku Kamau memorial", "9:05:01", "livestream", ["livestream"]),
 ]
 
 
@@ -616,4 +619,5 @@ def films(*groups):
 SERVICE_FILMS = {
     "videography": ("corporate", "wedding", "school", "documentary"),
     "drone": ("drone",),
+    "livestream": ("livestream",),
 }
