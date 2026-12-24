@@ -112,9 +112,10 @@ def create_app(config_name="default"):
     with open(manifest_path, encoding="utf-8") as fh:
         image_manifest = json.load(fh)
 
-    # Changes whenever the CSS is rebuilt, so browsers fetch the new file.
-    css_path = os.path.join(app.static_folder, "src", "css", "output.css")
-    asset_version = str(int(os.path.getmtime(css_path))) if os.path.exists(css_path) else "1"
+    # Changes whenever the CSS or JS changes, so browsers fetch the new files.
+    assets = [os.path.join(app.static_folder, "src", "css", "output.css"),
+              os.path.join(app.static_folder, "js", "site.js")]
+    asset_version = str(max([int(os.path.getmtime(f)) for f in assets if os.path.exists(f)], default=1))
     if app.config.get("SEND_FILE_MAX_AGE_DEFAULT") is None:
         app.config["SEND_FILE_MAX_AGE_DEFAULT"] = 60 * 60 * 24 * 7
 
