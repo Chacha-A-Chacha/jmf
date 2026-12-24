@@ -216,7 +216,7 @@ SERVICES = [
             ("Tourism & hospitality", "Hotels, lodges and landscapes filmed for marketing."),
         ],
         "packages": [
-            {"name": "Search & Rescue", "for": "When someone is lost, such as on a hike",
+            {"name": "Search & Rescue", "for": "When someone is lost, such as on a hike", "badge": "New",
              "includes": ["Licensed drone pilot", "Aerial search of trails, forests, valleys and riverbanks",
                           "Live view from the air for the team on the ground",
                           "Location and photos of anything we spot",
