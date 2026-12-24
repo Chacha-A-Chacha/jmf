@@ -88,11 +88,27 @@
       var w = item ? item.getBoundingClientRect().width + 16 : track.clientWidth;
       var atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 8;
       if (dir > 0 && atEnd) track.scrollTo({ left: 0, behavior: "smooth" });
+      else if (dir < 0 && track.scrollLeft <= 8) track.scrollTo({ left: track.scrollWidth, behavior: "smooth" });
       else track.scrollBy({ left: dir * w, behavior: "smooth" });
     };
-    var prev = $("[data-prev]", wrap), next = $("[data-next]", wrap);
-    if (prev) prev.addEventListener("click", function () { step(-1); });
-    if (next) next.addEventListener("click", function () { step(1); });
+    $$("[data-prev]", wrap).forEach(function (b) { b.addEventListener("click", function () { step(-1); }); });
+    $$("[data-next]", wrap).forEach(function (b) { b.addEventListener("click", function () { step(1); }); });
+    // Testimonials: cards partly out of view are faded and slightly blurred
+    if (track.hasAttribute("data-fade")) {
+      var fade = function () {
+        var view = track.clientWidth;
+        Array.prototype.forEach.call(track.children, function (card) {
+          var x = card.offsetLeft - track.offsetLeft - track.scrollLeft, w = card.offsetWidth;
+          var seen = Math.max(0, Math.min(1, (Math.min(x + w, view) - Math.max(x, 0)) / w));
+          card.style.opacity = 0.5 + 0.5 * seen;
+          card.style.filter = seen > 0.98 ? "none" : "blur(" + (2 - 2 * seen) + "px)";
+          card.style.transform = "scale(" + (0.95 + 0.05 * seen) + ")";
+        });
+      };
+      track.addEventListener("scroll", fade, { passive: true });
+      window.addEventListener("resize", fade);
+      fade();
+    }
     var delay = parseInt(wrap.getAttribute("data-autoplay"), 10);
     if (delay && !reduceMotion) {
       var timer = null, paused = false;

@@ -60,7 +60,8 @@ TESTIMONIALS = [
                 "essence of our events in both photos and videos is remarkable\u2014they not only document the "
                 "moments but also tell our story in a way that truly resonates with our audience. JMF\u2019s "
                 "dedication to delivering top-quality content, on time, and with a keen understanding of our "
-                "brand, has been invaluable to us.",
+                "brand, has been invaluable to us. Every event they cover is enhanced by their expertise "
+                "and passion for excellence.",
     },
     {
         "name": "Dr. Jotham Gichuhi",
@@ -70,11 +71,13 @@ TESTIMONIALS = [
         "case_study": "aj-global",
         "text": "I had a great time working with JMF Media on my events, and I'm really happy with what they "
                 "did! Their staff was prompt, courteous, and really dedicated to capturing the spirit of the "
-                "event from the start. Everyone was put at ease by the photographers' warmth and friendliness. "
+                "event from the start. Everyone was put at ease by the photographers' warmth and friendliness, "
+                "which is no minor accomplishment! "
                 "My PhD graduation ceremony and my YouTube video shootings for my company, \u201cTone-40 Talks "
                 "with Dr. Jotham,\u201d have been specifically covered. In addition to taking gorgeous, excellent "
                 "pictures and videos, they were able to catch events that I was completely unaware were "
-                "occurring at the time.",
+                "occurring at the time. Their imaginative idea and meticulous attention to detail "
+                "surpassed my expectations.",
     },
 ]
 

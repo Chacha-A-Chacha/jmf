@@ -60,34 +60,46 @@
 {%- endmacro %}
 
 {# Short client quotes + Google reviews. #}
-{% macro reviews_section(title="Why Choose To Work With Us") -%}
-<section class="container-x py-20 sm:py-28" aria-labelledby="reviews-title">
-  <div class="flex flex-wrap items-end justify-between gap-6">
-    <h2 id="reviews-title" class="h-section" data-reveal>{{ title }}</h2>
-    {% if content.GOOGLE_REVIEWS_URL %}
-    <a href="{{ content.GOOGLE_REVIEWS_URL }}" class="link-arrow" target="_blank" rel="noopener">
-      {% if content.GOOGLE_RATING %}{{ stars(5) }} {{ content.GOOGLE_RATING }} on Google{% else %}Google reviews{% endif %} &rarr;</a>
-    {% endif %}
+{% macro review_buttons(class) -%}
+<div class="{{ class }}">
+  <button type="button" data-prev class="rounded-full border border-[#293886] p-3 text-[#293886] transition hover:bg-[#293886] hover:text-white" aria-label="Previous testimonial"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.75 19.5L8.25 12l7.5-7.5"/></svg></button>
+  <button type="button" data-next class="rounded-full border border-[#293886] p-3 text-[#293886] transition hover:bg-[#293886] hover:text-white" aria-label="Next testimonial"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+{%- endmacro %}
+
+{% macro review_card(rating, text, name, role, photo=None) -%}
+<blockquote class="flex flex-col justify-between rounded-2xl bg-white/40 p-6 sm:p-8 lg:p-12">
+  <div>
+    {{ stars(rating, "h-5 w-5") }}
+    <p class="mt-4 text-lg/7 font-semibold text-gray-900 sm:text-xl/8">{{ text }}</p>
   </div>
-  <div class="mt-10" data-carousel data-autoplay="7000">
-    <div class="carousel">
-      {% for r in content.GOOGLE_REVIEWS %}
-      <figure class="card flex flex-col justify-between p-8">
-        <div>{{ stars(r.rating) }}<blockquote class="mt-5 text-lg leading-relaxed text-ink">&ldquo;{{ r.text|truncate(180) }}&rdquo;</blockquote></div>
-        <figcaption class="mt-6 text-sm"><span class="block font-semibold text-ink">{{ r.name }}</span><span class="text-slate-500">Google review</span></figcaption>
-      </figure>
-      {% endfor %}
-      {% for t in content.TESTIMONIALS %}
-      <figure class="card flex flex-col justify-between p-8">
-        <div>{{ stars(5) }}<blockquote class="mt-5 text-lg leading-relaxed text-ink">&ldquo;{{ t.excerpt }}&rdquo;</blockquote></div>
-        <figcaption class="mt-6 flex items-center gap-3 text-sm">
-          <img src="{{ url_for('static', filename=t.photo) }}" alt="{{ t.name }}" width="48" height="48" loading="lazy" class="h-12 w-12 rounded-full object-cover">
-          <span><a href="{{ url_for('main.case_study', slug=t.case_study) }}" class="block font-semibold text-ink hover:text-accent">{{ t.name }}</a><span class="text-slate-500">{{ t.role }}</span></span>
-        </figcaption>
-      </figure>
-      {% endfor %}
+  <footer class="mt-4 flex items-center gap-x-6 sm:mt-6">
+    {% if photo %}<img src="{{ url_for('static', filename=photo) }}" alt="" width="56" height="56" loading="lazy" class="h-14 w-14 rounded-full bg-gray-50 object-cover">{% endif %}
+    <div class="text-base"><div class="font-semibold text-gray-900">{{ name }}</div><div class="mt-1 text-gray-600">{{ role }}</div></div>
+  </footer>
+</blockquote>
+{%- endmacro %}
+
+{% macro reviews_section(title="Don't just take our word for it...") -%}
+<section class="overflow-hidden bg-slate-300 py-24 lg:py-32" aria-labelledby="reviews-title">
+  <div class="container-x" data-carousel>
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-3 lg:items-center lg:gap-16">
+      <div class="max-w-xl">
+        <h2 id="reviews-title" class="text-4xl font-semibold tracking-tight text-gray-900 sm:text-5xl">{{ title }}</h2>
+        <p class="mt-6 text-xl text-gray-600">Our clients are the heart of everything we do. From intimate celebrations to corporate events, their success stories drive our passion for capturing life's most important moments.</p>
+        {% if content.GOOGLE_REVIEWS_URL %}
+        <a href="{{ content.GOOGLE_REVIEWS_URL }}" class="link-arrow mt-6" target="_blank" rel="noopener">Google reviews &rarr;</a>
+        {% endif %}
+        {{ review_buttons("mt-8 hidden gap-4 lg:flex") }}
+      </div>
+      <div class="-mx-6 min-w-0 lg:col-span-2 lg:mx-0">
+        <div class="carousel carousel-quotes" data-fade>
+          {% for r in content.GOOGLE_REVIEWS %}{{ review_card(r.rating, r.text, r.name, "Google review") }}{% endfor %}
+          {% for t in content.TESTIMONIALS %}{{ review_card(5, t.text, t.name, t.role, t.photo) }}{% endfor %}
+        </div>
+      </div>
     </div>
-    {{ nav_buttons("review") }}
+    {{ review_buttons("mt-8 flex justify-center gap-4 lg:hidden") }}
   </div>
 </section>
 {%- endmacro %}

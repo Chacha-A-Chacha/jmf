@@ -74,6 +74,13 @@ main, footer { overflow-x: clip; }
 @media (min-width: 640px) { .carousel { grid-auto-columns: 46%; } }
 @media (min-width: 1024px) { .carousel { grid-auto-columns: 31.5%; } .carousel.carousel-wide { grid-auto-columns: 64%; } }
 .carousel.carousel-wide { grid-auto-columns: 88%; }
+/* Testimonials: one card in focus, the next one peeking in, softly faded by site.js */
+.carousel.carousel-quotes { grid-auto-columns: 80%; padding-inline: 10%; }
+.carousel-quotes > * { scroll-snap-align: center; }
+@media (min-width: 1024px) {
+  .carousel.carousel-quotes { grid-auto-columns: 65%; gap: 2rem; padding-inline: 0; }
+  .carousel-quotes > * { scroll-snap-align: start; }
+}
 
 /* ---- Lightbox ---- */
 .lightbox { position: fixed; inset: 0; z-index: 9998; background: rgba(5,7,14,.96); display: flex; align-items: center; justify-content: center; }
