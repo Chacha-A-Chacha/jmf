@@ -68,7 +68,8 @@
 {%- endmacro %}
 
 {% macro review_card(rating, text, name, role, photo=None) -%}
-<blockquote class="flex flex-col justify-between rounded-2xl bg-white/40 p-6 sm:p-8 lg:p-12">
+<div>
+<blockquote class="flex h-full flex-col justify-between rounded-2xl bg-white/40 p-6 sm:p-8 lg:p-12">
   <div>
     {{ stars(rating, "h-5 w-5") }}
     <p class="mt-4 text-lg/7 font-semibold text-gray-900 sm:text-xl/8">{{ text }}</p>
@@ -78,6 +79,7 @@
     <div class="text-base"><div class="font-semibold text-gray-900">{{ name }}</div><div class="mt-1 text-gray-600">{{ role }}</div></div>
   </footer>
 </blockquote>
+</div>
 {%- endmacro %}
 
 {% macro reviews_section(title="Don't just take our word for it...") -%}

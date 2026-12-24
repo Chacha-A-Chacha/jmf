@@ -92,6 +92,9 @@
     </div>
 </section>
 
+{# ---------- Testimonials ---------- #}
+{{ ui.reviews_section() }}
+
 {# ---------- Drone: zooms as you scroll ---------- #}
 <section class="on-image relative isolate flex min-h-[90vh] items-end overflow-hidden">
     <div class="absolute inset-0 -z-10 overflow-hidden">
@@ -103,9 +106,6 @@
         <a href="{{ url_for('main.service_detail', slug='drone-videography-nairobi') }}" class="mt-4 inline-block text-white/85 underline-offset-4 hover:underline" data-reveal style="--d:.1s">Drone services &rarr;</a>
     </div>
 </section>
-
-{# ---------- Testimonials ---------- #}
-{{ ui.reviews_section() }}
 
 {# ---------- Films (YouTube) ---------- #}
 {% set home_films = content.films("home") %}
