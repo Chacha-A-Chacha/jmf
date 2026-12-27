@@ -20,6 +20,10 @@ Designed, developed and maintained by **[Chacha Technologies](https://chacha.ke)
 
 Photos, videos, logos and brand assets belong to JMF Media and are not covered by the code licence.
 
+## Media
+
+Media files are not included in this repository. Place them in `app/static/img/` (including `favicon_io/`, `logo/`, `clients/` and `images/`) and `app/static/videos/` at the paths the templates reference.
+
 ## Licence
 
 Code is released under the [MIT License](LICENSE). Keep the copyright notice and the file headers in any copy or substantial portion of the code.
