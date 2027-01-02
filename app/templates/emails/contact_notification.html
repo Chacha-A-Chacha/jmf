@@ -159,7 +159,8 @@
 <body>
     <div class="container">
         <div class="header">
-            <h1>🔔 New Contact Form Submission</h1></h1>
+            <img src="{{ config.SITE_URL }}/static/img/logo/jmf-media-white.png" alt="JMF MEDIA" width="160" height="83" style="display:inline-block;border:0;color:#ffffff;font-size:24px;font-weight:600;">
+            <h1>🔔 New Contact Form Submission</h1>
             <span class="badge">ACTION REQUIRED</span>
         </div>
 
@@ -189,12 +190,18 @@
                     <span class="service-badge">
                         {% if contact.service_type == 'photography' %}
                             📸 Photography Services
+                        {% elif contact.service_type == 'personal' %}
+                            🎉 Personal Event Videography
                         {% elif contact.service_type == 'videography' %}
                             🎥 Videography Services
                         {% elif contact.service_type == 'drone' %}
                             🚁 Aerial/Drone Services
+                        {% elif contact.service_type == 'product' %}
+                            📦 Product Photography
                         {% elif contact.service_type == 'design' %}
-                            🎨 Graphic Design Services
+                            🎨 Graphic Design & Branding
+                        {% elif contact.service_type == 'livestream' %}
+                            📡 Livestreaming
                         {% elif contact.service_type == 'other' %}
                             ⭐ Other Services
                         {% else %}

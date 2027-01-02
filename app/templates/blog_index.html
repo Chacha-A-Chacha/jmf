@@ -1,0 +1,19 @@
+{#
+  SPDX-FileCopyrightText: 2025-2026 Chacha Chacha, Chacha Technologies <https://chacha.ke>
+  SPDX-License-Identifier: MIT
+  Designed and developed by Chacha Technologies - https://chacha.ke
+-#}
+{% extends "base.html" %}
+{% import "_macros.html" as ui with context %}
+{% block title %}Blog | Photography, Video, Drone & Livestream Planning Tips for Kenya | JMF Media{% endblock %}
+{% block description %}Practical guides from the JMF Media crew on hiring photographers, drone filming rules in Kenya and livestreaming events.{% endblock %}
+{% block og_image %}p87{% endblock %}
+{% block content %}
+{{ ui.page_hero("Blog", "Tips from our crew", "", "p87", content.IMAGE_ALT["p87"], small=True) }}
+<section class="container-x py-16 sm:py-24">
+    <div class="grid gap-10 md:grid-cols-3">
+        {% for p in content.BLOG_POSTS %}{% include "blog/_card.html" %}{% endfor %}
+    </div>
+</section>
+{{ ui.cta() }}
+{% endblock %}

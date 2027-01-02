@@ -1,0 +1,11 @@
+{#
+  SPDX-FileCopyrightText: 2025-2026 Chacha Chacha, Chacha Technologies <https://chacha.ke>
+  SPDX-License-Identifier: MIT
+  Designed and developed by Chacha Technologies - https://chacha.ke
+-#}
+{% import "_macros.html" as ui with context %}
+<a href="{{ url_for('main.blog_post', slug=p.slug) }}" class="group block" data-reveal style="--d:{{ (content.BLOG_POSTS.index(p) % 3) * 0.1 }}s">
+    <div class="overflow-hidden rounded-2xl">{{ ui.img(p.hero, content.IMAGE_ALT.get(p.hero, p.title), sizes="(min-width:768px) 33vw, 100vw", class="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105") }}</div>
+    <p class="mt-4 text-xs uppercase tracking-widest text-slate-400">{{ p.read_minutes }} min read</p>
+    <h3 class="mt-2 text-xl font-semibold leading-snug group-hover:text-accent">{{ p.title }}</h3>
+</a>
