@@ -1,4 +1,56 @@
 {
+ "apartments-aerial": {
+  "w": 3992,
+  "h": 2242,
+  "widths": [
+   480,
+   960,
+   1600,
+   2560,
+   3840
+  ],
+  "q": 86,
+  "source": "apartments-aerial.jpg"
+ },
+ "avenue-walk": {
+  "w": 6240,
+  "h": 4160,
+  "widths": [
+   480,
+   960,
+   1600,
+   2560,
+   3840
+  ],
+  "q": 86,
+  "source": "avenue-walk.jpg"
+ },
+ "cath-lab": {
+  "w": 5889,
+  "h": 3926,
+  "widths": [
+   480,
+   960,
+   1600,
+   2560,
+   3840
+  ],
+  "q": 86,
+  "source": "cath-lab.jpg"
+ },
+ "cath-lab-team": {
+  "w": 6240,
+  "h": 4160,
+  "widths": [
+   480,
+   960,
+   1600,
+   2560,
+   3840
+  ],
+  "q": 86,
+  "source": "cath-lab-team.jpg"
+ },
  "ceo1": {
   "w": 1280,
   "h": 853,
@@ -53,6 +105,71 @@
   "q": 86,
   "source": "ceo_portrait_01.jpeg"
  },
+ "clinical-training": {
+  "w": 6209,
+  "h": 3493,
+  "widths": [
+   480,
+   960,
+   1600,
+   2560,
+   3840
+  ],
+  "q": 86,
+  "source": "clinical-training.jpg"
+ },
+ "conference-energiser": {
+  "w": 4970,
+  "h": 3313,
+  "widths": [
+   480,
+   960,
+   1600,
+   2560,
+   3840
+  ],
+  "q": 86,
+  "source": "conference-energiser.jpg"
+ },
+ "crew-camera": {
+  "w": 3240,
+  "h": 2160,
+  "widths": [
+   480,
+   960,
+   1600,
+   2560,
+   3240
+  ],
+  "q": 86,
+  "source": "crew-camera.jpg"
+ },
+ "crew-field": {
+  "w": 3600,
+  "h": 2400,
+  "widths": [
+   480,
+   960,
+   1600,
+   2560,
+   3600
+  ],
+  "q": 86,
+  "source": "crew-field.jpg"
+ },
+ "crew-tent": {
+  "w": 3869,
+  "h": 2579,
+  "widths": [
+   480,
+   960,
+   1600,
+   2560,
+   3840
+  ],
+  "q": 86,
+  "source": "crew-tent.jpg"
+ },
  "design1": {
   "w": 3840,
   "h": 2560,
@@ -65,6 +182,278 @@
   ],
   "q": 86,
   "source": "design1.jpg"
+ },
+ "event-headset": {
+  "w": 3600,
+  "h": 2400,
+  "widths": [
+   480,
+   960,
+   1600,
+   2560,
+   3600
+  ],
+  "q": 86,
+  "source": "event-headset.jpg"
+ },
+ "exhibition-guests": {
+  "w": 6240,
+  "h": 4160,
+  "widths": [
+   480,
+   960,
+   1600,
+   2560,
+   3840
+  ],
+  "q": 86,
+  "source": "exhibition-guests.jpg"
+ },
+ "exhibition-speaker": {
+  "w": 5153,
+  "h": 3435,
+  "widths": [
+   480,
+   960,
+   1600,
+   2560,
+   3840
+  ],
+  "q": 86,
+  "source": "exhibition-speaker.jpg"
+ },
+ "glucose-test": {
+  "w": 3103,
+  "h": 1745,
+  "widths": [
+   480,
+   960,
+   1600,
+   2560,
+   3103
+  ],
+  "q": 86,
+  "source": "glucose-test.jpg"
+ },
+ "group-poolside": {
+  "w": 6960,
+  "h": 3915,
+  "widths": [
+   480,
+   960,
+   1600,
+   2560,
+   3840
+  ],
+  "q": 86,
+  "source": "group-poolside.jpg"
+ },
+ "hanging-planters": {
+  "w": 6240,
+  "h": 4160,
+  "widths": [
+   480,
+   960,
+   1600,
+   2560,
+   3840
+  ],
+  "q": 86,
+  "source": "hanging-planters.jpg"
+ },
+ "hla-store": {
+  "w": 6590,
+  "h": 4393,
+  "widths": [
+   480,
+   960,
+   1600,
+   2560,
+   3840
+  ],
+  "q": 86,
+  "source": "hla-store.jpg"
+ },
+ "jootrh-speaker": {
+  "w": 2188,
+  "h": 2773,
+  "widths": [
+   480,
+   960,
+   1600,
+   2188
+  ],
+  "q": 86,
+  "source": "jootrh-speaker.jpg"
+ },
+ "jootrh-training": {
+  "w": 5949,
+  "h": 3966,
+  "widths": [
+   480,
+   960,
+   1600,
+   2560,
+   3840
+  ],
+  "q": 86,
+  "source": "jootrh-training.jpg"
+ },
+ "marquees-aerial": {
+  "w": 3992,
+  "h": 2242,
+  "widths": [
+   480,
+   960,
+   1600,
+   2560,
+   3840
+  ],
+  "q": 86,
+  "source": "marquees-aerial.jpg"
+ },
+ "mental-health-report": {
+  "w": 4091,
+  "h": 2727,
+  "widths": [
+   480,
+   960,
+   1600,
+   2560,
+   3840
+  ],
+  "q": 86,
+  "source": "mental-health-report.jpg"
+ },
+ "mercure-table": {
+  "w": 6240,
+  "h": 4160,
+  "widths": [
+   480,
+   960,
+   1600,
+   2560,
+   3840
+  ],
+  "q": 86,
+  "source": "mercure-table.jpg"
+ },
+ "mwalimu-kisaju": {
+  "w": 5991,
+  "h": 3994,
+  "widths": [
+   480,
+   960,
+   1600,
+   2560,
+   3840
+  ],
+  "q": 86,
+  "source": "mwalimu-kisaju.jpg"
+ },
+ "nairobi-flag": {
+  "w": 6928,
+  "h": 4619,
+  "widths": [
+   480,
+   960,
+   1600,
+   2560,
+   3840
+  ],
+  "q": 86,
+  "source": "nairobi-flag.jpg"
+ },
+ "nairobi-lake": {
+  "w": 6960,
+  "h": 4640,
+  "widths": [
+   480,
+   960,
+   1600,
+   2560,
+   3840
+  ],
+  "q": 86,
+  "source": "nairobi-lake.jpg"
+ },
+ "nairobi-park": {
+  "w": 6960,
+  "h": 4640,
+  "widths": [
+   480,
+   960,
+   1600,
+   2560,
+   3840
+  ],
+  "q": 86,
+  "source": "nairobi-park.jpg"
+ },
+ "nairobi-skyline": {
+  "w": 6960,
+  "h": 4640,
+  "widths": [
+   480,
+   960,
+   1600,
+   2560,
+   3840
+  ],
+  "q": 86,
+  "source": "nairobi-skyline.jpg"
+ },
+ "northlands-aerial": {
+  "w": 3992,
+  "h": 2242,
+  "widths": [
+   480,
+   960,
+   1600,
+   2560,
+   3840
+  ],
+  "q": 86,
+  "source": "northlands-aerial.jpg"
+ },
+ "nps-officers": {
+  "w": 3493,
+  "h": 2329,
+  "widths": [
+   480,
+   960,
+   1600,
+   2560,
+   3493
+  ],
+  "q": 86,
+  "source": "nps-officers.jpg"
+ },
+ "nps-salute": {
+  "w": 6240,
+  "h": 4160,
+  "widths": [
+   480,
+   960,
+   1600,
+   2560,
+   3840
+  ],
+  "q": 86,
+  "source": "nps-salute.jpg"
+ },
+ "office-visit": {
+  "w": 5798,
+  "h": 3865,
+  "widths": [
+   480,
+   960,
+   1600,
+   2560,
+   3840
+  ],
+  "q": 86,
+  "source": "office-visit.jpg"
  },
  "p1": {
   "w": 1280,
@@ -1081,6 +1470,31 @@
   "q": 86,
   "source": "p93.webp"
  },
+ "portrait-garden": {
+  "w": 2400,
+  "h": 3600,
+  "widths": [
+   480,
+   960,
+   1600,
+   2400
+  ],
+  "q": 86,
+  "source": "portrait-garden.jpg"
+ },
+ "portrait-glasses": {
+  "w": 3600,
+  "h": 3600,
+  "widths": [
+   480,
+   960,
+   1600,
+   2560,
+   3600
+  ],
+  "q": 86,
+  "source": "portrait-glasses.jpg"
+ },
  "q1": {
   "w": 1280,
   "h": 853,
@@ -1190,5 +1604,147 @@
   ],
   "q": 86,
   "source": "photo_9_2025-02-01_20-27-45.jpg"
+ },
+ "sha-official": {
+  "w": 4913,
+  "h": 3275,
+  "widths": [
+   480,
+   960,
+   1600,
+   2560,
+   3840
+  ],
+  "q": 86,
+  "source": "sha-official.jpg"
+ },
+ "turkish-golf-course": {
+  "w": 6240,
+  "h": 4160,
+  "widths": [
+   480,
+   960,
+   1600,
+   2560,
+   3840
+  ],
+  "q": 86,
+  "source": "turkish-golf-course.jpg"
+ },
+ "turkish-golf-portrait": {
+  "w": 4160,
+  "h": 6240,
+  "widths": [
+   480,
+   960,
+   1600,
+   2560,
+   3840
+  ],
+  "q": 86,
+  "source": "turkish-golf-portrait.jpg"
+ },
+ "turkish-golf-table": {
+  "w": 5623,
+  "h": 3749,
+  "widths": [
+   480,
+   960,
+   1600,
+   2560,
+   3840
+  ],
+  "q": 86,
+  "source": "turkish-golf-table.jpg"
+ },
+ "turkish-golf-team": {
+  "w": 5660,
+  "h": 3773,
+  "widths": [
+   480,
+   960,
+   1600,
+   2560,
+   3840
+  ],
+  "q": 86,
+  "source": "turkish-golf-team.jpg"
+ },
+ "wedding-family": {
+  "w": 3600,
+  "h": 2400,
+  "widths": [
+   480,
+   960,
+   1600,
+   2560,
+   3600
+  ],
+  "q": 86,
+  "source": "wedding-family.jpg"
+ },
+ "wedding-lawn": {
+  "w": 6921,
+  "h": 4614,
+  "widths": [
+   480,
+   960,
+   1600,
+   2560,
+   3840
+  ],
+  "q": 86,
+  "source": "wedding-lawn.jpg"
+ },
+ "wedding-morning": {
+  "w": 6240,
+  "h": 4160,
+  "widths": [
+   480,
+   960,
+   1600,
+   2560,
+   3840
+  ],
+  "q": 86,
+  "source": "wedding-morning.jpg"
+ },
+ "wedding-reception": {
+  "w": 2400,
+  "h": 3600,
+  "widths": [
+   480,
+   960,
+   1600,
+   2400
+  ],
+  "q": 86,
+  "source": "wedding-reception.jpg"
+ },
+ "wedding-rocks": {
+  "w": 3600,
+  "h": 2400,
+  "widths": [
+   480,
+   960,
+   1600,
+   2560,
+   3600
+  ],
+  "q": 86,
+  "source": "wedding-rocks.jpg"
+ },
+ "wedding-veil": {
+  "w": 6240,
+  "h": 4160,
+  "widths": [
+   480,
+   960,
+   1600,
+   2560,
+   3840
+  ],
+  "q": 86,
+  "source": "wedding-veil.jpg"
  }
 }

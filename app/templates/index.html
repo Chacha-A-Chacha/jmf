@@ -132,19 +132,35 @@
         <a href="{{ url_for('main.case_study', slug=c.slug) }}" class="on-image group relative block overflow-hidden rounded-3xl" data-reveal style="--d:{{ loop.index0 * 0.1 }}s">
             {{ ui.img(c.hero, content.IMAGE_ALT.get(c.hero, c.client), sizes="(min-width:768px) 33vw, 100vw", class="aspect-[3/4] w-full object-cover transition duration-700 group-hover:scale-105") }}
             <div class="absolute inset-0 bg-gradient-to-t from-ink/75 via-transparent to-transparent"></div>
-            <h3 class="absolute inset-x-0 bottom-0 p-6 text-2xl font-semibold">{{ c.client }}</h3>
+            <h3 class="absolute inset-x-0 bottom-0 p-6 text-2xl font-semibold">{{ c.short or c.client }}</h3>
         </a>
         {% endfor %}
     </div>
     <div class="mt-5 grid grid-cols-2 gap-5 sm:grid-cols-4">
         {% for key, cat, alt in content.PORTFOLIO[:8] %}
         <a href="{{ ui.lightbox_href(key) }}" data-lightbox="home" data-caption="{{ alt }}" class="group block overflow-hidden rounded-2xl" data-reveal="zoom" style="--d:{{ (loop.index0 % 4) * 0.07 }}s">
-            {{ ui.img(key, alt, sizes="(min-width:640px) 25vw, 50vw", class="aspect-square w-full object-cover transition duration-700 group-hover:scale-110") }}
+            {{ ui.img(key, alt, sizes="(min-width:640px) 25vw, 50vw", class="aspect-[1/1] w-full object-cover transition duration-700 group-hover:scale-110") }}
         </a>
         {% endfor %}
     </div>
 </section>
 
+{# ---------- Hospitals & healthcare ---------- #}
+<section class="bg-slate-50 py-20 sm:py-28" aria-labelledby="health-title">
+    <div class="container-x">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+            <h2 id="health-title" class="h-section" data-reveal>Hospitals &amp; healthcare</h2>
+            <a href="{{ url_for('main.portfolio') }}#health" class="link-arrow" data-reveal>See all &rarr;</a>
+        </div>
+        <div class="mt-10 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4 lg:grid-rows-2">
+            {% for key in content.HEALTH_PHOTOS %}
+            <a href="{{ ui.lightbox_href(key) }}" data-lightbox="health" data-caption="{{ content.IMAGE_ALT[key] }}" class="group relative block overflow-hidden rounded-2xl {{ 'col-span-2 lg:row-span-2' if loop.first }}" data-reveal="zoom" style="--d:{{ loop.index0 * 0.07 }}s">
+                {{ ui.img(key, content.IMAGE_ALT[key], sizes="(min-width:1024px) 50vw, 100vw" if loop.first else "(min-width:1024px) 25vw, 50vw", class=("aspect-[4/3] lg:absolute lg:inset-0 lg:aspect-auto lg:h-full" if loop.first else "aspect-[1/1]") ~ " w-full object-cover transition duration-700 group-hover:scale-105") }}
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
 
 {{ ui.cta() }}
 {% endblock %}

@@ -74,6 +74,8 @@ def portfolio():
 
 @main_bp.route("/work/<slug>")
 def case_study(slug):
+    if slug in content.RETIRED_CASE_STUDIES:
+        return redirect(url_for("main.portfolio"), 301)
     study = content.CASE_STUDIES_BY_SLUG.get(slug) or abort(404)
     others = [c for c in content.CASE_STUDIES if c["slug"] != slug]
     return render_template("case_study.html", study=study, others=others)

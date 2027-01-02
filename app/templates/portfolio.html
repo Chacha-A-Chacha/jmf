@@ -15,7 +15,7 @@
 <section class="container-x py-16 sm:py-24" aria-labelledby="gallery-title">
     <h2 id="gallery-title" class="sr-only">Gallery</h2>
     <div class="flex flex-wrap gap-2" data-filter-group="#portfolio-grid" role="group" aria-label="Filter by type">
-        {% set used = content.PORTFOLIO|map(attribute=1)|list + content.FILMS|map(attribute=3)|list %}
+        {% set used = (content.PORTFOLIO|map(attribute=1)|join(' ') ~ ' ' ~ content.FILMS|map(attribute=3)|join(' ')).split() %}
         {% for value, label in content.PORTFOLIO_FILTERS if value == 'all' or value in used %}
         <button type="button" class="chip" data-filter="{{ value }}" aria-pressed="{{ 'true' if value == 'all' else 'false' }}">{{ label }}</button>
         {% endfor %}
@@ -49,7 +49,7 @@
                 {{ ui.img(c.hero, content.IMAGE_ALT.get(c.hero, c.client), sizes="(min-width:768px) 33vw, 100vw", class="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105") }}
                 <div class="absolute inset-0 bg-gradient-to-t from-ink/75 via-transparent to-transparent"></div>
                 <div class="absolute inset-x-0 bottom-0 p-6">
-                    <h3 class="text-xl font-semibold">{{ c.client }}</h3>
+                    <h3 class="text-xl font-semibold">{{ c.short or c.client }}</h3>
                     <p class="text-sm text-white/80">{{ c.services|join(' · ') }}</p>
                 </div>
             </a>

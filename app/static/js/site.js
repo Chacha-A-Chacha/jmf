@@ -132,7 +132,7 @@
     function apply(cat) {
       buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-filter") === cat)); });
       $$("[data-cat]", target).forEach(function (item) {
-        item.classList.toggle("is-hidden", cat !== "all" && item.getAttribute("data-cat") !== cat);
+        item.classList.toggle("is-hidden", cat !== "all" && item.getAttribute("data-cat").split(" ").indexOf(cat) < 0);
       });
       if (history.replaceState) history.replaceState(null, "", cat === "all" ? location.pathname : "#" + cat);
     }

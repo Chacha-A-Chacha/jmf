@@ -155,7 +155,7 @@
                 <h2 class="text-sm font-semibold uppercase tracking-widest !text-white">Explore</h2>
                 <ul class="mt-5 space-y-3 text-sm">
                     <li><a href="{{ url_for('main.portfolio') }}" class="text-white/70 hover:text-accent">Portfolio</a></li>
-                    {% for c in content.CASE_STUDIES %}<li><a href="{{ url_for('main.case_study', slug=c.slug) }}" class="text-white/70 hover:text-accent">Case study: {{ c.client }}</a></li>{% endfor %}
+                    {% for c in content.CASE_STUDIES %}<li><a href="{{ url_for('main.case_study', slug=c.slug) }}" class="text-white/70 hover:text-accent">Case study: {{ c.short or c.client }}</a></li>{% endfor %}
                     <li><a href="{{ url_for('main.about') }}" class="text-white/70 hover:text-accent">About us</a></li>
                     <li><a href="{{ url_for('main.blog') }}" class="text-white/70 hover:text-accent">Blog</a></li>
                 </ul>

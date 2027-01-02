@@ -40,7 +40,6 @@ TESTIMONIALS = [
         "excerpt": "Working with Jonte of Joy Made Familiar (JMF) Media as our photographer and social media manager has been an absolute game-changer.",
         "role": "Director, Garden Brook School",
         "photo": "img/clients/ann.webp",
-        "case_study": "garden-brook-school",
         "text": "Working with Jonte of Joy Made Familiar (JMF) Media as our photographer and social media "
                 "manager has been an absolute game-changer. Their excellence and creativity behind the lens "
                 "has captured our brand perfectly. Their strategic social media skills continue to drive "
@@ -53,7 +52,6 @@ TESTIMONIALS = [
         "excerpt": "JMF brings a level of professionalism, creativity, and attention to detail that consistently exceeds our expectations.",
         "role": "CEO, Global Two Five Four",
         "photo": "img/clients/isaac.webp",
-        "case_study": "global-two-five-four",
         "text": "I am thrilled to recommend JMF Media for their exceptional service in covering our corporate "
                 "events. From start to finish, JMF brings a level of professionalism, creativity, and attention "
                 "to detail that consistently exceeds our expectations. Their team\u2019s ability to capture the "
@@ -68,7 +66,6 @@ TESTIMONIALS = [
         "excerpt": "They were able to catch events that I was completely unaware were occurring at the time.",
         "role": "CEO, AJ Global",
         "photo": "img/clients/jotham.webp",
-        "case_study": "aj-global",
         "text": "I had a great time working with JMF Media on my events, and I'm really happy with what they "
                 "did! Their staff was prompt, courteous, and really dedicated to capturing the spirit of the "
                 "event from the start. Everyone was put at ease by the photographers' warmth and friendliness, "
@@ -331,67 +328,61 @@ SERVICES_BY_SLUG = {s["slug"]: s for s in PAGE_SERVICES}
 SERVICE_CHOICES = [(s["key"], s["short"]) for s in SERVICES] + [("other", "Something else")]
 
 # --------------------------------------------------------------------------
-# Case studies (/work/<slug>)
-# Facts come from the clients' own testimonials. Add dates, numbers and
-# deliverables where marked, and confirm the photos belong to each client.
+# Case studies (/work/<slug>), shown as "Selected work" on the homepage.
+# "summary" says only what the photos and films show. Optional extras:
+# "film" (a FILMS id), "hero_pos" (which part of the top photo to keep in view), "testimonial" (an index into TESTIMONIALS).
 # --------------------------------------------------------------------------
 
 CASE_STUDIES = [
     {
-        "slug": "garden-brook-school",
-        "film": "jWh1SLPyUs0",
-        "client": "Garden Brook School",
-        "logo": "img/clients/gardenbrook.svg",
-        "title": "Garden Brook School | School Photography & Social Media Case Study | JMF Media",
-        "description": "How JMF Media became Garden Brook School's photographer and social media team, "
-                       "capturing school life and growing engagement with families.",
-        "headline": "Showing families what life at Garden Brook really looks like",
-        "services": ["Photography", "Social media management"],
+        "slug": "avenue-healthcare",
+        "film": "aHmLWSBxG4Y",
+        "client": "Avenue Healthcare",
+        "title": "Avenue Healthcare | Hospital Event Photography & Drone Film | JMF Media",
+        "description": "JMF Media's work with Avenue Healthcare in Nairobi: photos from the First Step "
+                       "walk for diabetes and an aerial film at Parklands.",
+        "headline": "Every step, for diabetes",
+        "services": ["Event photography", "Drone film"],
+        "service_slugs": ["event-photography-nairobi", "drone-videography-nairobi"],
+        "hero": "avenue-walk",
+        "hero_pos": "50% 12%",
+        "summary": "Photos from the First Step walk for diabetes, and a film from above at Parklands.",
+        "gallery": [],
+    },
+    {
+        "slug": "national-police-service",
+        "client": "National Police Service",
+        "title": "National Police Service | Official Event Photography in Kenya | JMF Media",
+        "description": "JMF Media's event photography for the National Police Service in Kenya: "
+                       "the salute, the podium and the moments in between.",
+        "headline": "The salute, and the smiles",
+        "services": ["Event photography"],
         "service_slugs": ["event-photography-nairobi"],
-        "hero": "p52",
-        "challenge": "Families choose a school on trust, so Garden Brook needed real, regular pictures of school life.",
-        "approach": "We became the school's photographer and social media manager, covering classrooms, labs, sports and events.",
-        "result": "In the director's words, the work has been \u201can absolute game-changer\u201d, capturing "
-                  "the school's brand and driving engagement with new customers on a daily basis.",
-        "gallery": ["p52", "p53", "p5", "p82"],
-        "testimonial": 0,
+        "hero": "nps-salute",
+        "summary": "An official ceremony, from the salute at the podium to the moments in between.",
+        "gallery": ["nps-salute", "nps-officers", "sha-official"],
     },
     {
-        "slug": "global-two-five-four",
-        "client": "Global Two Five Four",
-        "logo": None,
-        "title": "Global Two Five Four | Corporate Event Photography & Video Case Study | JMF Media",
-        "description": "JMF Media's ongoing photo and video coverage of corporate events for Global Two Five Four.",
-        "headline": "Corporate events, told as stories",
-        "services": ["Event photography", "Event videography"],
-        "service_slugs": ["event-photography-nairobi", "corporate-video-production-nairobi"],
-        "hero": "p37",
-        "challenge": "Global Two Five Four's corporate events needed coverage that tells their story, not just who attended.",
-        "approach": "Photo and video at every event, planned around the brand and delivered on time.",
-        "result": "The CEO describes coverage that \u201cconsistently exceeds our expectations\u201d and tells "
-                  "their story in a way that resonates with their audience.",
-        "gallery": ["p37", "p51", "p50", "p49"],
-        "testimonial": 1,
-    },
-    {
-        "slug": "aj-global",
-        "client": "AJ Global",
-        "logo": "img/clients/a_j_global_consult_logo.jpg",
-        "title": "AJ Global | Graduation Photography & YouTube Series Production | JMF Media",
-        "description": "JMF Media covered Dr. Jotham Gichuhi's PhD graduation and produces the YouTube series "
-                       "Tone-40 Talks with Dr. Jotham for AJ Global.",
-        "headline": "A PhD graduation and a YouTube series, Tone-40 Talks",
-        "services": ["Event photography", "Video production"],
-        "service_slugs": ["event-photography-nairobi", "corporate-video-production-nairobi"],
-        "hero": "q4",
-        "challenge": "A once-in-a-lifetime PhD graduation, and a YouTube series that needed a production partner.",
-        "approach": "We covered the graduation in photo and video, then set up recurring shoots for \u201cTone-40 Talks with Dr. Jotham\u201d.",
-        "result": "\u201cThey were able to catch events that I was completely unaware were occurring at the "
-                  "time.\u201d The partnership continues on the YouTube series.",
-        "gallery": ["q4", "p12", "p18", "p32"],
-        "testimonial": 2,
+        "slug": "jootrh",
+        "client": "Jaramogi Oginga Odinga Teaching & Referral Hospital",
+        "short": "JOOTRH",
+        "title": "JOOTRH | Hospital Training Photography | JMF Media",
+        "description": "JMF Media photographed staff training at Jaramogi Oginga Odinga Teaching & "
+                       "Referral Hospital (JOOTRH): the speakers and the room.",
+        "headline": "Inside a teaching hospital's training room",
+        "services": ["Event photography"],
+        "service_slugs": ["event-photography-nairobi"],
+        "hero": "jootrh-training",
+        "summary": "Training sessions at JOOTRH: the speakers, the room and the questions.",
+        "gallery": ["jootrh-training", "jootrh-speaker"],
     },
 ]
+
+# Earlier case studies; their old addresses now lead to the Work page.
+RETIRED_CASE_STUDIES = {"garden-brook-school", "global-two-five-four", "aj-global"}
+
+# Homepage "Hospitals & healthcare" photos; the first one is shown large.
+HEALTH_PHOTOS = ["cath-lab", "avenue-walk", "clinical-training", "glucose-test", "jootrh-speaker"]
 
 CASE_STUDIES_BY_SLUG = {c["slug"]: c for c in CASE_STUDIES}
 
@@ -439,7 +430,8 @@ BLOG_BY_SLUG = {p["slug"]: p for p in BLOG_POSTS}
 
 # --------------------------------------------------------------------------
 # Portfolio: (image key, category, description). Categories: photo, video,
-# drone, livestream, design. Descriptions double as image alt text.
+# drone, livestream, health, product, design; separate two with a space
+# ("photo health") to list a photo under both. Descriptions double as image alt text.
 # --------------------------------------------------------------------------
 
 PORTFOLIO_FILTERS = [
@@ -448,6 +440,7 @@ PORTFOLIO_FILTERS = [
     ("video", "Video"),
     ("drone", "Drone"),
     ("livestream", "Livestream"),
+    ("health", "Hospitals"),
     ("product", "Product"),
     ("design", "Design"),
 ]
@@ -461,6 +454,47 @@ PORTFOLIO = [
     ("p77", "photo", "Bride and groom in matching royal blue outfits walking in a garden"),
     ("p76", "drone", "Top-down aerial of a bride and groom walking on kitenge mats through their wedding guests"),
     ("p58", "photo", "First Lady H.E. Mrs. Rachel Ruto, EGH, and Rev. Ock Soo Park arriving on the red carpet at a Good News Kenya event"),
+    # Added from the January 2027 photo batch
+    ("cath-lab", "photo health", "Medical team in theatre gowns watching a heart scan on a monitor"),
+    ("turkish-golf-table", "photo", "Turkish Airlines cap, flags and pennants at the World Golf Cup"),
+    ("northlands-aerial", "drone", "Aerial view of the Northlands entrance and apartments"),
+    ("avenue-walk", "photo health", "Two participants in Avenue Healthcare shirts on the First Step walk for diabetes"),
+    ("wedding-veil", "photo", "Smiling bride holding out her veil"),
+    ("nps-salute", "photo", "Officers saluting at a National Police Service podium"),
+    ("marquees-aerial", "drone", "Aerial of white marquees on a green hillside"),
+    ("hla-store", "product", "Polo shirts on display inside an HLA store"),
+    ("clinical-training", "photo health", "Healthcare worker practising with a stethoscope on a training mannequin"),
+    ("nairobi-lake", "photo", "Nairobi towers and palm trees reflected in a still lake"),
+    ("turkish-golf-team", "photo", "Team members in branded shirts at the Turkish Airlines World Golf Cup"),
+    ("wedding-rocks", "photo", "Bride and groom holding hands beside a rock feature"),
+    ("jootrh-training", "photo health", "Speaker leading a training session at Jaramogi Oginga Odinga Teaching & Referral Hospital"),
+    ("exhibition-guests", "photo", "Guests laughing together at an evening event"),
+    ("apartments-aerial", "drone", "Top-down aerial of an apartment estate"),
+    ("glucose-test", "photo health", "Gloved hands holding a blood glucose meter"),
+    ("wedding-lawn", "photo", "Bride in a long veil walking across the lawn to her guests"),
+    ("nps-officers", "photo", "Uniformed officers sharing a laugh at an official event"),
+    ("turkish-golf-course", "photo", "Golfer beside the lake at the Turkish Airlines World Golf Cup"),
+    ("cath-lab-team", "photo health", "Gloved hands guiding a catheter during a procedure"),
+    ("mwalimu-kisaju", "photo", "Entrance gate of Mwalimu Kisaju Park apartments"),
+    ("portrait-glasses", "photo", "Studio-style portrait of a smiling woman in red glasses"),
+    ("nairobi-skyline", "photo", "Nairobi skyline on a clear blue morning"),
+    ("jootrh-speaker", "photo health", "Speaker addressing staff at Jaramogi Oginga Odinga Teaching & Referral Hospital"),
+    ("exhibition-speaker", "photo", "Speaker at a glass lectern during a photo exhibition"),
+    ("wedding-reception", "photo", "Bride and groom standing hand in hand at their reception"),
+    ("conference-energiser", "photo", "Delegates dancing during a conference break"),
+    ("sha-official", "photo", "Official in a Social Health Authority cap and vest at an event"),
+    ("mercure-table", "product", "Water bottle and glasses on a conference table"),
+    ("turkish-golf-portrait", "photo", "Guest looking out over the golf course at the Turkish Airlines World Golf Cup"),
+    ("wedding-morning", "photo", "Bride and a friend smiling on the wedding morning"),
+    ("group-poolside", "photo", "Large group photo of delegates beside a hotel pool"),
+    ("event-headset", "photo", "Man in a headset during a live event"),
+    ("nairobi-park", "photo", "Nairobi towers above a park and lily pond"),
+    ("wedding-family", "photo", "Bride and groom with a family member on their wedding day"),
+    ("office-visit", "photo", "Three men smiling together in an office"),
+    ("mental-health-report", "photo health", "Ministry of Health report, Kenya Mental Health Investment Case"),
+    ("portrait-garden", "photo", "Woman in a navy satin dress posing in a garden"),
+    ("hanging-planters", "product", "Trailing plants in hanging turquoise planters"),
+    ("nairobi-flag", "photo", "Kenyan flag flying against the hazy Nairobi skyline"),
     ("p13", "video", "JMF crew setting up lighting for an outdoor portrait session"),
     ("q6", "product", "Branded shirt collection styled for a fashion product shoot"),
     ("p91", "drone", "Aerial view of a lake shore and farmland in the Rift Valley"),
@@ -538,6 +572,16 @@ PHOTO_LABELS = {
     "p92": "Nicco Movers",
     "p73": "Nicco Movers",
     "p88": "Nicco Movers",
+    "avenue-walk": "Avenue Healthcare",
+    "nps-salute": "National Police Service",
+    "nps-officers": "National Police Service",
+    "jootrh-training": "JOOTRH",
+    "jootrh-speaker": "JOOTRH",
+    "hla-store": "HLA",
+    "turkish-golf-table": "Turkish Airlines World Golf Cup",
+    "turkish-golf-team": "Turkish Airlines World Golf Cup",
+    "turkish-golf-course": "Turkish Airlines World Golf Cup",
+    "turkish-golf-portrait": "Turkish Airlines World Golf Cup",
 }
 
 # --------------------------------------------------------------------------
@@ -589,6 +633,9 @@ IMAGE_ALT = {
     "p83": "Branded teardrop banners lining an outdoor exhibition",
     "p6": "Good News Kenya guest presenting a gift to First Lady H.E. Mrs. Rachel Ruto, EGH",
     "p20": "Good News Kenya leaders meeting First Lady H.E. Mrs. Rachel Ruto, EGH",
+    "crew-camera": "JMF Media camera operator filming an outdoor event",
+    "crew-tent": "JMF Media crew member with wireless video gear at an event",
+    "crew-field": "JMF Media crew member on location in a branded vest",
     "p36": "The JMF Media crew together outdoors",
     "p19": "Mahanaim International School students doing a chemistry experiment in the lab",
     "p52": "Pupils in red uniforms assembled in a school courtyard",
@@ -627,7 +674,7 @@ FILMS = [
     ("Ogr03WKVKwM", "Lean Energy Solutions solar plant", "2:30", "video", ["home", "corporate"]),
     ("CprE4_eYLoU", "Crescent Island, Naivasha", "2:37", "drone", ["drone"]),
     ("ruZrZFOSk2w", "Kasarani Stadium's new look", "5:51", "drone", ["drone"]),
-    ("aHmLWSBxG4Y", "Avenue Healthcare, Parklands", "1:00", "drone", ["drone"]),
+    ("aHmLWSBxG4Y", "Avenue Healthcare, Parklands", "1:00", "drone health", ["drone"]),
     ("kNpqmwBL9zU", "Diani Beach", "1:35", "drone", ["drone"]),
     ("F5H-8B9H3mY", "Maasai documentary aerials", "1:01", "drone", ["drone"]),
     ("FZcnk5YD0-M", "Menengai", "0:44", "drone", ["drone"]),
