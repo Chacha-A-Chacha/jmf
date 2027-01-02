@@ -60,10 +60,15 @@
 <section class="container-x py-16 sm:py-24">
     <h2 class="h-section" data-reveal>The team.</h2>
     <ul role="list" class="mt-10 grid gap-6 sm:grid-cols-3">
-        {% for name, role, link in [("John Muthiani", "Chief Operations Officer", None), ("Samuel Kimani", "General Manager", None), ("Jeffben Digitalhub Designs", "Graphic Designer", "https://www.instagram.com/jeffben_graphic.designer/")] %}
-        <li class="card p-6" data-reveal style="--d:{{ loop.index0 * 0.08 }}s">
-            <p class="font-display text-lg font-semibold text-ink">{% if link %}<a href="{{ link }}" target="_blank" rel="noopener" class="underline decoration-accent decoration-2 underline-offset-4 hover:text-accent">{{ name }}</a>{% else %}{{ name }}{% endif %}</p>
-            <p class="mt-1 text-sm">{{ role }}</p>
+        {% for name, role, photo, link in [("John Muthiani", "Chief Operations Officer", "john-muthiani.webp", None), ("Samuel Kimani", "General Manager", None, None), ("Jeffben Digitalhub Designs", "Graphic Designer", "jeffben.webp", "https://www.instagram.com/jeffben_graphic.designer/")] %}
+        <li class="card flex items-center gap-4 p-5" data-reveal style="--d:{{ loop.index0 * 0.08 }}s">
+            {# No photo yet: show initials. Photos live in static/img/team. #}
+            {% if photo %}<img src="{{ url_for('static', filename='img/team/' ~ photo) }}" alt="{{ name }}" width="72" height="72" loading="lazy" class="h-[72px] w-[72px] shrink-0 rounded-full object-cover">
+            {% else %}<span aria-hidden="true" class="grid h-[72px] w-[72px] shrink-0 place-items-center rounded-full bg-brand font-display text-xl font-semibold text-white">{{ name.split()|map('first')|join }}</span>{% endif %}
+            <div>
+                <p class="font-display text-lg font-semibold text-ink">{% if link %}<a href="{{ link }}" target="_blank" rel="noopener" class="underline decoration-accent decoration-2 underline-offset-4 hover:text-accent">{{ name }}</a>{% else %}{{ name }}{% endif %}</p>
+                <p class="mt-1 text-sm">{{ role }}</p>
+            </div>
         </li>
         {% endfor %}
     </ul>
