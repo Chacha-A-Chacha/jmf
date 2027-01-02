@@ -37,7 +37,7 @@
       "name": "JMF Media - Joy Made Familiar Media",
       "alternateName": "JMF Media",
       "url": "{{ config.SITE_URL }}/",
-      "logo": "{{ url_for('static', filename='img/favicon_io/android-chrome-512x512.png', _external=True) }}",
+      "logo": "{{ url_for('static', filename='img/favicon_io/android-chrome-512x512.png', v='2027', _external=True) }}",
       "image": "{{ img_url('p36', 'mid', True) }}",
       "description": "Photography, videography, drone, livestream, product photography and design production house in Nairobi, Kenya.",
       "telephone": "+254708627567",
@@ -61,10 +61,10 @@
     </script>
     {% block schema %}{% endblock %}
 
-    <link rel="icon" href="{{ url_for('static', filename='img/favicon_io/favicon.ico') }}" sizes="any">
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='img/favicon_io/favicon-32x32.png') }}">
-    <link rel="apple-touch-icon" href="{{ url_for('static', filename='img/favicon_io/apple-touch-icon.png') }}">
-    <link rel="manifest" href="{{ url_for('static', filename='img/favicon_io/site.webmanifest') }}">
+    <link rel="icon" href="{{ url_for('static', filename='img/favicon_io/favicon.ico', v='2027') }}" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='img/favicon_io/favicon-32x32.png', v='2027') }}">
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='img/favicon_io/apple-touch-icon.png', v='2027') }}">
+    <link rel="manifest" href="{{ url_for('static', filename='img/favicon_io/site.webmanifest', v='2027') }}">
     <link rel="author" type="text/plain" href="{{ url_for('main.humans') }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -84,7 +84,7 @@
         <div class="container-x flex h-20 items-center justify-between">
             <a href="{{ url_for('main.index') }}" class="shrink-0">
                 <span class="sr-only">JMF Media home</span>
-                <img class="h-14 w-auto" src="{{ url_for('static', filename='img/logo/logo_fullmdpi.svg') }}" alt="JMF Media - Joy Made Familiar Media" width="160" height="56">
+                <img class="h-14 w-auto" src="{{ url_for('static', filename='img/logo/jmf-media-white.svg') }}" alt="JMF Media - Joy Made Familiar Media" width="109" height="56">
             </a>
 
             <nav class="hidden items-center gap-8 md:flex" aria-label="Main">
@@ -135,7 +135,7 @@
     <footer class="bg-brand text-white/70">
         <div class="container-x grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-4">
             <div>
-                <img class="h-14 w-auto" src="{{ url_for('static', filename='img/logo/logo_fullmdpi.svg') }}" alt="JMF Media" width="160" height="56" loading="lazy">
+                <img class="h-14 w-auto" src="{{ url_for('static', filename='img/logo/jmf-media-white.svg') }}" alt="JMF Media" width="109" height="56" loading="lazy">
                 <p class="mt-5 text-sm leading-relaxed text-white/70">Photography, videography, drone, livestream, product photography and design production house in Nairobi, Kenya.</p>
                 <div class="mt-6 flex gap-4 text-white/70">
                     <a href="https://facebook.com/Jmfmedia/" target="_blank" rel="noopener" class="hover:text-accent"><span class="sr-only">Facebook</span><svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.9 3.78-3.9 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.45 2.89h-2.33v6.99A10 10 0 0 0 22 12z"/></svg></a>
