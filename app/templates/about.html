@@ -60,9 +60,9 @@
 <section class="container-x py-16 sm:py-24">
     <h2 class="h-section" data-reveal>The team.</h2>
     <ul role="list" class="mt-10 grid gap-6 sm:grid-cols-3">
-        {% for name, role in [("John Muthiani", "Chief Operations Officer"), ("Samuel Kimani", "General Manager"), ("Jefferson Mwandikwa", "Graphic Designer")] %}
+        {% for name, role, link in [("John Muthiani", "Chief Operations Officer", None), ("Samuel Kimani", "General Manager", None), ("Jeffben Digitalhub Designs", "Graphic Designer", "https://www.instagram.com/jeffben_graphic.designer/")] %}
         <li class="card p-6" data-reveal style="--d:{{ loop.index0 * 0.08 }}s">
-            <p class="font-display text-lg font-semibold text-ink">{{ name }}</p>
+            <p class="font-display text-lg font-semibold text-ink">{% if link %}<a href="{{ link }}" target="_blank" rel="noopener" class="underline decoration-accent decoration-2 underline-offset-4 hover:text-accent">{{ name }}</a>{% else %}{{ name }}{% endif %}</p>
             <p class="mt-1 text-sm">{{ role }}</p>
         </li>
         {% endfor %}
