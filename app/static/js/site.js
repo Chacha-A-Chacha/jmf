@@ -124,6 +124,53 @@
     }
   });
 
+  // ---- Testimonials: typed out slowly while the card is in view ----
+  // The untyped part stays in place but invisible, so the card never changes size.
+  // Screen readers get the full text at once; clicking a card shows it all.
+  if ("IntersectionObserver" in window && !reduceMotion) {
+    $$("[data-typewriter]").forEach(function (p) {
+      var text = p.textContent, pos = 0, timer = null, typing = false;
+      var full = document.createElement("span"), typed = document.createElement("span"), rest = document.createElement("span");
+      full.className = "sr-only";
+      full.textContent = text;
+      typed.className = "tw-typed";
+      rest.className = "tw-rest";
+      rest.textContent = text;
+      typed.setAttribute("aria-hidden", "true");
+      rest.setAttribute("aria-hidden", "true");
+      p.textContent = "";
+      p.appendChild(full); p.appendChild(typed); p.appendChild(rest);
+      var card = p.closest("blockquote") || p;
+      var finish = function () {
+        clearTimeout(timer);
+        seen.disconnect();
+        card.removeEventListener("click", finish);
+        p.textContent = text;
+      };
+      var type = function () {
+        pos += 1;
+        if (pos >= text.length) return finish();
+        typed.textContent = text.slice(0, pos);
+        rest.textContent = text.slice(pos);
+        var c = text.charAt(pos - 1);
+        timer = setTimeout(type, /[.!?]/.test(c) ? 420 : /[,;\u2014]/.test(c) ? 200 : 45);
+      };
+      var seen = new IntersectionObserver(function (es) {
+        // Mostly in view sideways, and filling a fair part of the card or screen
+        // (on phones a card can be taller than the screen)
+        var e = es[es.length - 1], r = e.intersectionRect, c = e.boundingClientRect;
+        var on = r.width >= c.width * 0.5 && r.height >= Math.min(c.height * 0.5, window.innerHeight * 0.3);
+        if (on === typing) return;
+        typing = on;
+        clearTimeout(timer);
+        typed.classList.toggle("is-typing", on);
+        if (on) timer = setTimeout(type, 300);
+      }, { threshold: [0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.4, 0.5, 0.6, 0.8, 1] });
+      seen.observe(card);
+      card.addEventListener("click", finish);
+    });
+  }
+
   // ---- Portfolio filter ----
   $$("[data-filter-group]").forEach(function (group) {
     var target = $(group.getAttribute("data-filter-group"));

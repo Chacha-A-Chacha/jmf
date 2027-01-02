@@ -82,6 +82,11 @@ main, footer { overflow-x: clip; }
   .carousel-quotes > * { scroll-snap-align: start; }
 }
 
+/* Typewriter: text still to come is invisible; the cursor takes no space */
+.tw-rest { color: transparent; user-select: none; }
+.tw-typed.is-typing::after { content: ""; position: absolute; width: 2px; height: 1.2em; margin: .15em 0 0 2px; background: #F68C1E; animation: tw-blink 1s steps(1) infinite; }
+@keyframes tw-blink { 50% { opacity: 0; } }
+
 /* ---- Lightbox ---- */
 .lightbox { position: fixed; inset: 0; z-index: 9998; background: rgba(5,7,14,.96); display: flex; align-items: center; justify-content: center; }
 .lightbox img, .lightbox video { max-width: 94vw; max-height: 84vh; object-fit: contain; border-radius: .5rem; }
