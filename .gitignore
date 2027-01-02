@@ -181,3 +181,7 @@ cython_debug/
 /CONTACT_FORM_*.md
 /FAVICON_SEO_SETUP.md
 /TESTING_CHECKLIST.md
+
+# Client media (photos, logos, videos) is not distributed with the code
+/app/static/img/
+/app/static/videos/
